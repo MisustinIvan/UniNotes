@@ -54,6 +54,8 @@
 #let dtt(body) = math.accent(body, math.dot.double)
 #let grad = math.op("grad")
 #let dp = math.dot.op
+#let pt(body) = [$partial #body$]
+#let kd(a, b) = [$delta_(#a,#b)$]
 #let ts(body) = math.accent(body, math.arrow.l.r)
 
 // linear algebra
