@@ -553,14 +553,14 @@ jako operátor $E[...], chevron ... chevron.r$
 
 $
   mu equiv E[x] & = sum_i x_i p_i \
-  mu equiv E[x] & = integral_(-infinity)^(infinity) x f(x) dx \
+  mu equiv E[x] & = integral_(-infinity)^(infinity) x f(x) dif x \
 $
 
 n-tý moment
 
 $
   mu_n equiv E[x] & = sum_i x_i^n p_i \
-  mu_n equiv E[x] & = integral_(-infinity)^(infinity) x^n f(x) dx \
+  mu_n equiv E[x] & = integral_(-infinity)^(infinity) x^n f(x) dif x \
 $
 
 n-tý centrální moment
@@ -568,7 +568,7 @@ n-tý centrální moment
 $
                     mu_n' & equiv E[(x-mu)^n] \
   mu_n' equiv E[(x-mu)^n] & = sum_i (x_i - mu)^n p_i \
-  mu_n' equiv E[(x-mu)^n] & = integral_(-infinity)^(infinity) (x-mu)^n f(x) dx \
+  mu_n' equiv E[(x-mu)^n] & = integral_(-infinity)^(infinity) (x-mu)^n f(x) dif x \
 $
 
 - 1. centrální moment $mu_1' = 0$
@@ -606,7 +606,7 @@ $
 disperze
 
 $
-  V & = (x-E)^2 p dx = (b-a)^2/12
+  V & = (x-E)^2 p dif x = (b-a)^2/12
 $
 
 standardní odchylka
@@ -791,7 +791,7 @@ nemá definovanou střední hodnotu, disperze je nekonečná
 - liché momenty digergují, sudé jsou nekonečné...
 
 $
-  chevron x chevron.r = integral_(-infinity)^infinity x f(x) dx
+  chevron x chevron.r = integral_(-infinity)^infinity x f(x) dif x
 $
 
 diverguje!!!
