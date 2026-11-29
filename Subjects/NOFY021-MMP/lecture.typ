@@ -4151,7 +4151,12 @@ $
               tau_11, tau_12, tau_13;
               tau_21, tau_22, tau_23;
               tau_31, tau_32, tau_33;
-            )
+            ) \
+  ts(tau) & = dmat(
+              sigma_11, tau_12, tau_13;
+              tau_21, sigma_22, tau_23;
+              tau_31, tau_32, sigma_33;
+            ) \
 $
 
 což je *tenzor napětí*
@@ -4159,7 +4164,7 @@ což je *tenzor napětí*
 A původní vztah vyjádříme jednoduše následovně:
 
 $
-ar(T)^ar(nu) &= ts(tau) dp ar(nu)\
+  ar(T)^ar(nu) & = ts(tau) dp ar(nu) \
 $
 
 vidíme tedy, že ze znalosti napětí $ar(T)^i$ můžeme určit napětí $ar(T)^nu$ v libovolné plošce
@@ -4172,40 +4177,41 @@ Uvažujme plošku kolmou na osu $x_1$ a sílu působící ve směru osy $x_1$.
 Máme tedy:
 
 $
-ar(F)^1 = vec(F, 0, 0) sq" a "sq ar(T)^1 = vec(F/S, 0, 0)
+  ar(F)^1 = vec(F, 0, 0) sq" a "sq ar(T)^1 = vec(F/S, 0, 0)
 $
 
 srovnáním s
 
 $
-ar(T)^1 = vec(tau_11,tau_12, tau_13)
+  ar(T)^1 = vec(tau_11, tau_12, tau_13)
 $
 
 dostáváme
 $
-F/S &= tau_11\
+  F/S & = tau_11 \
 $
 
 analogicky pro osy $x_2$ a $x_3$ dostáváme
 
 $
-tau_22 &= F_2/S\
-tau_33 &= F_3/S\
+  tau_22 & = F_2/S \
+  tau_33 & = F_3/S \
 $
 
+Složky $tau_(i i)$ tedy popisují napětí působící ve směru dané osy.
 ==== Nediagonální složky
 Uvažujme plošku kolmou na osu $x_1$ a sílu působící tentokrát ve směru osy $x_2$.
 
 Máme tedy:
 
 $
-ar(F)^1 = vec(0, F, 0) sq" a "sq ar(T)^1 = vec(0, F/S, 0)
+  ar(F)^1 = vec(0, F, 0) sq" a "sq ar(T)^1 = vec(0, F/S, 0)
 $
 
 srovnáním dostáváme
 
 $
-tau_12 &= F/S\
+  tau_12 & = F/S \
 $
 
 složka $tau_12$ tedy popisuje smykové napětí ve směru osy $x_2$ na plošku kolmou k $x_1$.
@@ -4217,10 +4223,10 @@ Analogické úvahy provedeme pro ostatní složky.
 Vyšetřovaná infinitesmiální část kontinua musí být v rovnováze, takže musí být celková síla i celkový moment síly roven 0. Tahové či tlakové síly se na protějších stranách infinitesimálního kvádříku vyrovnají. Síly vedoucí k smykovému napětí se rovněž vyrovnávají, ale k anulaci jejich momentu musí platit podmínka:
 
 $
-tau_12 &= tau_21\
-tau_13 &= tau_31\
-tau_32 &= tau_23\
-(tau_(i,j) &= tau_(j,k))\
+      tau_12 & = tau_21 \
+      tau_13 & = tau_31 \
+      tau_32 & = tau_23 \
+  (tau_(i,j) & = tau_(j,k)) \
 $
 
 #cetz.canvas(length: 1cm, {
@@ -4232,11 +4238,11 @@ $
   // ---- Geometry ----
   let x0 = 1.7
   let y0 = 1.4
-  let w  = 2.6 // side a
-  let h  = 1.6 // side b
+  let w = 2.6 // side a
+  let h = 1.6 // side b
   let x1 = x0 + w
   let y1 = y0 + h
-  let d  = 0.35 // offset for shear stress arrows
+  let d = 0.35 // offset for shear stress arrows
 
   // ---- Coordinate axes ----
   draw-arrow((-0.6, 0), (5.8, 0))
@@ -4267,4 +4273,846 @@ $
   content((x0 - d - 0.65, y0 + h / 2), $-tau_(12)$)
 })
 
-Z toho nám vyplývá, že tenzor napětí je symetrický a můžeme ho jednoznačně určit pomocí 6 složek.
+Z toho nám vyplývá, že tenzor napětí je *symetrický* a můžeme ho jednoznačně určit pomocí 6 složek.
+
+=== Hlavní osy tenzoru deformace
+Prostě vlastní vektory, matice je symetrická, takže je očividně jednoduše diagonalizovatelná, musím si jí prostě otočit do báze vlastních vektorů.
+
+#cetz.canvas(length: 1.2cm, {
+  import cetz.draw: *
+
+  // Styling
+  let axis-style = (stroke: (paint: gray, thickness: 0.7pt, dash: "dashed"), mark: (end: ">", fill: gray, scale: 0.6))
+  let stress-style(col) = (stroke: (paint: col, thickness: 1.4pt), mark: (end: "stealth", fill: col, scale: 0.75))
+  let face-fill = rgb("#e2e8f0").transparentize(25%)
+  let face-stroke = (paint: rgb("#334155"), thickness: 0.8pt)
+
+  // Cube half-size and principal stress arrow lengths (proportional to |sigma_i|)
+  let a = 0.75
+  let s1 = 1.65 // sigma_1
+  let s2 = 1.25 // sigma_2
+  let s3 = 0.95 // sigma_3
+
+  ortho(x: 28deg, y: -38deg, {
+    // 1. Global reference frame (e_1, e_2, e_3)
+    line((0, 0, 0), (2.6, 0, 0), ..axis-style)
+    line((0, 0, 0), (0, 2.6, 0), ..axis-style)
+    line((0, 0, 0), (0, 0, 2.6), ..axis-style)
+
+    content((2.8, 0, 0), text(fill: gray)[$e_1$])
+    content((0, 2.8, 0), text(fill: gray)[$e_2$])
+    content((0, 0, 2.8), text(fill: gray)[$e_3$])
+
+    // 2. Principal basis (eigenvectors n_1, n_2, n_3)
+    group({
+      // Rotation from global frame to principal frame
+      rotate(z: 0deg, y: 180deg, x: 0deg)
+
+      // Back faces (drawn first for painter's algorithm)
+      line((-a, -a, -a), (a, -a, -a), (a, a, -a), (-a, a, -a), close: true, stroke: (
+        paint: gray,
+        dash: "dotted",
+        thickness: 0.5pt,
+      ))
+      line((-a, -a, -a), (-a, a, -a), (-a, a, a), (-a, -a, a), close: true, stroke: (
+        paint: gray,
+        dash: "dotted",
+        thickness: 0.5pt,
+      ))
+      line((-a, -a, -a), (a, -a, -a), (a, -a, a), (-a, -a, a), close: true, stroke: (
+        paint: gray,
+        dash: "dotted",
+        thickness: 0.5pt,
+      ))
+
+      // Negative-face principal stresses (back)
+      line((-a, 0, 0), (-a - s1 * 0.7, 0, 0), ..stress-style(rgb("#dc2626").lighten(35%)))
+      line((0, -a, 0), (0, -a - s2 * 0.7, 0), ..stress-style(rgb("#16a34a").lighten(35%)))
+      line((0, 0, -a), (0, 0, -a - s3 * 0.7), ..stress-style(rgb("#2563eb").lighten(35%)))
+
+      // Visible front faces of the infinitesimal element
+      // +x face (normal n_1)
+      line((a, -a, -a), (a, a, -a), (a, a, a), (a, -a, a), close: true, fill: face-fill, stroke: face-stroke)
+      // +y face (normal n_2)
+      line((-a, a, -a), (a, a, -a), (a, a, a), (-a, a, a), close: true, fill: face-fill, stroke: face-stroke)
+      // +z face (normal n_3)
+      line((-a, -a, a), (a, -a, a), (a, a, a), (-a, a, a), close: true, fill: face-fill, stroke: face-stroke)
+
+      // Positive-face principal stresses (eigenvalue * eigenvector)
+      line((a, 0, 0), (a + s1, 0, 0), ..stress-style(rgb("#dc2626")))
+      line((0, a, 0), (0, a + s2, 0), ..stress-style(rgb("#16a34a")))
+      line((0, 0, a), (0, 0, a + s3), ..stress-style(rgb("#2563eb")))
+
+      // Labels
+      content((a + s1 + 0.35, 0, 0), text(fill: rgb("#dc2626"))[$sigma_1 n_1$])
+      content((0, a + s2 + 0.35, 0), text(fill: rgb("#16a34a"))[$sigma_2 n_2$])
+      content((0, 0, a + s3 + 0.35), text(fill: rgb("#2563eb"))[$sigma_3 n_3$])
+    })
+  })
+})
+
+
+#pb()
+
+=== Podmínky rovnováhy kontinua
+Máme kvádřík $a,b,c$, kde objemová síla:
+$
+  ar(F)^"OBJ" & = ar(G) dp V = rho a b c ar(g) \
+$
+
+a normálové síly mají tvar(kde P/L znamená pravá/levá respektive):
+$
+  F_1^P & = tau_11 (x_1 +a, x_2, x_3) b c \
+  F_1^L & = -tau_11 (x_1, x_2, x_3) b c \
+$
+tedy
+$
+  F_1^(P L) & = (tau_11 (x_1 +a, x_2, x_3) -tau_11 (x_1, x_2, x_3) ) b c \
+  F_1^(P L) & = (partial tau_11)/(partial x_1) a b c \
+$
+a tečné síly mají tvar(HD pro horní dolní, PZ pro přední zadní):
+$
+  F_1^(H D) & = (partial tau_21)/(partial x_2) a b c \
+  F_1^(P Z) & = (partial tau_31)/(partial x_3) a b c \
+$
+a tedy plošné síly v kvádříku:
+$
+  F_1^"PLOŠ" & = sum_(j=1)^3 (partial tau_(j 1))/(partial x_j) a b c \
+  F_2^"PLOŠ" & = sum_(j=1)^3 (partial tau_(j 2))/(partial x_j) a b c \
+  F_3^"PLOŠ" & = sum_(j=1)^3 (partial tau_(j 3))/(partial x_j) a b c \
+$
+#important[$
+  F_i^"PLOŠ" & = sum_(j=1)^3 (partial tau_(j i))/(partial x_j) a b c \
+$]
+
+pro rovnováhu musí plati:
+$
+  F_i^"PLOŠ" + F_i^"OBJ" & = 0 \
+$
+tedy pro i-tou složku:
+$
+  sum_(j=1)^3 (partial tau_(j i))/(partial x_j) a b c + ar(g)_i rho a b c & = 0 \
+       (sum_(j=1)^3 (partial tau_(j i))/(partial x_j) + ar(g)_i rho)a b c & = 0 \
+                  sum_(j=1)^3 (partial tau_(j i))/(partial x_j) + ar(G)_i & = 0 \
+$
+
+#pb()
+Alternativní odvození pomocí Gaussovy-Ostrogradského věty:
+
+Pro vektorovou funkci $ar(a)$ platí:
+
+$
+  integral.surf_ar(S) ar(a) dp ar(n) dif S = integral.triple_V nabla dp ar(a) dif V
+$
+
+tedy:
+
+$
+  integral.surf_ar(S) sum_(i=1)^3 a_i n_i dif S = integral.triple_V sum_(i=1)^3 (partial a_i)/(partial x_i) dif V
+$
+
+i-tá složka vektoru napětí na ploše s normálovým vektorem $ar(n)$ je:
+
+$
+  T_i^ar(n) & = sum_(j=1)^3 tau_(j i) n_j = tau^j_i n_j "(v Einsteinově notaci)" \
+$
+
+celková plošná síla v ploše $ar(S)$ je tedy:
+
+$
+  F_i^"PLOŠ" &= integral.surf_ar(S) sum_(j=1)^3 tau_(j i) n_j dif S = integral.triple_V sum_(j=1)^3 (partial tau_(j i))/(partial x_j) dif V\
+$
+
+celková objemová síla v $V$ je:
+$
+  F_i^"OBJ" & = integral.triple_V G_i dif V \
+$
+
+celková síla je tedy:
+
+$
+  F_i & = F^"PLOŠ"_i + F^"OBJ"_i \
+  F_i & = integral.triple_V sum_(j=1)^3 (partial tau_(j i))/(partial x_j) dif V + integral.triple_V G_i dif V \
+  F_i & = integral.triple_V (sum_(j=1)^3 (partial tau_(j i))/(partial x_j) + G_i) dif V \
+$
+
+pro rovnováhu:
+$
+  F_i & = integral.triple_V (sum_(j=1)^3 (partial tau_(j i))/(partial x_j) + G_i) dif V = 0 \
+    0 & = sum_(j=1)^3 (partial tau_(j i))/(partial x_j) + G_i \
+$
+
+což je rovnice rovnováhy kontinua
+
+#pb()
+=== Pohybová rovnice kontinua
+
+Jestliže síly nejsou v rovnováze, pak lze psát:
+$
+  ar(F)^"PLOŠ" + ar(F)^"OBJ" != 0 = M ar(a)_s = rho a b c (dif^2 ar(u)_s)/(dif t^2)\
+$
+
+kde $ar(u)_s$ je vektor posunutí hmotného středu
+
+pak limitním zmenšováním kvádříku dostaneme pohybovou rovnici kontinua:
+
+#important(caption: "pohybová rovnice kontinua")[$
+  sum_(j=1)^3 (partial tau_(j i))/(partial x_j) + ar(G)_i && = rho a b c (dif^2 ar(u_i))/(dif t^2) \
+$]
+
+nebo v integrálním tvaru pro oblast $V$ uzavřenou plochou $ar(S)$:
+#important[$
+  integral.triple_V ((partial tau_(j i))/(partial x_j) + ar(G)_i) dif V = integral.triple_V rho (dif^2 ar(u_i))/(dif t^2) dif V\
+$]
+
+#pb()
+== Hookův zákon
+Pro izotropní látky, malé deformace, lineární závislost...
+
+platí:
+$
+  tau_(i j) & = sum_(k,l = 1)^3 c_(i j k l) e_(k l)
+$
+
+$ts(c)$ je tenzor 4. řádu - *tenzor elastických koeficientů*, který má $3^4 = 81$ složek
+
+a $ts(e)$ je nám již známý tenzor malých deformací který má $3^2 = 9$ složek
+
+jelikož jsou jsou ale tenzory symetrické, redukuje se počet nezávislých složek na $6^2 = 36$
+
+dále se dá dokázat(na základě energetických úvah) že tenzor musí být symetrický i ve dvojicích složek $i,j$ a $k,l$, tedy počet nezávislých složek se redukuje dále na $21$ v případě krystalických soustav s nejnižší symetrií
+
+s rostoucí symetrií se počet nezávislých složek redukuje dále, až pro největší symetrie jsou buďto $3$ nezávislé koeficienty, případně $2$ - Lamého konstanty
+
+=== Pro izotropní látku - Lamého konstanty $lambda, mu$:
+pro izotropní látky lze psát:
+$
+  tau_(i j) & = lambda delta_(i j) (e_11 + e_22 + e_33) + 2 mu e_(i j) \
+$
+
+kde $e_11 + e_22 + e_33 = tr ts(e)$ je invariantní (stopa) pro změnu souřadnicového systému!
+
+např.
+
+$
+  tau_11 & = lambda delta_11 (e_11 + e_22 + e_33) + 2 mu e_(i j) = lambda (e_11 + e_22 + e_33) + 2 mu e_(i j) \
+  tau_12 & = 2 mu e_(i j) \
+$
+
+#pb()
+=== Základní úloha teorie pružnosti pro izotropní látky
+Chceme nalézt napětí a deformaci v každém bodě tělesa, známe-li rozložení napětí a deformace na povrchu tělesa. To znamená najít složky tenzoru deformace a napětí pro každý bod tělesa, který splňuje podmínku rovnováhy a Hookův zákon:
+
+$
+  sum_(j=1)^3 pt(tau_(i,j))/pt(x_i) + G_i & = 0 \
+                                tau_(i,j) & = lambda kd(i, j) (e_11 + e_22 + e_33) + 2 mu e_(i,j) \
+$
+
+Dostáváme 9 rovnic pro proměnné $tau_(i,j), e_(i,j)$. Mezi tenzorem malých deformací a vektorem posunutí platí vztah:
+
+$
+  e_(i,j) & = 1/2(pt(u_i)/pt(x_j) + pt(u_j)/pt(x_i))
+$
+
+a objemové síly považujeme za známé.
+
+Máme tedy devět parciálních diferenciálních rovnic, musíme zadat okrajové podmínky $u_(i,j)$ na povrchu tělesa, ze kterých jsme schopni vypočítat složky $e_(i,j)$(pomocí vztahu výše) a $tau_(i,j)$(pomocí Hookova zákona).
+
+Důležité je využití *Saint-Venantova* principu, který umožňuje zjednodušení zadání okrajových podmínek.
+
+Ten říká, že stav napětí a deformace v bodech tělesa dostatečně vzdálených od povrchu, na kterém působí vnější síly, je téměř stejný, nahradíme-li jedno rozložení sil druhým rozložením sil o stejné výsledné síle a momentu sil.
+
+Tedy např. při tlakové zkoušce, kdy působíme na vzorek přes svorky, uvažujeme místo toho síly $ar(F)$ a $-ar(F)$ působící v čelních plochách vzorku.
+
+#pb()
+=== Tlak a tah tyče
+
+#cetz.canvas(length: 1.25cm, {
+  import cetz.draw: *
+
+  // Helper: 3D circle in the YZ plane at x = x0
+  let yz-circle(x0, r, n: 48) = range(n).map(i => {
+    let th = i * 360deg / n
+    (x0, r * calc.cos(th), r * calc.sin(th))
+  })
+
+  // Helper: 3D arc in the YZ plane at x = x0
+  let yz-arc(x0, r, start, stop, n: 24) = range(n + 1).map(i => {
+    let th = start + (stop - start) * i / n
+    (x0, r * calc.cos(th), r * calc.sin(th))
+  })
+
+  let rod-len = 2.6
+  let R = 0.85
+  let a = 0.36 // Infinitesimal cube half-size
+
+  let rod-stroke = (paint: rgb("#64748b"), thickness: 0.75pt)
+  let rod-fill = rgb("#cbd5e1").transparentize(70%)
+  let cube-fill = rgb("#e2e8f0").transparentize(15%)
+  let cube-stroke = (paint: rgb("#1e293b"), thickness: 0.7pt)
+  let s1-style = (
+    stroke: (paint: rgb("#dc2626"), thickness: 1.5pt),
+    mark: (end: "stealth", fill: rgb("#dc2626"), scale: 0.75),
+  )
+  let null-style = (
+    stroke: (paint: rgb("#2563eb"), thickness: 1.1pt, dash: "dashed"),
+    mark: (end: "stealth", fill: rgb("#2563eb"), scale: 0.65),
+  )
+  let load-style = (
+    stroke: (paint: rgb("#475569"), thickness: 1.0pt),
+    mark: (end: ">", fill: rgb("#475569"), scale: 0.6),
+  )
+
+  ortho(x: 20deg, y: -30deg, {
+    // 1. Back cap of the rod (x = -rod-len)
+    line(..yz-circle(-rod-len, R), close: true, fill: rod-fill, stroke: (
+      paint: rgb("#94a3b8"),
+      dash: "dashed",
+      thickness: 0.6pt,
+    ))
+
+    // Rod silhouette generators (top/bottom in projected view)
+    line((-rod-len, 0, R), (rod-len, 0, R), stroke: rod-stroke)
+    line((-rod-len, 0, -R), (rod-len, 0, -R), stroke: rod-stroke)
+
+    // Left uniaxial tensile load arrows
+    for z in (-0.45, 0, 0.45) {
+      line((-rod-len - 0.1, 0, z), (-rod-len - 0.85, 0, z), ..load-style)
+    }
+    content((-rod-len - 1.1, 0, 0), text(fill: rgb("#475569"))[$F$])
+
+    // 2. Degenerate transverse eigenplane (sigma_2 = sigma_3 = 0)
+    line(..yz-circle(0, 1.35), close: true, fill: rgb("#3b82f6").transparentize(88%), stroke: (
+      paint: rgb("#3b82f6").transparentize(40%),
+      dash: "dotted",
+      thickness: 0.7pt,
+    ))
+
+    // 3. Infinitesimal stress element at origin
+    // -x principal stress (behind cube)
+    line((-a, 0, 0), (-a - 1.25, 0, 0), ..s1-style)
+
+    // Visible front faces of the cube
+    line((a, -a, -a), (a, a, -a), (a, a, a), (a, -a, a), close: true, fill: cube-fill, stroke: cube-stroke)
+    line((-a, a, -a), (a, a, -a), (a, a, a), (-a, a, a), close: true, fill: cube-fill, stroke: cube-stroke)
+    line((-a, -a, a), (a, -a, a), (a, a, a), (-a, a, a), close: true, fill: cube-fill, stroke: cube-stroke)
+
+    // +x principal stress (unique eigenvector n_1, eigenvalue sigma_1 > 0)
+    line((a, 0, 0), (a + 1.45, 0, 0), ..s1-style)
+    content((a + 1.75, 0, 0.25), text(fill: rgb("#dc2626"))[$sigma_1 n_1$])
+
+    // Arbitrary orthonormal basis (n_2, n_3) in the zero-stress eigenplane
+    line((0, a, 0), (0, 1.65, 0), ..null-style)
+    line((0, 0, a), (0, 0, 1.65), ..null-style)
+    content((0, 1.95, 0), text(fill: rgb("#2563eb"))[$n_2$])
+    content((0, 0, 1.9), text(fill: rgb("#2563eb"))[$n_3$])
+    content((0, -1.55, 1.15), text(size: 8.5pt, fill: rgb("#2563eb"))[$sigma_2 = sigma_3 = 0$])
+
+    // 4. Front cap of the rod (x = +rod-len)
+    line(..yz-circle(rod-len, R), close: true, fill: rod-fill, stroke: rod-stroke)
+
+    // Right uniaxial tensile load arrows
+    for z in (-0.45, 0, 0.45) {
+      line((rod-len + 0.1, 0, z), (rod-len + 0.85, 0, z), ..load-style)
+    }
+    content((rod-len + 1.1, 0, 0), text(fill: rgb("#475569"))[$F$])
+  })
+})
+
+Nazýváme $display((l-l_0)/l)$ relativním prodloužením tyče ve směru $x_1$, pak tedy
+
+$
+    e_11 & = 1/E tau_11 \
+  tau_11 & = E e_11 \
+$
+
+kde $E$ je *Youngův modul* a $inv(E)$ je poddajnost(compliance).
+
+Pro tlak a tah se jen mění znaménko relativního prodloužení, musíme pak podle toho měnit znaménka $e_11$ a $tau_11$.
+
+
+#pb()
+=== Smyk
+#cetz.canvas({
+  import cetz.draw: *
+
+  let w = 3.6
+  let h = 4.6
+  let sh = 1.6
+
+  let A = (0, 0)
+  let B = (w, 0)
+  let C = (w + sh, h)
+  let D = (sh, h)
+
+  let edge-arrow(p, q, t0, t1, off) = {
+    let dx = q.at(0) - p.at(0)
+    let dy = q.at(1) - p.at(1)
+    let l = calc.sqrt(dx * dx + dy * dy)
+    let nx = dy / l
+    let ny = -dx / l
+    let s = (p.at(0) + t0 * dx + off * nx, p.at(1) + t0 * dy + off * ny)
+    let e = (p.at(0) + t1 * dx + off * nx, p.at(1) + t1 * dy + off * ny)
+    line(s, e, mark: (end: ">"), stroke: 0.9pt)
+  }
+
+  // filled deformed shape
+  line(A, B, C, D, close: true, fill: blue.lighten(85%), stroke: none)
+
+  // undeformed reference rectangle
+  line(A, B, C, D, close: true, stroke: (paint: gray.darken(15%), thickness: 0.6pt, dash: "dashed"))
+
+  // outline of the sheared shape
+  line(A, B, C, D, close: true, stroke: (paint: blue.darken(30%), thickness: 0.9pt))
+
+  // angle gamma measured from the y axis
+  let ang = calc.atan2(h, sh)
+  arc((0, 2), start: 90deg, stop: 90deg - ang, radius: 2, stroke: (paint: black, thickness: 0.7pt))
+  let mid = (ang + (calc.pi / 2) * 1rad) / 2
+  line((0, 0), (0, 5), mark: (end: ">"))
+  line((0, 0), (5, 0), mark: (end: ">"))
+  content((5, 0.3), [$x$], anchor: "center")
+  content((0.2, 1.5), [$gamma$], anchor: "center")
+
+  // shear stress arrows on the four faces
+  edge-arrow(A, B, 0.8, 0.2, 0.4)
+  edge-arrow(B, C, 0.5, 0.9, 0.4)
+  edge-arrow(C, D, 0.8, 0.2, 0.4)
+  edge-arrow(D, A, 0.1, 0.5, 0.4)
+
+  content((3.4, h + 0.4), [$tau$], anchor: "south", padding: 0.12)
+  content((0, h), [$y$], anchor: "south-east", padding: 0.1)
+})
+
+Hookův zákon platí i pro smyk, pak
+
+$
+  gamma & = 1/G F/S \
+$
+
+kde $G$ je *modul ve smyku*(*shear modulus*).
+
+Pak platí:
+$
+  e_12 & = 1/2(alpha_1 + alpha_2) = 1/2 gamma \
+$
+
+Lze tedy psát:
+$
+  2 e_12 & = 1/G tau_12 \
+  tau_12 & = 2 e_12 G \
+$
+
+=== Poznámky
+==== Vztah mezi Lamého konstantami a moduly
+$
+  E & = (mu (3 lambda + 2 mu))/(lambda + mu) \
+  G & = mu \
+$
+
+==== Souvislost $G$ a $E$
+$
+  G in span(E/3, E/2)
+$
+
+==== Poměr prodloužení a příčného zkrácení
+máme deformaci v $x_1$ s $e_22 = e_33$ -  Tento vztah ukazuje, že při prodlužování v jednom směru dochází k zkracování v příčném směru.
+$
+  abs(e_22/e_11) & = lambda/(2 lambda + mu) = mu_p = "Poissonova konstanta/poměr" \
+            mu_p & = E/(2 G) -1 \
+$
+
+
+#pb()
+==== Všestranný tlak
+na všechny strany kvádru působí kolmý tlak $P$, ten v jednom směru způsobí podélné zkrácení $e$ a ve dvou směrec podélné prodloužení $eta$
+
+$
+  a,b,c -> a', b', c'
+$
+pak pro rozměry platí:
+$
+  a' & = a (1-e + 2 eta) \
+  b' & = b (1-e + 2 eta) \
+  c' & = c (1-e + 2 eta) \
+$
+
+a tedy pro objem platí:
+$
+  V' & = V (1- epsilon + 2 eta)^3 \
+     & "zanedbáme malé hodnoty" \
+  V' & = V (1 - 3(epsilon - 2eta)) \
+$
+
+tedy
+$
+  (V' - V)/V & = (Delta V)/V = - 3 (epsilon - 2 eta) = -3 (1/E - (2 mu_p)/E)P \
+             & = -3 (1-2 mu_p)/E P "Hookeův zákon - napětí úměrné tlaku"
+$
+
+definujeme stačitelnost
+
+$
+  gamma & = (Delta V)/V dp 1/P \
+      K & = 1/gamma = E/(3 (1- 2 mu_p)) "objemový modul pružnosti"
+$
+
+dosazení za $mu_p$
+
+$
+  K & = (G E)/(3 (3 G - E)) = (3 lambda + 2 mu)/3 \
+$
+
+#pb()
+== Plastická deformace
+Výsledkem deformačního testu je deformační křivka:
+
+#cetz.canvas(length: 1cm, {
+  import cetz.draw: *
+
+  let slope = 2.5
+  let p-u = (1.10, 2.75)
+  let p-e = (1.31, 3.15)
+  let p-02 = (2.00, 3.76)
+  let p-m = (4.20, 4.10)
+  let p-f = (7.70, 3.18)
+
+  let eps-02 = 0.50
+  let eps-f = p-f.at(0) - p-f.at(1) / slope
+
+  let guide-style = (thickness: 0.5pt, dash: (4pt, 3pt))
+  let axis-style = (thickness: 0.9pt)
+
+  // Axes
+  line((0, 0), (8.5, 0), stroke: axis-style, mark: (end: ">", length: 0.35, width: 0.22))
+  line((0, 0), (0, 6.5), stroke: axis-style, mark: (end: ">", length: 0.35, width: 0.22))
+
+  content((8.4, 0), $epsilon$, anchor: "north", padding: 0.35)
+  content((0, 6.35), $sigma$, anchor: "west", padding: 0.4)
+
+  // Curve 1 (engineering stress-strain)
+  merge-path(stroke: 1pt, {
+    line((0, 0), p-u)
+    bezier(p-u, p-m, (1.6, 4.0), (2.8, 4.1))
+    bezier(p-m, p-f, (5.8, 4.1), (7.0, 3.85))
+  })
+  content((8.2, 3.35), [1])
+
+  // Curve 2 (true stress-strain)
+  merge-path(stroke: (thickness: 1pt, dash: (5pt, 4pt)), {
+    bezier(p-u, (4.5, 4.55), (1.7, 4.25), (3.1, 4.35))
+    bezier((4.5, 4.55), (7.0, 5.30), (5.9, 4.75), (6.4, 4.90))
+  })
+  content((7.4, 5.10), [2])
+
+  // Horizontal dashed guides and stress labels
+  for (pt, lbl) in (
+    (p-u, $sigma_u " - mez úměrnosti"$),
+    (p-e, $sigma_E " - mez pružnosti"$),
+    (p-02, $sigma_(02) " - smluvní mez pružnosti"$),
+    (p-m, $sigma_m " - mez pevnosti"$),
+  ) {
+    line((0, pt.at(1)), pt, stroke: guide-style)
+    content((0, pt.at(1)), lbl, anchor: "east", padding: 0.2)
+  }
+
+  // Parallel offset (0.2% proof stress) and elastic unloading lines
+  line((eps-02, 0), p-02, stroke: guide-style)
+  content((eps-02 - 0.15, 0), $epsilon = 0,002$, anchor: "north-west", padding: 0.2)
+
+  line((eps-f, 0), p-f, stroke: (thickness: 0.5pt, dash: (6pt, 5pt)))
+  content((eps-f, 0), $epsilon_f$, anchor: "north", padding: 0.2)
+})
+
+#pb()
+== Mechanika tekutin
+Tekutiny dále dělíme na kapaliny a plyny. Obecná charakteristika tekutin je to, že částice nejsou vázány do nějaké rovnovážné polohy, mohou tedy svou vzájemnou polohu měnit. Hlavním důsledkem je to, že se v nich nemůže trvale udržet smykové napětí, pro tekutinu v rovnováze smykové napětí vymizí.
+
+Rozdíl mezi kapalinami a plyny je v jejich stlačitelnosti - kapaliny jsou velice málo stlačitelné ve srovnání s plyny. V řadě případů si dokonce vystačíme s představou *dokonalé tekutiny*.
+
+Máme následující kategorie:
++ *Dokonalá(ideální) kapalina*
+  - absolutně nestlačitelná
+  - bez vnitřního tření - zachování mechanické energie
+  - nevírové proudění
++ *Reální kapalina*
+  - vnitřní tření - při pohybu se vyskytuje smykové napětí mezi jednotlivými vrstvami kapaliny
+  - nezachovává se mechanická energie
+  - málo stlačitelná
+  - dokonale pružná
+  - proudění vírové
+  - dělí se ještě na *newtonovské* a *nenewtonovské*
++ *Dokonalý plyn*
+  - volná soustava hmotných bodů
+  - dokonale stlačitelný
+
+== Kinematika tekutin
+Nejprve pro ideální tekutiny. Pro popis proudění tekutin používáme Eulerův popis - zavádíme *proudnice* a *vektorové pole rychlosti*.
+
+Trubicový útvar, jehož plášť je tvořen proudnicemi nazýváme *proudovou trubicí*. A vnitřek elementární proudové trubice pak *proudovým vláknem*.
+
+Označme nějaký příčný průžez proudové trubice $S$. Pokud bude v průřezu všude stejný vektor rychlosti, pak proteče v elementárním čase $dif t$
+
+$
+  dif m & = rho S v dif t \
+$
+
+a podíl
+
+$
+  (dif m)/(dif t) & = rho S v = Q_m \
+$
+
+označujeme *hmotnostním průtokem* - $[Q_m] = unit("kilogram second-1")$
+
+a veličinu
+
+$
+  Q_V & = Q_m/rho
+$
+
+*objemovým průtokem* - $[Q_V] = unit("meter3 second-1")$
+
+#pb()
+Pokud není v každém bodě zvoleného průřezu $ar(S)$ rychlost částic $ar(v)$ stejná, pak zavedeme elementární toky $dif Q_m$ a $dif Q_V$ elementárními průřezy $dif ar(S)$(orientovány normálou $ar(nu)$, tedy $dif ar(S) &= ar(nu) dif S$ a mohou mít vůči vektoru $ar(v)$ libovolnou orientaci).
+
+Pro element hmotnostního toku pak platí:
+
+$
+  dif Q_m = rho ar(v) dif ar(S) = rho v dif S cos alpha
+$
+
+integrací přes $S$ pak dostáváme:
+
+$
+  Q_m & = integral.double_S dif Q_m = integral.double_S rho ar(v) dif ar(S) \
+$
+
+Uvažujme nyní hmotnostní tok uzavřenou plochou $S$, která uzavírá objem tekutiny $V$ o hmotnosti
+
+$
+  m & = integral.triple_V rho dif V \
+$
+
+Hmotnostní tok uzavřenou plochou směrem ven se pak musí rovnat úbytku tekutiny v objemu $V$ za jednotku času - tedy $- (dif m)/(dif t)$. Pak platí integrálně
+
+#important[$
+  integral.surf_S(V) dif Q_m & = integral.surf_S(V) rho ar(v) dif ar(S) = - (dif m)/(dif t) = - integral.triple_V pt(rho)/pt(t) dif V
+$]
+
+Tento vztah se nazývá *rovnicí kontinuity* a představuje zákon zachování hmotnosti pro tekutiny.
+
+Tento vztah můžeme upravit použitím *Gaussovy-Ostrogradského* věty na následující vztah:
+
+#important[$
+  integral.surf_S(V) rho ar(v) dif ar(S) & = integral.triple_V nabla dp (rho ar(v)) dif V
+$]
+
+porovnáním posledních dvou vztahů dostáváme vztah pro divergenci tekutiny
+
+#important[$
+  nabla dp rho ar(v) & = - pt(rho)/pt(t)
+$]
+
+je-li proudění ustálené - $rho = "konst"$, platí $nabla dp rho ar(v) = rho nabla dp ar(v) => nabla dp ar(v) = 0$.
+
+Při ustáleném proudění bude tedy hmotnostní průtok libovolným průžezem proudové trubice konstantní. Budou-li $rho$ a $ar(v)$ v celém průřezu konstantní, bude platit:
+
+$
+  Q_m & = rho S v = "konst"
+$
+
+a u nestlačitelné kapality bude navíc platit
+
+$
+  Q_V & = S v = "konst"
+$
+#pb()
+=== Hydrostatika a aerostatika
+
+Silové působení v tekutině, která je v klidu vůči např. nádobě se dá charakterizovat *tlakem*. Tento tlak se nazývá *hydrostatický*, resp. *aerostatický* a jeho zdrojem může být tíhová síla, setrvačné síly nebo vnější silové působení. Tento tlak podléhá *Pascalovu zákonu* - působí-li na tekutinu vnější tlak v jednom směru, pak uvnitř tekutiny působí v každém místě stejný tlak ve všech směrech.
+
+Absence smykového napětí totiž znamená, že silové působení na nějaký kulový objem v tekutině nevede k jeho trvalé deformaci na elipsoid, ale pouze na změnu poloměru podle stlačitelnosti, což znamená přítomnost normálových napětí, které mají všude stejnou velikost.
+
+Uvažujme nyní nestlačitelnou kapalinu v nádobě a tíhovém poli. Vydělme v kapalině hranol výšky $k$ a podstavy $S$. Tlaková síla, působící na dno nádoby bude:
+
+$
+  F & = rho g h S \
+$
+
+a tlak
+$
+  P = F/S = rho g h\
+$
+
+Hydrostatický tlak tedy nezávisí na průřezu svislého sloupce kapaliny, ani na množství kapaliny v nádobě, ani na průřezu nádoby.
+
+Jestliže máme kapalinu v nádobě, na kterou zhora působí atmosférický tlak, pak tlak na dnu nádoby bude:
+$
+  P & = P_A + rho g h \
+$
+
+Důsledkem hydrostatického tlaku způsobeného vlastní tíhou tekutiny je *Archimédův zákon*.
+
+Mějme kvádr o velikostech $x,y,z$ ponořený do kapaliny. Pak se tlakové síly na jeho boční strany vyrovnají.
+
+Síla na horní stranu je $F_1 &= P x z$.
+
+Síla na dolní stranu je $F_2 &= (P + Delta P) x z = P x z + rho g x y z = F_1 + rho g V$
+
+A tedy je válec nadlehčován sílou $F = F_2 - F_1 = rho g V$
+
+#pb()
+==== Atmosférický tlak
+Demonstrován Toricelliho pokusem se rtutí...
+
+#pb()
+
+
+
+
+
+
+
+
+
+
+
+$
+  tau & = cal(J) (dif v)/(dif y)
+$
+
+kde $cal(J)$ je dynamická viskozita $[cal(J)] = #unit("pascal second")$
+
+$
+  nu & = cal(J)/rho \
+$
+
+kde $nu$ je kinematická hustota $[nu] = #unit("meter2 s-1")$
+
+
+kámo co
+
+pro nestlačitelnou ideální kapalinu
+
+$
+  integral.cont ar(v) dif ar(r) = integral.surf_V ar(nabla) dp ar(v) dif ar(r) = 0
+$
+
+laminární proudění - $ar(v)$ konstantní => $ar(nabla) times ar(v) = 0$ a $ar(nabla) dp ar(v) = 0$
+
+kámo o čem ten týpek vůbec mluví
+
+mějme trubku o délce $Delta l$ a poloměru $y$, na začátku $P_1 '$, na konci $P_2 '$
+$
+  "tlaková síla: " F_P & = pi y^2 (P_1 ' - P_2') \
+    "třecí síla: " F_t & = 2 pi Delta l tau \
+$
+
+pro ustálené proudění
+
+
+$
+                    F_P & = F_t \
+  pi y^2 (P_1 ' - P_2') & = 2 pi y Delta l tau \
+  pi y^2 (P_1 ' - P_2') & = 2 pi y Delta l eta (dif v)/(dif y) \
+       y (P_1 ' - P_2') & = 2 Delta l eta (dif v)/(dif y) \
+                  dif v & = - (Delta P ')/(2 Delta l eta) y dif y \
+         integral dif v & = integral - (Delta P ')/(2 Delta l eta) y dif y \
+                      v & = - (Delta P ')/(4 Delta l eta) y^2 + C \
+$
+
+integrační konstantu získáme:
+
+$
+      v & = 0 "na krajích" \
+  0 = v & = - (Delta P ')/(4 Delta l eta) r^2 + C \
+      C & = (Delta P ')/(4 Delta l eta) r^2 \
+$
+
+#pb()
+
+z toho plyne:
+$
+  v & = - (Delta P ')/(4 Delta l eta) y^2 + C(Delta P ')/(4 Delta l eta) r^2 \
+  v & = (Delta P ')/(4 Delta l eta) (r^2 - y^2) \
+$
+
+kámo objemový průtok asi
+
+$
+             dif S & = 2 pi y dif y \
+           dif Q_m & = v dif S \
+           dif Q_m & = v 2 pi y dif y \
+           dif Q_m & = (Delta P ')/(4 Delta l eta) (r^2 - y^2) 2 pi y dif y \
+  integral dif Q_m & = integral (Delta P ')/(4 Delta l eta) (r^2 - y^2) 2 pi y dif y \
+               Q_m & = integral (2 pi Delta P ')/(4 Delta l eta) [(r^2 y^2)/2 - y^4/4]_0^r \
+               Q_m & = (pi Delta P ')/(8 Delta l eta) r^4 \
+$
+
+a průměrná rychlost - *Hagen-Poiseuille*
+
+#theorem(title: "Hagen-Poiseuille")[
+  $
+    avg(v) & = Q_m/S \
+    avg(v) & = Q_m/(pi r^2) \
+    avg(v) & = ((pi Delta P ')/(8 Delta l eta) r^4)/(pi r^2) \
+  $
+  #important[$
+    avg(v) & = (Delta P ')/(8 Delta l eta) r^2 \
+  $]
+]
+
+#pb()
+=== Stokesův zákon
+
+#theorem(title: "Stokesův zákon")[
+  Pohybuje-li se těleso v tekutině, klade tekutina jeho pohybu odpor, který je při malé rychlosti(nehraje roli turbulentní proudění) přímo úměrný rychlosti. Pro kouli o poloměru $r$, platíí:
+
+  $
+    F & = 6 pi eta r v \
+  $
+]
+
+maximální rychlost při volném pádu koule kapalinou:
+
+$
+  V(s - rho) g & = 6 pi eta r v_"max" \
+       v_"max" & = 2/9 (g r^2 (s-rho))/eta \
+$
+
+Reynoldsovo číslo - netuším co to sakra má znamenta
+$
+  R_e & = (rho avg(v) d)/eta \
+$
+
+pak je tam ještě součinitel vnitřního tření
+
+$
+  lambda & = 64/R_e \
+$
+
+=== Povrchové napětí kapaliny kámo cože
+Molekulární tlak, máme tu stupidní anitinu blánu
+$
+   2 f' & = f = 2 sigma l \
+  sigma & = f/(2l) \
+$
+
+práce na natažení nebo něco
+
+$
+  dif A & = f dif x = 2 l sigma dif x \
+  dif S & = 2 l dif x \
+  sigma & = (dif A)/(2 l dif x) \
+$
+
+najednou jen tak vole kapilární elevace a deprese
+
+kapilární tlak
+
+$
+  P_k & = (2 sigma)/r \
+$
+
+$arrow.t$ *Youngův-Laplaceův vztah*
