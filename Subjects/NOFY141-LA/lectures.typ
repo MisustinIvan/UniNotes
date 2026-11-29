@@ -609,8 +609,9 @@ $
   - také pracujeme po složkách...
 
 == Podprostor vektorového prostoru
-Podprostor vektorového prostoru $V$ nad $FF$ je $W subset.eq V$ nad $FF$, $WW != emptyset$ značíme $W<= V$\
-jestliže $forall r,s in FF$ a $forall u,v in WW$ je $r u + s v in WW$ - je uzavřená na lineární kombinace
+#definition(title: "Podporostor vektorového prostoru")[
+  Podprostor vektorového prostoru $V$ nad $FF$ je $W subset.eq V$ nad $FF$, $WW != emptyset$ značíme\ $W<= V$ jestliže $forall r,s in FF$ a $forall u,v in WW$ je $r u + s v in WW$ - tedy množina je uzavřená pro lineární kombinace
+]
 
 #claim[
   - Jestliže je $V$ vektorový prostor nad $FF$ a $W$ jeho podprostor, pak $W$ je také vektorový prostor nad $FF$
