@@ -3380,17 +3380,16 @@ $
 
 ==== Všimněme si
 #claim[
-$
-  x in P(+infinity, epsilon) <=> x > 1/epsilon <=> 0 < 1/x < epsilon <=> 1/x in (0,epsilon)
-$
+  $
+    x in P(+infinity, epsilon) <=> x > 1/epsilon <=> 0 < 1/x < epsilon <=> 1/x in (0,epsilon)
+  $
 ]
 
 #proof[
   $
     lim_(x->a) f(x) = + infinity &<=> forall epsilon > 0 sq exists delta > 0 sq forall x in P(a, delta): f(x) in U(+infinity, epsilon)\
-&<=> forall epsilon > 0 sq exists delta > 0 sq forall x in P(a, delta): 1/f(x) in (0, epsilon)\
-&<=> lim_(x->a) 1/f(x) = 0^+\
-
+    &<=> forall epsilon > 0 sq exists delta > 0 sq forall x in P(a, delta): 1/f(x) in (0, epsilon)\
+    &<=> lim_(x->a) 1/f(x) = 0^+\
   $
 ]
 
@@ -3399,14 +3398,14 @@ $
 Nechť $f,g$ jsou reálné funkce, $a in avg(RR)$ a nechť existují limity:
 
 $
-L = lim_(x->a) f(x); sq K = lim_(x->a) g(x); sq (K,L in avg(RR))
+  L = lim_(x->a) f(x); sq K = lim_(x->a) g(x); sq (K,L in avg(RR))
 $
 
 potom
 $
-lim_(x->a) (f(x) + g(x)) &= L + K = lim_(x->a) f(x) + lim_(x->a) g(x)\
-lim_(x->a) (f(x) dp g(x)) &= L dp K = lim_(x->a) f(x) dp lim_(x->a) g(x)\
-lim_(x->a) (f(x)/g(x)) &= L/K = (lim_(x->a) f(x))/(lim_(x->a) g(x))\
+   lim_(x->a) (f(x) + g(x)) & = L + K = lim_(x->a) f(x) + lim_(x->a) g(x) \
+  lim_(x->a) (f(x) dp g(x)) & = L dp K = lim_(x->a) f(x) dp lim_(x->a) g(x) \
+     lim_(x->a) (f(x)/g(x)) & = L/K = (lim_(x->a) f(x))/(lim_(x->a) g(x)) \
 $
 
 za předpokladu, že výrazy na pravé straně *mají smysl* (v $avg(RR)$).
@@ -3415,5 +3414,98 @@ za předpokladu, že výrazy na pravé straně *mají smysl* (v $avg(RR)$).
 Pokud $lim_(x->a) f(x) = +infinity$ a existuje $xi > 0$ tak, že $g(x) >= f(x)$ na $P(a, xi)$, potom
 
 $
-lim_(x->a) g(x) = +infinity
+  lim_(x->a) g(x) = +infinity
 $
+
+#claim(title: "Cokoliv plus nekonečno = nekonečno")[
+  $f >= C$ na $P(a, xi)$, $lim_(x->a) g(x) = +infinity$, potom
+
+  $
+    lim_(x->a) (f(x) + g(x)) = + infinity
+  $
+]
+
+#proof[
+  chceme dokázat, že pro libovolné $K in RR$ platí: $f(x) + g(x) > K sq forall x in P(a, delta)$
+
+  jelikož $lim_(x->a) g(x) = + infinity$, pak $exists delta_1 : g(x) > K - C sq forall x in P(a, delta_1)$
+
+  pak stačí zvolit $delta = min(delta_1, xi)$, pak pro $delta$ platí:
+  - $f >= C$ na $P(a, delta)$
+  - $g >= K - C$ na $P(a, delta)$
+
+  sečteme nerovnosti, tedy:
+
+  $f + g >= K$ na $P(a, delta)$
+
+  a tedy
+
+  $lim_(x->a) f(x) + g(x) &= +infinity$
+]
+
+#pb()
+== l'Hopitalovo pravidlo
+#theorem(title: "l'Hopitalovo pravidlo")[
+  Nechť $f,g$ jsou reálné funkce a existuje $display(lim_(x->a) (f'(x))/(g'(x)) = L)$, potom, pokud platí:
+  + $display(lim_(x->a) f(x) = 0 = lim_(x->a) g(x))$
+  + $display(lim_(x->a) abs(g(x)) = + infinity)$
+
+  existuje i limita(i jednostranné limity analogicky)
+
+  $
+    lim_(x->a) f(x)/g(x) = L
+  $
+]
+
+#proof[později]
+
+=== Použití l'Hopitalova pravidla
+$
+    lim_(x->0) arctan(x)/x & = lim_(x->0) = (1/(1+x^2))/1 = 1 \
+  lim_(x->0) (1-cos x)/x^2 & = lim_(x->0) (sin x)/(2x) = lim_(x->0) (cos x)/(2) = 1/2 \
+$
+
+=== Růstové škály - motivace
+porovnáváme rychlost toho jak jdou dané funkce do nuly nebo do nekonečna...
+
+např.
+$
+  lim_(x->+infinity) e^x/x = lim_(x->+infinity) e^x/1 = +infinity
+$
+
+obecně - použiji n-krát l'Hopitala
+$
+  n in NN; sq lim_(x->+infinity) a^x/x^n = +infinity
+$
+
+nebo také
+$
+  lim_(x->+infinity) x/ln(x) = lim_(x->+infinity) 1/(1/x) = lim_(x->+infinity) x = +infinity
+$
+
+nebo také
+$
+  lim_(x->0_+) x ln(x) & = lim_(x->0_+) ln(x)/(1/x) = lim_(x->0_+) (1/x)/(-1/x^2) = lim_(x_+) -x = 0
+$
+
+nebo také
+
+$
+  lim_(x->+infinity) (x^3 + ln x + 2^x)/(3x^7 + 3^x + 4) = lim_(x->+infinity) (x^3/3^x + (ln x)/3^x + 2^x/3^x)/((3x^7)/3^x + 3^x/3^x + 4/3^x) = (0+0+0)/(0+1+0) = 0
+$
+
+#pb()
+== Asymptotické porovnávání - formalizace růstových škál
+#definition(title: [Symboly $~, cal(o), cal(O)$])[
+
+  Nechť $f,g$ jsou reálné funkce definované na $P(a, delta)$, potom zavádíme následující relaci:
+  + *asymptotická ekvivalence* $f(x) ~ g(x)$ <=> $f$ je asymptoticky ekvivalentní s $g$ pro $x -> a$, nebo také $f(x) ~ g(x); x -> a$
+  $
+    f(x) ~ g(x) equiv lim_(x->a) f(x)/g(x) = 1\
+  $
+  + pokud $g>0$ na $P(a, delta)$, potom definujeme
+  $
+    f(x) & = cal(o)(g(x)); x->a equiv lim_(x->a) f(x)/g(x) = 0 \
+    f(x) & = cal(O)(g(x)); x->a equiv exists xi,c>0: abs(f(x)) <= c g(x) forall x in P(a, xi)
+  $
+]
