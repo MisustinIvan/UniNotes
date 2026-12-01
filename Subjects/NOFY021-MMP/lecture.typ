@@ -4966,91 +4966,247 @@ A tedy je válec nadlehčován sílou $F = F_2 - F_1 = rho g V$
 ==== Atmosférický tlak
 Demonstrován Toricelliho pokusem se rtutí...
 
-#pb()
+Při malých výškových rozdílech lze určit jako tlak kapaliny, při větších rozdílech je třeba vzít v potaz pokles hustoty s rostoucí výškou.
 
-
-
-
-
-
-
-
-
-
+Tento pokles můžeme za nepřesného předpokladu konstantní teploty vyjádřit dle *Boyle-Mariottova* zákona - $P_0 V_0 = P V$
 
 $
-  tau & = cal(J) (dif v)/(dif y)
+  P_0 m/rho_0 = P m/rho -> rho = rho_0 P/P_0\
 $
 
-kde $cal(J)$ je dynamická viskozita $[cal(J)] = #unit("pascal second")$
+úbytek tlaku $dif P$ s přírůstkem výšky $dif y$
 
 $
-  nu & = cal(J)/rho \
+      dif P & = - rho g dif y = - rho_0/P_0 P g dif y \
+  (dif P)/P & = - rho_0/P_0 g dif y \
 $
 
-kde $nu$ je kinematická hustota $[nu] = #unit("meter2 s-1")$
-
-
-kámo co
-
-pro nestlačitelnou ideální kapalinu
+integrujeme v mezích $p_0 -> p$ a $y_0 -> y$
 
 $
-  integral.cont ar(v) dif ar(r) = integral.surf_V ar(nabla) dp ar(v) dif ar(r) = 0
+  integral_(P_0)^P (dif P)/P & = - rho_0/P_0 g integral_(y_0)^y dif y \
+                    ln P/P_0 & = - rho_0/P_0 (y-y_0) = -rho_0/P_0 g Delta h \
 $
+#important[$
+  P = P_0 e^(-(rho_0 g Delta h)/P_0)
+$]
 
-laminární proudění - $ar(v)$ konstantní => $ar(nabla) times ar(v) = 0$ a $ar(nabla) dp ar(v) = 0$
-
-kámo o čem ten týpek vůbec mluví
-
-mějme trubku o délce $Delta l$ a poloměru $y$, na začátku $P_1 '$, na konci $P_2 '$
-$
-  "tlaková síla: " F_P & = pi y^2 (P_1 ' - P_2') \
-    "třecí síla: " F_t & = 2 pi Delta l tau \
-$
-
-pro ustálené proudění
-
-
-$
-                    F_P & = F_t \
-  pi y^2 (P_1 ' - P_2') & = 2 pi y Delta l tau \
-  pi y^2 (P_1 ' - P_2') & = 2 pi y Delta l eta (dif v)/(dif y) \
-       y (P_1 ' - P_2') & = 2 Delta l eta (dif v)/(dif y) \
-                  dif v & = - (Delta P ')/(2 Delta l eta) y dif y \
-         integral dif v & = integral - (Delta P ')/(2 Delta l eta) y dif y \
-                      v & = - (Delta P ')/(4 Delta l eta) y^2 + C \
-$
-
-integrační konstantu získáme:
-
-$
-      v & = 0 "na krajích" \
-  0 = v & = - (Delta P ')/(4 Delta l eta) r^2 + C \
-      C & = (Delta P ')/(4 Delta l eta) r^2 \
-$
+dostáváme tedy *Barometrickou rovnici* podle které klesá tlak s výškou v exponenciální závislosti.
 
 #pb()
+=== Hydrodynamika a aerodynamika ideální tekutiny
+Pohybová rovnice kontinua v diferenciálním tvaru upravená pro tekutiny - *Eulerova hydrodynamická rovnice*
 
-z toho plyne:
-$
-  v & = - (Delta P ')/(4 Delta l eta) y^2 + C(Delta P ')/(4 Delta l eta) r^2 \
-  v & = (Delta P ')/(4 Delta l eta) (r^2 - y^2) \
-$
+Z té asi nějak odvodíme *Bernoulliho rovnici* - zákon zachování mechanické energie pro tekutiny.
 
-kámo objemový průtok asi
+odvození z energetických úvah ve skriptech
 
 $
-             dif S & = 2 pi y dif y \
-           dif Q_m & = v dif S \
-           dif Q_m & = v 2 pi y dif y \
-           dif Q_m & = (Delta P ')/(4 Delta l eta) (r^2 - y^2) 2 pi y dif y \
-  integral dif Q_m & = integral (Delta P ')/(4 Delta l eta) (r^2 - y^2) 2 pi y dif y \
-               Q_m & = integral (2 pi Delta P ')/(4 Delta l eta) [(r^2 y^2)/2 - y^4/4]_0^r \
-               Q_m & = (pi Delta P ')/(8 Delta l eta) r^4 \
+  1/2 rho v_2^2 + rho g h_2 + p_2 ' & = 1/2 rho v_1^2 + rho g h_1 + p_1 '
 $
 
-a průměrná rychlost - *Hagen-Poiseuille*
+platí pro jednotkový objem
+
+
+==== Důsledky Bernoulliho rovnice
+- tlak v kapalině, které je v klidu je vyšší, než tlak v kapalině, která se pohybuje
+  - $p'' = p - p'$ hydrodynamický tlak
+- tlak v proudící kapalině klesá s rychlostí kapaliny - *hydrodynamický paradox*
+- s úpravami(jestliže vezmeme v potaz stlačitelnost) lze použít i pro plyny
+
+
+==== Proudění reálné kapaliny
+V ideální kapalině neexistuje vnitřní tření a rychlost proudění je všude stejná, v reálné kapalině tření působí a kapalina proudí nejrychleji  uprostřed "trubice", těsně u stěn je rychlost nulová.
+
+Působením třecích sil vzniká tzv. tečné napětí:
+
+$
+  tau & = eta (dif v)/(dif y); sq [eta] = unit("Pa second")
+$
+
+kde $eta$ je *dynamická viskozita*.
+
+Kapaliny splňující tento vztah se nazývají *Newtonovské*. $eta$ závisí primárně na teplotě dle empyrického vztahu
+
+$
+  eta & = A e^(B/T)
+$
+
+Někdy se užívá také *kinematická viskozita*:
+
+$
+  nu = eta/rho; sq [nu] = unit("meter2 second-1")
+$
+
+#pb()
+
+#cetz.canvas({
+  import cetz.draw: *
+
+  let pipe-w = 4.6
+  let pipe-h = 3.0
+  let box-x1 = 0.8
+  let box-x2 = 3.0
+  let box-y1 = 0.65
+  let box-y2 = 2.35
+
+  // Helper to draw the pipe walls and control volume ABCD
+  let draw-base(offset-x) = {
+    group(name: "base", {
+      translate((offset-x, 0))
+      // Pipe walls
+      line((0, 0), (pipe-w, 0), stroke: 1.2pt)
+      line((0, pipe-h), (pipe-w, pipe-h), stroke: 1.2pt)
+
+      // Control volume ABCD
+      rect((box-x1, box-y1), (box-x2, box-y2), stroke: 1pt)
+      content((box-x1 - 0.1, box-y1 - 0.1), [$A$], anchor: "north-east")
+      content((box-x2 + 0.1, box-y1 - 0.1), [$B$], anchor: "north-west")
+      content((box-x2 + 0.1, box-y2 + 0.1), [$C$], anchor: "south-west")
+      content((box-x1 - 0.1, box-y2 + 0.1), [$D$], anchor: "south-east")
+    })
+  }
+
+  // --- Left: Ideal fluid (ideální kapalina) ---
+  draw-base(0)
+  for y in (0.15, 1.0, 2.0, 2.85) {
+    line((0, y), (3.8, y), mark: (end: ">"), stroke: 0.8pt)
+  }
+  content((4.0, 1.5), [$arrow(v) = "konst."$], anchor: "west")
+  content((pipe-w / 2, -0.6), [ideální kapalina], anchor: "north")
+  line((3.8, 3), (3.8, 0))
+
+  // --- Right: Real fluid (reálná kapalina) ---
+  let rx = 7.2
+  draw-base(rx)
+
+  // Parabolic velocity profile u(y) = u_max * (1 - ((y - H/2) / (H/2))^2)
+  let h-mid = pipe-h / 2
+  let u-max = 1.1
+  let profile-pts = ()
+  for i in range(0, 31) {
+    let y = pipe-h * (i / 30)
+    let x = rx + u-max * (1 - calc.pow((y - h-mid) / h-mid, 2))
+    profile-pts.push((x + 3.5, y))
+  }
+  line(..profile-pts, stroke: 0.9pt)
+
+  // Streamline arrows matching the parabolic profile
+  for y in (0.15, 1.0, 2.0, 2.85) {
+    let x-end = rx + u-max * (1 - calc.pow((y - h-mid) / h-mid, 2)) + 3.5
+    line((rx, y), (x-end, y), mark: (end: ">"), stroke: 0.8pt)
+  }
+
+  content((rx + u-max + 0.2, 1.5), [$arrow(v) != "konst."$], anchor: "west")
+  content((rx + pipe-w / 2, -0.6), [reálná kapalina], anchor: "north")
+})
+
+
+Spočteme pro oba případy křivkový integrál $ar(v)$ přes $A B C D$ - tzv cirkulaci $ar(v)$:
+
+$
+  limits(integral.cont)_(A B C D) ar(v) dp dif ar(r) & = integral_A^B ar(v) dp dif ar(r) + integral_B^C ar(v) dp dif ar(r) + integral_C^D ar(v) dp dif ar(r) + integral_D^A ar(v) dp dif ar(r)
+$
+
+pro $B C$ a $D A$ je $ar(v) perp ar(r)$, tedy $ar(v) dp ar(r) = 0$
+
+pro ideální kapalinu jsou očividně i zbylé dva integrály nulové, a tedy platí:
+
+$
+  nabla times ar(v) = 0
+$
+
+pro reálnou kapalinu očividně zbylé dva integrály nejsou nulové(bez toh aniž by se kdokoliv obtěžoval s vysvětlením) a tedy obecně platí
+
+$
+  nabla times ar(v) != 0
+$
+
+je-li cirkulace nenulová, vytvářejí se v kapalině víry
+
+Dělíme typy proudění:
+- *Laminární*
+  - malá rychlost proudění, mikroskopické víry, kapalina se nepromíchává
+- *Přechodové a turbulentní*
+  - vyšší rychlost proudění, makroskopické víry, kapalina se promíchává, nepravidelná rychlost částic kapaliny
+
+
+
+#pb()
+====== Laminární proudění potrubím
+
+Rozebereme proudění kapaliny potrubím o poloměru $r$ a délce $Delta l$
+
+Proudění uvažujeme ve směru osy $x_1$ a jeho rychlost se mění od $0$ na kraji do $v_max$ uprostřed.
+Na kapalinu působí tlakové síly a síly vnitřního tření
+
+Uvažujeme element kapaliny ve tvaru válce o poloměru $y$ a délce $Delta l$. Výsledná tlaková síla bude $(p_1 ' > p_2 ')$ - úbytek tlaku v důsledku proudění:
+
+$
+  F_p & = pi y^2 (p_1 ' - p_2 ') = pi y^2 Delta p' \
+$
+
+Síla vnitřního tření bude dána součinem součinitele tečného napětí a *povrchu stěn* válce:
+
+$
+  F_t & = 2pi Delta l tau
+$
+
+Při ustáleném laminárním proudění bude
+
+$
+              F_t & = F_p \
+  pi y^2 Delta p' & = 2 pi y Delta l tau \
+     y^2 Delta p' & = 2 y Delta l tau \
+$
+
+Dosadíme $tau &= - eta (dif v)/(dif y)$(rychlost bude klesat s rostoucím $y$), dostaneme:
+
+$
+    y^2 Delta p' & = - 2 y Delta l eta (dif v)/(dif y) \
+           dif v & = - (y Delta p' dif y)/(2 Delta l eta ) \
+  integral dif v & = - integral (y Delta p' dif y)/(2 Delta l eta ) \
+               v & = - (Delta p')/(4 Delta l eta ) y^2 + C \
+$
+
+$C$ určíme z okrajových podmínek:
+
+$
+                                         v(r) & = 0 \
+  - (Delta p' dif y)/(4 Delta l eta ) r^2 + C & = 0 \
+                                            C & = (Delta p')/(4 Delta l eta ) r^2 \
+$
+
+a tedy vzorec pro rychlost ve vzdálenosti $y$ od středu:
+
+$
+  v & = (Delta p')/(4 Delta l eta ) (r^2 - y^2) \
+$
+
+#pb()
+
+Ještě určíme objemový průtok $Q_V$ tak, že průřez kolmý k směru proudění rozdělíme na elementární mezikruží o ploše $dif S &= 2 pi y dif y; sq y in span(0, r)$
+
+Pak integrujeme:
+
+$
+           dif Q_V & = v dif S = (Delta p')/(4 Delta l eta ) (r^2 - y^2) 2 pi y dif y \
+  integral dif Q_V & = integral (Delta p')/(4 Delta l eta ) (r^2 - y^2) 2 pi y dif y \
+               Q_V & = (Delta p')/(4 Delta l eta ) integral (r^2 - y^2) 2 pi y dif y \
+               Q_V & = 2pi (Delta p')/(4 Delta l eta ) integral (y r^2 - y^3) dif y \
+               Q_V & = 2pi (Delta p')/(4 Delta l eta ) [(r^2 y^2)/2 - y^4/4]_0^r \
+               Q_V & = (pi Delta p')/(8 Delta l eta ) r^4 \
+$
+
+Výrazná závislost $Q_V$ na $r$!
+
+Definujeme ještě střední rychlost proudění:
+
+$
+  avg(v) & = (4 Q_V)/(pi d^2) = (4 Q_V)/(pi 4 r^2) = Q_V/(pi r^2) \
+$
+
+Odvozený vztah se nazývá *Hagen-Poiseuillův zákon*, platí pouze pro laminární proudění.
 
 #theorem(title: "Hagen-Poiseuille")[
   $
@@ -5063,56 +5219,254 @@ a průměrná rychlost - *Hagen-Poiseuille*
   $]
 ]
 
-#pb()
-=== Stokesův zákon
 
+
+#pb()
+
+====== Stokesův zákon
 #theorem(title: "Stokesův zákon")[
-  Pohybuje-li se těleso v tekutině, klade tekutina jeho pohybu odpor, který je při malé rychlosti(nehraje roli turbulentní proudění) přímo úměrný rychlosti. Pro kouli o poloměru $r$, platíí:
+  Pohybuje-li se těleso v tekutině, klade tekutina jeho pohybu odpor, který je při pomalé rychlosti úměrný její velikosti. Pro kouli o poloměru $r$ pohybující se pomalu rychlostí $v$ v neohraničeném prostředí tekutiny odvodil Stokes vztah:
 
   $
     F & = 6 pi eta r v \
   $
 ]
 
-maximální rychlost při volném pádu koule kapalinou:
+Padá-li koule kapalinou, poroste její rychlost až do chvíle kdy se odporová síla vyrovná s sílo tíhovou. Koule dosáhne mezní rychlosti $v_m$, pro kterou platí
 
 $
-  V(s - rho) g & = 6 pi eta r v_"max" \
-       v_"max" & = 2/9 (g r^2 (s-rho))/eta \
+V(rho_k-rho_t)g &= 6 pi eta r v_m\
+(V(rho_k-rho_t)g)/(6 pi eta r) &= v_m\
+v_m &= 2/9 (g r^2 (rho_k - rho_t))/eta\
 $
 
-Reynoldsovo číslo - netuším co to sakra má znamenta
-$
-  R_e & = (rho avg(v) d)/eta \
-$
+Mezní rychlost klesá s druhou mocninou poloměru koule, volného pádu kuliček lze využít k měření dynamické viskozity kapaliny.
 
-pak je tam ještě součinitel vnitřního tření
 
+====== Bezrozměrná charakterizace proudění
+*Reynoldsovo číslo* - poměr střední hodnoty kinetické energie v jednotkovém objemu a práce potřebné na překonání odporových sil ve stejném objemu.
 $
+  (1/2 rho avg(v)^2)/(2 eta avg(v)/d) &= 1/4 (rho avg(v) d)/eta\
+$
+#important[$
+R e &= (rho avg(v) d)/eta\
+$]
+
+*Součinitel vnitřního tření* - používáme k vyjádření ztráty mechanické energie při proudění kapaliny přímým potrubím
+
+#important[$
+lambda &= ((Delta p')/l d)/avg(E)_k = (2 (Delta p')/l d)/(rho avg(v)^2)
+$]
+
+pomocí Hagen-Poiseuille:
+#important[$
   lambda & = 64/R_e \
+$]
+
+#pb()
+====== Povrchové napětí kapaliny
+Souvisí s *molekulárním tlakem* v kapalinách, který vzniká výsledkem vzájemného silového působení jednotlivých molekul.
+
+To se obzvláště projevuje na povrchu kapaliny, kde jelikož síly mají přitažlivý charakter, působí povrchová vrstva *molekulární tlak* na vnitřek kapaliny.
+
+Z toho vyplývá, že k dostání částice kapaliny z vnitřku na povrch potřebujeme dodat mechanickou energii. Tuto energii nazýváme *povrchovou energií*. Kapalina má tedy tendenci zmenšovat svůj objem...
+
+Povrchová vrstva kapalin se chová jako pružná blána, jež má tendenci smrštit svůj povrch na minimum.
+
+Uvažujme blánu v obdélníku, kde se jedna hrana posouvá:
+
+
+#cetz.canvas({
+  import cetz.draw: *
+
+  let w = 4.0
+  let h = 3.2
+  let dx = 1.6
+
+  // Dashed horizontal lines inside the liquid film
+  for i in range(1, 9) {
+    let y = h * i / 9
+    line((0.15, y), (w - 0.15, y), stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(100)))
+  }
+
+  // U-shaped frame (top rail, left bar, bottom rail)
+  line((w + dx + 0.4, h), (0, h), (0, 0), (w + dx + 0.4, 0), stroke: 1.2pt)
+
+  // Initial movable bar (length l)
+  line((w, 0), (w, h), stroke: 1.2pt)
+
+  // Displaced movable bar (dashed)
+  line((w + dx, 0), (w + dx, h), stroke: (dash: "dashed", thickness: 1pt))
+
+  // Contact point nodes
+  for pos in ((w, 0), (w, h), (w + dx, 0), (w + dx, h)) {
+    circle(pos, radius: 0.07, fill: black)
+  }
+
+  // Force vector (2f')
+  line(
+    (w, h / 2),
+    (w + dx + 1.2, h / 2),
+    mark: (end: ">", fill: black),
+    stroke: 1.1pt,
+    name: "force",
+  )
+
+  // Labels
+  content((w / 2, h / 2), box(fill: white, inset: 3pt, $f$))
+  content((w + 0.25, h / 2 - 0.35), $l$)
+  content((w + dx / 2, -0.35), $d x$)
+  content((w + dx + 0.6, h / 2 + 0.35), $2 f'$)
+})
+
+Aby byl systém v rovnováze, musíme působit na příčku silou $2f'$, kterou můžeme vyjádřit následovně:
+
+$
+2 f' &= f &= 2 sigma l\
 $
 
-=== Povrchové napětí kapaliny kámo cože
-Molekulární tlak, máme tu stupidní anitinu blánu
-$
-   2 f' & = f = 2 sigma l \
-  sigma & = f/(2l) \
-$
+kde jsme zohlednili přední i zadní povrch blány
 
-práce na natažení nebo něco
+$sigma$ je koeficient závislý na druhu kapaliny...
+
 
 $
-  dif A & = f dif x = 2 l sigma dif x \
-  dif S & = 2 l dif x \
-  sigma & = (dif A)/(2 l dif x) \
+sigma &= f/(2l)\
 $
 
-najednou jen tak vole kapilární elevace a deprese
-
-kapilární tlak
+posunutí příčky o $dif x$ vyžaduje
 
 $
-  P_k & = (2 sigma)/r \
+dif A &= f dif x\
+dif A &= 2 sigma l dif x\
+$
+spojením dvou vztahů dostáváme:
+
+$
+sigma &= (dif A)/(dif S)
 $
 
-$arrow.t$ *Youngův-Laplaceův vztah*
+tedy *povrchové napětí* přestavuje plošnou hustotu *povrchové energie*, která se také nazývá *kapilární konstanta*.
+
+
+#pb()
+====== Kapilární jevy
+#theorem(title: "Youngův-Laplaceův vztah")[
+V závislosti na tom jestli převažují přitažlivé síly kapaliny nebo kapaliny a stěny nějaké tenké trubice(kapiláry), dochází k jednomu ze dvou jevů:
+
+#cetz.canvas({
+  import cetz.draw: *
+
+  let r = 2.4
+  let start-a = 15deg
+  let end-a = 165deg
+  let n-vec = 4 // vectors per side
+
+  // --- LEFT: Convex meniscus ---
+  group(name: "convex", {
+    let cx = 0.0
+    let cy = 0.0
+
+    // Liquid horizontal dashed fill beneath arc
+    for i in range(1, 8) {
+      let y = r * i / 8
+      if y < r {
+        let dx = calc.sqrt(r * r - y * y)
+        let x-lim = calc.min(dx, r * calc.cos(start-a))
+        if x-lim > 0.15 {
+          line(
+            (cx - x-lim + 0.1, cy + y),
+            (cx + x-lim - 0.1, cy + y),
+            stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)),
+          )
+        }
+      }
+    }
+
+    // Meniscus boundary arc
+    arc(
+      (cx + r * calc.cos(start-a), cy + r * calc.sin(start-a)),
+      start: start-a,
+      stop: end-a,
+      radius: r,
+      stroke: 1.2pt,
+    )
+
+    // Inward normal force vectors
+    for k in range(1, n-vec + 1) {
+      let da = (90deg - start-a) * k / (n-vec + 1)
+      for a in (90deg - da, 90deg + da) {
+        let p0 = (cx + r * calc.cos(a), cy + r * calc.sin(a))
+        let p1 = (cx + (r - 1.1) * calc.cos(a), cy + (r - 1.1) * calc.sin(a))
+        line(p0, p1, mark: (end: ">", fill: black), stroke: 0.9pt)
+      }
+    }
+
+    // Central resultant force vector (downward)
+    line((cx, cy + r), (cx, cy - 0.9), mark: (end: ">", fill: black), stroke: 1.2pt)
+  })
+
+  // --- RIGHT: Concave meniscus ---
+  group(name: "concave", {
+    let cx = 6.2
+    let cy = 2.6
+    let start-b = 195deg
+    let end-b = 345deg
+
+    // Liquid horizontal dashed fill below arc
+    let y-min = cy - r - 0.7
+    let y-max = cy + r * calc.sin(start-b)
+    let steps = 8
+    for i in range(0, steps) {
+      let y = y-min + (y-max - y-min) * i / (steps - 1)
+      let x-outer = r * calc.cos(start-b) * -1
+      if y < cy - r {
+        line(
+          (cx - x-outer, y),
+          (cx + x-outer, y),
+          stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)),
+        )
+      } else {
+        let dy = cy - y
+        let x-inner = calc.sqrt(r * r - dy * dy)
+        line((cx - x-outer, y), (cx - x-inner - 0.1, y), stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)))
+        line((cx + x-inner + 0.1, y), (cx + x-outer, y), stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)))
+      }
+    }
+
+    // Meniscus boundary arc
+    arc(
+      (cx + r * calc.cos(start-b), cy + r * calc.sin(start-b)),
+      start: start-b,
+      stop: end-b,
+      radius: r,
+      stroke: 1.2pt,
+    )
+
+    // Outward normal force vectors (originating inside liquid, pointing toward center of curvature)
+    for k in range(1, n-vec + 1) {
+      let da = (270deg - start-b) * k / (n-vec + 1)
+      for a in (270deg - da, 270deg + da) {
+        let p0 = (cx + (r + 0.45) * calc.cos(a), cy + (r + 0.45) * calc.sin(a))
+        let p1 = (cx + (r - 0.85) * calc.cos(a), cy + (r - 0.85) * calc.sin(a))
+        line(p0, p1, mark: (end: ">", fill: black), stroke: 0.9pt)
+      }
+    }
+
+    // Central resultant force vector (upward)
+    line((cx, cy - r), (cx, cy + 0.9), mark: (end: ">", fill: black), stroke: 1.2pt)
+  })
+})
+
+Vzniká nám tedy navíc tlak *kapilární*.
+
+Pro ten platí vztah:
+
+$
+p_k &= (2sigma)/(r)
+$
+
+kde $r$ je křivost povrchu kapaliny či kapky.
+
+Tato rovnice se nazývá *Youngův-Laplaceův vztah*
+]

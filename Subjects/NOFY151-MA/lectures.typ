@@ -3503,9 +3503,189 @@ $
   $
     f(x) ~ g(x) equiv lim_(x->a) f(x)/g(x) = 1\
   $
-  + pokud $g>0$ na $P(a, delta)$, potom definujeme
+  + pokud $g>0$ na $P(a, delta)$, potom definujeme relace $cal(o)$ a $cal(O)$
   $
     f(x) & = cal(o)(g(x)); x->a equiv lim_(x->a) f(x)/g(x) = 0 \
     f(x) & = cal(O)(g(x)); x->a equiv exists xi,c>0: abs(f(x)) <= c g(x) forall x in P(a, xi)
   $
+
+  např.
+
+  $
+                  (sin x)/x -> 1 & <=> sin x ~ x \
+    (sin x - x )/(-1/6 x^3) -> 1 & <=> sin x - x ~ - 1/6 x^3 \
+  $
+
+  nebo
+
+  $
+    lim_(x->infinity) (x^n)/(e^x) = 0 <=> x^n = cal(o)(e^x)
+  $
 ]
+
+== Poznnámky a příklady a příklady
+===
+$
+  f(x) & = cal(o)(g(x)); x->a \
+       & => lim_(x->a) f(x)/g(x) = 0 \
+       & => exists C in RR: abs(f(x)/g(x)) <= C; sq x in P(a, xi) \
+       & => abs(f(x)) <= C g(x); sq x in P(a, xi) \
+       & => f(x) = cal(O) (g(x)); x->a
+$
+
+===
+$
+  f_1 (x) & = cal(O) (g_1(x)); x->a \
+  f_2 (x) & = cal(O) (g_2(x)); x->a \
+$
+potom
+$
+  f_1 f_2 & =cal(O)(g_1 g_2); x->a \
+$
+
+#pb()
+=== $~$ je relace ekvivalence
+očekáváme 3 vlastnostni pro ekvivalenci
++ $f ~ f$
++ $f ~ g <=> g ~ f$
++ $(f ~ g) and (g ~ h) => f ~ h$
+
+== Nedodělávky k limitám
+=== Derivace(vlastní vs $infinity$)
+Máme nevlastní limitu, můžeme mít tedy i nevlastní derivaci
+
+např.
+$
+     f(x) & = sgn(x) \
+          \
+  sgn'(0) & = lim_(x->0) (sgn(x) - sgn(0))/x \
+          & = lim_(x->0) sgn(x)/x = lim_(x->0) 1/abs(x) = +infinity
+$
+
+nekonečná derivace nemusí mít význam tečny (funkce nemusí být spojitá)
+
+=== l'Hopital
+#claim[
+  je-li $f$ spojitá zprava v $a$ a existuje-li limita $lim_(x->a_+) f(x) = L$, pak $f'_+(a) = L$
+]
+
+#proof[
+  $
+    f'_+(a) = lim_(x->a_+) (f(x) - f(a))/(x-a) = 0/0 space checkmark = lim_(x->a_+) (f'(x))/1 = L
+  $
+]
+
+#pb()
+== Číselné posloupnosti (pro chvíli oddechu 😇😇😇)
+Posloupnosti jsou víceméně jenom diskrétní funkce...
+
+$
+  f: NN->RR
+$
+
+#cetz.canvas({
+  import cetz.draw: *
+
+  let vals = (1, 2.5, 1.6667, 2.25, 1.8, 2.1667, 1.8571, 2.125)
+
+  line((0, 0), (9.6, 0), mark: (end: ">"))
+  line((0, 0), (0, 3.3), mark: (end: ">"))
+
+  line((0, 2), (9.3, 2), stroke: (paint: gray, dash: "dashed"))
+
+  for (i, v) in vals.enumerate() {
+    let n = i + 1
+    circle((n, v), radius: 0.09, fill: black, stroke: none)
+    content((n, 0), [#n], anchor: "north", padding: 0.12)
+  }
+
+  content((0, 0), [$0$], anchor: "north-east", padding: 0.08)
+  content((9.6, 0), [$n$], anchor: "west", padding: 0.1)
+  content((0, 3.3), [$a_n$], anchor: "south", padding: 0.1)
+  content((9.3, 2), [$L$], anchor: "west", padding: 0.1)
+})
+
+Většina vět a tvrzení nám projde i tady jestliže si posloupnost nahradíme následující funkcí
+
+#cetz.canvas({
+  import cetz.draw: *
+
+  let vals = (1, 2.5, 1.6667, 2.25, 1.8, 2.1667, 1.8571, 2.125)
+
+  line((0, 0), (9.6, 0), mark: (end: ">"))
+  line((0, 0), (0, 3.3), mark: (end: ">"))
+
+  line((0, 2), (9.3, 2), stroke: (paint: gray, dash: "dashed"))
+
+  for (i, v) in vals.enumerate() {
+    let n = i + 1
+    circle((n, v), radius: 0.09, fill: black, stroke: none)
+    line((n, v), (n + 1 - 0.09, v))
+    circle((n + 1, v), radius: 0.09, stroke: (paint: black))
+    content((n, 0), [#n], anchor: "north", padding: 0.12)
+  }
+
+  content((0, 0), [$0$], anchor: "north-east", padding: 0.08)
+  content((9.6, 0), [$n$], anchor: "west", padding: 0.1)
+  content((0, 3.3), [$a_n$], anchor: "south", padding: 0.1)
+  content((9.3, 2), [$L$], anchor: "west", padding: 0.1)
+})
+
+=== Definice posloupnosti
+#definition(title: "Číselná posloupnost")[
+  Posloupností nazveme funkci $a : NN -> RR ("nebo "CC)$.
+
+  Místo $a(n)$ používáme zpravidla značení $a_n$\ a samotnou posloupnost značíme ${a-n}_(n=1)^infinity$ nebo jen ${a_n}$
+
+  Prozatím budeme pracovat jen s reálnými posloupnostmi.
+]
+
+=== Limita posloupnosti
+#definition(title: "Limita posloupnosti")[
+  Nechť ${a_n}_(n=1)^infinity$ je posloupnost reálných čísel a $L in avg(RR)$.
+
+  Pak říkáme, že posloupnost ${a_n}$ má limitu $L$ (značíme $display(lim_(n->infinity) a_n = L)$), jestliže platí:
+
+  $
+    forall epsilon > 0 exists N in NN: forall n in NN:(n>=N) => a_n in U(L,epsilon)
+  $
+]
+
+#pb()
+=== Poznámky a příklady
+==== Zápis posloupností
+(1.)
+
+$
+  {1/n^4}_(n=1)^infinity -> (1, 1/2^4, 1/3^3, dots)
+$
+problém - posloupnost
+$
+  {1/((n-3) log(n))}_(n=1)^infinity
+$
+není definována ve dvou bodech 1 a 3 - *IGNORUJEME TO* 🚨🚨🚨
+
+
+(jelikož limita nezávisí na libovolném konečném počtu prvků posloupnosti)
+
+můžeme tedy klidně předefinovat na:
+$
+  {1/((n-3) log(n))}_(n=4)^infinity
+$
+
+==== Výpočet limity posloupnosti
+Počítáme podobně jako limity funkcí v nekonečnu. Platí (s takřka identickými důkazy):
++ Jednoznačnost limity
++ Aritmetika limit
++ Jeden strážník 👮
++ Dva strážníci 👮👮
++ Tři strážníci 👮👮👮
++ Čtyři strážníci 👮👮👮👮
++ Pět strážníků 👮👮👮👮👮
+...
+
+podobně i růstová škála
+
+$
+  log n, n^k, a^n, n^n + "někde " n!
+$

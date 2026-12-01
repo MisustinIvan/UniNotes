@@ -375,7 +375,7 @@ $
 - řešíme separací proměnných
 
 $
-  integral (d y)/(f (y)) = integral g(x) dx\
+  integral (d y)/(f (y)) = integral g(x) dif x\
 $
 ===== Neseparovatelná
 $$
@@ -1686,4 +1686,243 @@ $
 Popis v neinerciální soustavě
 $
   m attach(ar(a), tl: N) = ar(F)^"pravé" - m(ar(A) + attach(ar(a), tl: N) + 2 ar(omega) times attach(ar(v), tl: N) + ar(alpha) times attach(ar(r), tl: N) + ar(omega) times (ar(omega) times attach(ar(r), tl: N)))
+$
+
+#pb()
+== Zase Krtouš - pokračujeme
+=== Počítáme délku křivky
+
+$
+               A & = A(xi) \
+  A(xi + dif xi) & = A(xi) + (dif ar(A))/(dif ar(s)) \
+           dif s & = abs(dif ar(s)) \
+       dif ar(s) & = ar(t) dif xi \
+           dif s & = abs(t) dif xi
+$
+
+a pak délka křivky
+
+$
+  s & = integral dif s = integral_(xi_1)^(xi_2) abs(ar(t)) dif xi
+$
+
+
+==== např. obvod elipsy
+
+$
+  x & = a cos psi \
+  y & = b sin psi \
+$
+
+vypočítáme tečný vektor
+
+$
+  t^x & = (dif x)/(dif psi) = - a sin psi \
+  t^y & = (dif y)/(dif psi) = b cos psi \
+$
+
+a tedy
+$
+  abs(ar(t)) & = sqrt(a^2 sin^2 psi + b^2 cos^2 psi) = b sqrt(1- (a^2/b^2 -1) sin^2 psi)
+$
+
+pak délka elipsy
+
+$
+  integral_0^(2pi) abs(ar(t)) dif psi & = integral_0^(2pi) b sqrt(1- (a^2/b^2 -1) sin^2 psi) dif psi
+$
+
+jo a tohle nejde vypočítat btw 😁
+
+asi vyjádřeno nějak tabulkově nebo co
+$
+  = 4 b E(1-a^2/b^2)
+$
+
+#pb()
+
+==== spirála
+
+popisujeme v polárních souřadnicích
+$
+  rho & = rho_0 exp(t/tau) \
+  psi & = omega t \
+$
+
+pak v kartézských
+$
+  x & = rho cos phi \
+  y & = rho sin phi \
+$
+
+$
+  v^x & = (dif x)/(dif t) = dt(x) = dt(rho) cos phi + rho dt(cos) phi = 1/tau rho cos phi - omega rho sin phi \
+  v^y & = dt(y) = dt(rho) sin phi + rho dt(sin) phi = 1/tau rho sin phi + omega rho cos phi \
+$
+
+$
+  abs(ar(v)) & = sqrt(rho^2/tau^2 (cos^2 phi + sin^2 phi) + omega^2 rho^2 (sin^2 phi + sin^2 phi))
+  &= rho sqrt(tau^(-2) + omega^2)
+$
+
+tedy délka:
+$
+  s & = integral_(-infinity)^t abs(ar(v)) dif t \
+    & = sqrt(tau^(-2) + omega^2) rho integral_(-infinity)^t exp(t/tau) dif t \
+    & = sqrt(tau^(-2) + omega^2) rho tau [exp(t/tau)]_(-infinity)^t \
+    & = sqrt(1 + (omega tau)^2) rho(t) \
+$
+
+#pb()
+==== Práce
+Máme v prostoru silové pole $ar(F)$. Skrz pole vede křivka $A = A(xi)$. Jakou práci $W$ vykonáme na této dráze?
+
+$
+  dif W & = ar(F) dp dif ar(s) = ar(F) dp ar(t) dif xi \
+$
+
+pak celková práce:
+
+$
+  delta W &= integral ar(F) dif ar(s) = integral_(xi_1)^(xi_2) ar(F) dp ar(t) dif xi = integral_(t_1)^(t_2) ar(F) dp ar(v) dif t\
+$
+
+v případě že
+
+$
+  ar(F) & = ar(nabla) Phi
+$
+
+pak
+
+$
+  integral ar(F) dif ar(s) &= integral_(xi_1)^(xi_2) (ar(nabla) Phi) dp ar(t) dif xi &= integral_(xi_1)^(xi_2) (dif Phi)/(dif xi) dif xi = [Phi]_(x_2)^(x_1)\
+$
+
+#pb()
+=== 2D(Plošné) integrálky ✨✨✨
+Nejprve parametrizace plochy
+
+*(1.)*
+$
+  A & = A(xi^1, xi^2)
+$
+
+*(2.)*
+
+hledáme ekvipotenciálu $xi = "konst"$
+
+máme tečné vektory $ar(t)_1, ar(t)_2$ ve dvou směrech kde to parametrizuji
+
+tedy normála bude
+$
+  ar(nu) = (ar(t)_1 times ar(t)_2)/(abs(ar(t)_1 times ar(t)_2)) = (ar(nabla) xi)/(abs(ar(nabla) xi))
+$
+
+pro danou normálu chceme elementární ploška kolem normály a víme, že ploška elementárního kosodélníku bude $dif S &= abs(dif ar(s)_1 times dif ar(s)_2)$, kde $dif ar(s)_n = ar(t)_n dif xi^n$
+
+tedy
+
+$
+  dif S & = abs(ar(t)_1 times ar(t)_2) dif xi^1 dif xi^2 \
+  dif ar(S) & = ar(nu) dif S \
+  dif ar(S) & = (ar(t)_1 times ar(t)_2)/(abs(ar(t)_1 times ar(t)_2)) abs(ar(t)_1 times ar(t)_2) dif xi^1 dif xi^2 = (ar(t)_1 times ar(t)_2) dif xi^1 dif xi^2 = dif ar(s)_1 times dif ar(s)_2\
+$
+
+a pak tedy integrace funkce na ploše:
+
+$
+  integral_S f dif S & = integral.double_"meze integrace" f dp (ar(t)_1 times ar(t)_2) dif xi^1 dif xi^2 \
+$
+
+pro "průtok" plochou
+$
+  integral_S ar(E) dif ar(S) & = integral.double_"meze integrace" ar(E) dp (ar(t)_1 times ar(t)_2) dif xi^1 dif xi^2 \
+$
+
+==== Jednodušší případ - ortogonální parametrizace
+v každém bodě plochy platí $ar(t)_1 perp ar(t)_2$ a dostávám obdélníčky, tedy
+
+$
+  dif S & = dif s_1 dif s_2 = abs(t)_1 abs(t)_2 dif xi^1 dif xi^2 \
+$
+
+#pb()
+
+===== např. - Plocha kruhu
+
+$z & = "konst"$, parametrizujeme $rho, phi$, jelikož pracujeme v ortogonálních souřadnicích(lokálně), můžeme zapsat
+
+$
+  dif S & = dif s_rho dif s_phi = abs(ar(t)_rho) abs(ar(t)_phi) dif rho dif phi = rho dif rho dif phi \
+$
+tedy plocha:
+
+$
+  S & = integral_0^(rho_0) integral_0^(2pi) rho dif rho dif phi = 2pi integral_0^(rho_0) rho dif rho = (2pi)/2[rho^2]_0^(rho_0) = pi rho_0^2\
+$
+
+===== např. - Plocha sféry
+
+$r = "konst"$
+$
+  dif S & = dif s_theta dif s_phi = abs(ar(t)_1) abs(ar(t)_2) dif theta dif rho = r^2 sin theta dif theta dif phi
+$
+
+plocha tedy:
+
+$
+  S & = integral_0^(2pi) integral_0^pi r^2 sin theta dif theta dif phi = r^2 2pi integral sin theta dif theta = r^2 2pi [-cos theta]_0^pi = 4pi r_0^2\
+$
+
+===== např. - Plocha kužele
+$theta &= theta_0 = "konst"$
+
+$
+  integral dif S &= integral_0^r_0 integral_0^(2pi) r sin theta_0 dif r dif theta = pi sin theta_0 [r^2]_0^(r_0) = pi r_0^2 sin theta_0\
+$
+
+===== např. - Plocha elipsy
+$
+  x^2/a^2 + y^2/b^2 & = 1 \
+                  x & = a cos psi \
+                  y & = b sin psi \
+$
+
+$
+  dif S & = dif x dif y \
+$
+
+$
+  S & = integral dif S = integral.double dif x dif y = integral_(-a)^a integral_(-sqrt(b(1-x^2/a^2)))^sqrt(1-x^2/a^2) dif y dif x = integral_(-a)^a 2b sqrt(1- x^2/a^2) dif x\
+  \
+  &"substituce"\
+  x/a &= sin alpha\
+  (dif x)/a &= cos alpha dif alpha\
+  \
+  &= 2b integral_(-pi/2)^(pi/2) cos^2 alpha a dif alpha\
+  &= 2b integral_(-pi/2)^(pi/2) (1 + cos 2 alpha)/2 a dif alpha = a b [alpha + 1/2 sin 2 alpha]_(-pi/2)^(pi/2) = pi a b\
+$
+
+#pb()
+nebo také
+
+$
+     x & = zeta a cos psi \
+     y & = zeta b sin psi \
+  zeta & in (0,1) \
+   psi & in (0, 2pi)
+$
+
+tedy
+$
+                       dif S & = dif s_zeta dif s_phi = abs(ar(t)_zeta times ar(t)_psi) dif zeta dif psi \
+                  ar(t)_zeta & = (dif x)/(dif zeta) ar(e)_y = a cos psi ar(e)_x + b sin psi ar(e)_y \
+                   ar(t)_psi & = - zeta a sin psi ar(e)_x + zeta b cos psi ar(e)_y \
+  ar(t)_zeta times ar(t)_psi & = dots = a b zeta ar(e)_z \
+                       dif S & = a b zeta dif zeta dif psi \
+$
+
+$
+  S & = integral_0^1 integral_0^(2 pi) a b zeta dif psi dif zeta = 2 pi a b integral_0^1 zeta dif zeta = 2 pi a b [1/2 zeta^2]_0^1 = pi a b
 $

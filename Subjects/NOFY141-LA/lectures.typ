@@ -1828,3 +1828,211 @@ nepraktické pro velké matice
 
   Jestliže je matice regulární, jsou prvky na diagonále nenulové.
 ]
+
+#pb()
+#theorem(title: "Laplaceův rozvoj podle řádku/sloupce")[
+  Nechť $A in FF^(n times n); j in {1 dots n}$, pak
+
+  $
+    det A & = sum_(i=1)^n (-1)^(i+j) a_(i, j) det A_(i,j)
+  $
+
+  kde $A_(i,j)$ je matice vzniklá vynecháním i-tého řádku a j-tého sloupce
+
+  Analogicky definujeme rozvoj podle řádku
+
+  Determinant tedy můžeme definovat rekurzivně
+]
+
+#proof[
+  $
+    ar(a)_j & = sum_(i=1)^n a_(i,j) ar(e)_i\
+    det matcol(ar(a)_1, dots, sum_(i=1)^n a_(i,j) ar(e)_i, dots, ar(a)_n) &=^"multilinearita" sum_(i=1)^n a_(i,j) det matcol(ar(a)_1, dots, ar(e)_i, dots ar(a)_n)
+  $
+
+  mám součet determinantů následujících matic, tedy:
+  $
+    dmat(
+      a_11, a_12, dots, 0, dots a_(1n);
+      , , , dots.v, ;
+      , , , 1, ;
+      , , , dots.v, ;
+      a_(n 1), a_(n 2), dots, 0, dots a_(n n);
+    )
+  $
+
+  přesunu $1$ do rohu, zaplatím změnou znaménka $i+j$ posunutími, tedy
+
+  $
+    (-1)^(i+j) det dmat(
+      A_(i,j), 0;
+      0, 1
+    ) = (-1)^(i+j) det A_(i,j)
+  $
+
+  a determinant původní matice tedy:
+
+  $
+    det A & = sum_(i=1)^n a_(i,j) (-1)^(i+j) det A_(i,j)
+  $
+
+]
+
+#pb()
+#theorem(title: "Cramerovo pravidlo")[
+  Nechť $A in FF^(n times n)$ regulární, $ar(b) in FF^n$.
+
+  Označme $A_(i, ar(b))$ matici vzniklou nahrazením i-tého sloupce vektorem $ar(b)$.
+
+  Pak i-tá složka vektoru $ar(x)$ splňujícího $A ar(x) = ar(b)$ splňuje:
+
+  $
+    x_i & = (det A_(i,ar(b)))/(det A) \
+  $
+
+  Tedy máme explicitní vzorec pro i-tý prvek vektoru řešení SLR.
+]
+
+#proof[
+  $A ar(x) = ar(b) <=> ar(b) &= sum_(j=1)^n x_j ar(a)_j$
+
+  pak
+  $
+    det A_(i, ar(b)) & = det matcol(ar(a)_1, dots, ar(b), dots, ar(a)_n) \
+    & = sum_(j=1)^n x_j det matcol(ar(a)_1, dots ar(a)_j, dots ar(a)_n) = "0 pro "i!=j", zbývá tedy jen prvek" \
+    & = x_i det A \
+  $
+  tedy
+  $
+    x_i & = (det A_(i,ar(b)))/(det A)
+  $
+]
+
+#corollary(title: "Vztah mezi inverzní maticí a determinantem")[
+  $
+    ar(x) & = inv(A) ar(b) \
+  $
+
+  spec.
+
+  $
+    ar(b) & = ar(e)_j; sq A ar(x) & = ar(e)_j <=> ar(x) "je j-tý sloupec" inv(A) \
+  $
+
+  podle Cramerova pravidla:
+  $
+    (inv(A))_(i,j) & = (det A_(i, ar(e)_j))/(det A) = 1/(det A) det matcol(ar(a)_1, dots, ar(e)_(j=i), dots, ar(a)_n) = 1/(det A) (-1)^(i+j) det A_(j,i) \
+  $
+
+  označíme $(-1)^(i+j) det A_(j,i)$ *algebraickým doplňkem*(kofaktorem) prvku $a_(j,i)$
+
+  Vezmeme matici algebraických doplňků - *adjungovanou matici*(transponovanou matici algebraických doplňků), značíme $adj(A)$, pak
+
+  $
+    inv(A) & = 1/(det A) adj(A) \
+  $
+
+  pozor, *adjugate $equiv$ adjungovaná*, *adjoint $equiv$ sdružená*
+]
+
+#pb()
+#theorem[
+  Pokud $A in FF^(n times n)$ regulární, pak
+
+  $
+    inv(A) = 1/(det A) adj(A)\
+  $
+
+  např.
+
+  $
+    inv(
+      mat(
+        a, b;
+        c, d
+      )
+    ) = 1/(a d - b c) dmat(
+      d, -b;
+      -c, a
+    )
+  $
+]
+
+#theorem[
+  $A,B in FF^(n times n)$, pak $det (A B) = det A det B$
+]
+
+#proof[
+  (1.) $A$ nebo $B$ je singulární, pak i součin je singulární -> $det (A B) = 0$
+
+  (2.) $A,B$ jsou regulární
+
+  poznatek: regulární matice se dá napsat jako součin elementárních matic
+
+  $A &= E_1 A' = E_2 E_1 A'' = E_n E_(n-1) dots E_1 E$
+
+  *Lemma*: tedy můžeme regulární matici vyjádřit jako součin elementárních matic
+
+  Předpokládejme tedy, že $A = E_1 E_2 dots E_p$
+
+  pak $A B = E_1 E_2 dots E_p B$ - násobení $A B$ jsou elementární úpravy na $B$
+
+  jak vypadají determinanty elementárních matic?
+  + prohození řádků - $det = -1$
+  + násboení konstantou - $det = r$
+  + přičtení řádku - $det = 1$
+
+  tedy pro determinant série násobení elementárními maticemi prostě pronásobím jejich determinanty
+
+  a tedy
+
+  $
+    det (A B) & = det E_1 dots det E_p det E_(p+1) dots det E_q \
+              & = det A det B
+  $
+]
+
+#pb()
+#corollary(title: "Determinanty podobných matic")[
+  $R in FF^(n times n)$ regulární, $A in FF^(n times n)$
+
+  + $det inv(R) = 1/(det R)$
+  + $det inv(R) A R = det A$
+
+  => tedy *podobné matice mají stejný determinant*
+
+]
+
+#proof[
+  + $inv(R) R = E => det inv(R) det R = 1 => det inv(R) = 1/(det R)$
+  + $det inv(R) A R = 1/(det R) det A det R = det A$
+]
+
+#corollary(title: "Determinant endomorfismu")[
+  $
+    f in end(V); sq [f]_B^B; [f]_(B')^(B') = [id]_B^(B') [f]_B^B [id]_(B')^B\
+  $
+
+  pak tedy lze definovat determinant endomorfismu $det f := det [f]_B^B$ který je stejný vůči libovolné bázi
+]
+
+#corollary(title: "Invariance stopy")[
+  $
+    tr A & = tr inv(R) A R
+  $
+
+  a definujeme stopu endomorfismu $f in end(V); tr f := tr [f]_B^B$ vůči libovolné bázi stejná
+]
+
+#claim(title: "Determinant jako změna objemu")[
+  $B = (v_1, v_2)$ báze, $->^f C (w_1, w_2) = (v_1, v_1 + k v_2)$
+
+  obsah rovnoběžníku vytyčeného $v_1, v_2$ se změní $det f$
+
+
+  $
+    [f]_B^B = dmat(1, 0; k, 1)
+  $
+
+  tedy pro $g in end(V)$ je $g = g_1 compose g_2 compose dots$ složením elementárních endomorfismů.
+]

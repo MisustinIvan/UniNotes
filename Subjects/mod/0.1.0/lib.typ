@@ -63,6 +63,7 @@
 #let diag = math.op("diag")
 #let nul = math.op("nul")
 #let inv(body) = $body^(-1)$
+#let adj = math.op("adj")
 #let span(..args) = $lr(chevron.l #args.pos().join($,$) chevron.r)$
 #let dmat(..args) = {
   let wrap(cell) = math.display(cell)
