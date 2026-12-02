@@ -5235,9 +5235,9 @@ Odvozený vztah se nazývá *Hagen-Poiseuillův zákon*, platí pouze pro lamin�
 Padá-li koule kapalinou, poroste její rychlost až do chvíle kdy se odporová síla vyrovná s sílo tíhovou. Koule dosáhne mezní rychlosti $v_m$, pro kterou platí
 
 $
-V(rho_k-rho_t)g &= 6 pi eta r v_m\
-(V(rho_k-rho_t)g)/(6 pi eta r) &= v_m\
-v_m &= 2/9 (g r^2 (rho_k - rho_t))/eta\
+                 V(rho_k-rho_t)g & = 6 pi eta r v_m \
+  (V(rho_k-rho_t)g)/(6 pi eta r) & = v_m \
+                             v_m & = 2/9 (g r^2 (rho_k - rho_t))/eta \
 $
 
 Mezní rychlost klesá s druhou mocninou poloměru koule, volného pádu kuliček lze využít k měření dynamické viskozity kapaliny.
@@ -5246,16 +5246,16 @@ Mezní rychlost klesá s druhou mocninou poloměru koule, volného pádu kuliče
 ====== Bezrozměrná charakterizace proudění
 *Reynoldsovo číslo* - poměr střední hodnoty kinetické energie v jednotkovém objemu a práce potřebné na překonání odporových sil ve stejném objemu.
 $
-  (1/2 rho avg(v)^2)/(2 eta avg(v)/d) &= 1/4 (rho avg(v) d)/eta\
+  (1/2 rho avg(v)^2)/(2 eta avg(v)/d) & = 1/4 (rho avg(v) d)/eta \
 $
 #important[$
-R e &= (rho avg(v) d)/eta\
+  R e & = (rho avg(v) d)/eta \
 $]
 
 *Součinitel vnitřního tření* - používáme k vyjádření ztráty mechanické energie při proudění kapaliny přímým potrubím
 
 #important[$
-lambda &= ((Delta p')/l d)/avg(E)_k = (2 (Delta p')/l d)/(rho avg(v)^2)
+  lambda & = ((Delta p')/l d)/avg(E)_k = (2 (Delta p')/l d)/(rho avg(v)^2)
 $]
 
 pomocí Hagen-Poiseuille:
@@ -5322,7 +5322,7 @@ Uvažujme blánu v obdélníku, kde se jedna hrana posouvá:
 Aby byl systém v rovnováze, musíme působit na příčku silou $2f'$, kterou můžeme vyjádřit následovně:
 
 $
-2 f' &= f &= 2 sigma l\
+  2 f' & = f & = 2 sigma l \
 $
 
 kde jsme zohlednili přední i zadní povrch blány
@@ -5331,19 +5331,19 @@ $sigma$ je koeficient závislý na druhu kapaliny...
 
 
 $
-sigma &= f/(2l)\
+  sigma & = f/(2l) \
 $
 
 posunutí příčky o $dif x$ vyžaduje
 
 $
-dif A &= f dif x\
-dif A &= 2 sigma l dif x\
+  dif A & = f dif x \
+  dif A & = 2 sigma l dif x \
 $
 spojením dvou vztahů dostáváme:
 
 $
-sigma &= (dif A)/(dif S)
+  sigma & = (dif A)/(dif S)
 $
 
 tedy *povrchové napětí* přestavuje plošnou hustotu *povrchové energie*, která se také nazývá *kapilární konstanta*.
@@ -5352,121 +5352,428 @@ tedy *povrchové napětí* přestavuje plošnou hustotu *povrchové energie*, kt
 #pb()
 ====== Kapilární jevy
 #theorem(title: "Youngův-Laplaceův vztah")[
-V závislosti na tom jestli převažují přitažlivé síly kapaliny nebo kapaliny a stěny nějaké tenké trubice(kapiláry), dochází k jednomu ze dvou jevů:
+  V závislosti na tom jestli převažují přitažlivé síly kapaliny nebo kapaliny a stěny nějaké tenké trubice(kapiláry), dochází k jednomu ze dvou jevů:
+
+  #cetz.canvas({
+    import cetz.draw: *
+
+    let r = 2.4
+    let start-a = 15deg
+    let end-a = 165deg
+    let n-vec = 4 // vectors per side
+
+    // --- LEFT: Convex meniscus ---
+    group(name: "convex", {
+      let cx = 0.0
+      let cy = 0.0
+
+      // Liquid horizontal dashed fill beneath arc
+      for i in range(1, 8) {
+        let y = r * i / 8
+        if y < r {
+          let dx = calc.sqrt(r * r - y * y)
+          let x-lim = calc.min(dx, r * calc.cos(start-a))
+          if x-lim > 0.15 {
+            line(
+              (cx - x-lim + 0.1, cy + y),
+              (cx + x-lim - 0.1, cy + y),
+              stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)),
+            )
+          }
+        }
+      }
+
+      // Meniscus boundary arc
+      arc(
+        (cx + r * calc.cos(start-a), cy + r * calc.sin(start-a)),
+        start: start-a,
+        stop: end-a,
+        radius: r,
+        stroke: 1.2pt,
+      )
+
+      // Inward normal force vectors
+      for k in range(1, n-vec + 1) {
+        let da = (90deg - start-a) * k / (n-vec + 1)
+        for a in (90deg - da, 90deg + da) {
+          let p0 = (cx + r * calc.cos(a), cy + r * calc.sin(a))
+          let p1 = (cx + (r - 1.1) * calc.cos(a), cy + (r - 1.1) * calc.sin(a))
+          line(p0, p1, mark: (end: ">", fill: black), stroke: 0.9pt)
+        }
+      }
+
+      // Central resultant force vector (downward)
+      line((cx, cy + r), (cx, cy - 0.9), mark: (end: ">", fill: black), stroke: 1.2pt)
+    })
+
+    // --- RIGHT: Concave meniscus ---
+    group(name: "concave", {
+      let cx = 6.2
+      let cy = 2.6
+      let start-b = 195deg
+      let end-b = 345deg
+
+      // Liquid horizontal dashed fill below arc
+      let y-min = cy - r - 0.7
+      let y-max = cy + r * calc.sin(start-b)
+      let steps = 8
+      for i in range(0, steps) {
+        let y = y-min + (y-max - y-min) * i / (steps - 1)
+        let x-outer = r * calc.cos(start-b) * -1
+        if y < cy - r {
+          line(
+            (cx - x-outer, y),
+            (cx + x-outer, y),
+            stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)),
+          )
+        } else {
+          let dy = cy - y
+          let x-inner = calc.sqrt(r * r - dy * dy)
+          line((cx - x-outer, y), (cx - x-inner - 0.1, y), stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)))
+          line((cx + x-inner + 0.1, y), (cx + x-outer, y), stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)))
+        }
+      }
+
+      // Meniscus boundary arc
+      arc(
+        (cx + r * calc.cos(start-b), cy + r * calc.sin(start-b)),
+        start: start-b,
+        stop: end-b,
+        radius: r,
+        stroke: 1.2pt,
+      )
+
+      // Outward normal force vectors (originating inside liquid, pointing toward center of curvature)
+      for k in range(1, n-vec + 1) {
+        let da = (270deg - start-b) * k / (n-vec + 1)
+        for a in (270deg - da, 270deg + da) {
+          let p0 = (cx + (r + 0.45) * calc.cos(a), cy + (r + 0.45) * calc.sin(a))
+          let p1 = (cx + (r - 0.85) * calc.cos(a), cy + (r - 0.85) * calc.sin(a))
+          line(p0, p1, mark: (end: ">", fill: black), stroke: 0.9pt)
+        }
+      }
+
+      // Central resultant force vector (upward)
+      line((cx, cy - r), (cx, cy + 0.9), mark: (end: ">", fill: black), stroke: 1.2pt)
+
+      content((0, -1.5), [Kapilární elevace])
+      content((6.0, -1.5), [Kapilární deprese])
+    })
+  })
+
+  Vzniká nám tedy navíc tlak *kapilární*.
+
+  Pro ten platí vztah:
+
+  $
+    p_k & = (2sigma)/(r)
+  $
+
+  kde $r$ je křivost povrchu kapaliny či kapky.
+
+  Tato rovnice se nazývá *Youngův-Laplaceův vztah*
+]
+
+#pb()
+== Vlnění
+ve směru $x_1$
+$
+              u_0 (t) & = A sin omega t \
+  "pro bod" P(x): tau & = x/v "čas" \
+$
+
+stejné výchylky zdroje a $P$ $t - tau, t-x/v$
+
+$
+  u(x,t) & = u_0(t-tau) = u_0(t -x/v) \
+  u(x,t) & = A sin omega(t-tau) = A sin omega(t -x/v) "Vlnová funkce" \
+$
+
+*Vlnová délka* $lambda$
+$
+                 u(x-lambda, t) & = u(x,t) \
+  A sin omega (t- (x-lambda)/v) & = A sin omega(t- x/v) \
+       pt(u)/pt(t) |_(x-lambda) & = pt(u)/pt(t) |_x \
+         omega(t- (x-lambda)/v) & = omega (t-x/v) + 2pi \
+$
+#important[$
+    (omega lambda)/v & = 2pi \
+  ((2pi)/T lambda)/v & = 2pi \
+            lambda/v & = T \
+              lambda & = v T \
+                   v & = lambda f \
+$]
+
+tedy
+
+$
+  u(x,t) & = A sin 2pi (t/T - x/lambda) \
+$
+nebo vlnové číslo:
+$
+       k & = (2pi)/lambda \
+  u(x,t) & = A sin (omega t - k x)
+$
+
+#pb()
+=== Vlnová rovnice
+
+$
+        ptt(u)/pt(x^2) & = - A (4 pi^2)/lambda^2 sin 2pi (t/T - x/lambda) \
+        ptt(u)/pt(t^2) & = - A (4 pi^2)/T^2 sin 2pi (t/T - x/lambda) \
+        ptt(u)/pt(x^2) & = T^2/lambda^2 dp ptt(u)/pt(x^2) = 1/v^2 ptt(u)/pt(t^2) "vlnová rovnice" \
+  1/v^2 ptt(u)/pt(t^2) & = ptt(u)/pt(x^2) + ptt(u)/pt(x^2) + ptt(u)/pt(x^2) \
+  1/v^2 ptt(u)/pt(t^2) & = laplace u = nabla dp nabla u "   laplace" \
+$
+
+=== Interference vlnění
+Platí princip superpozice - skládání vlnění...
+
+=== Stojaté vlnění
+2 proti sobě idk
+$
+  u_1 & = A sin 2pi (t/T - x/lambda) \
+  u_2 & = A sin 2pi (t/T + x/lambda) \
+  u_1 + u_2 & = A sin 2pi t/T cos 2pi x/lambda - A cos 2pi t/T sin 2pi x/lambda x + A sin 2pi t/T cos 2pi x/lambda + A cos 2pi t/T sin 2pi x/lambda x \
+  u_1 + u_2 &= 2 A cos 2pi x/lambda sin 2pi t/T\
+$
+
+==== Kmitny
+nabývají nejvyšší amplitudy
+
+$
+  cos (2pi x)/lambda = pm 1; x = 0, pm lambda/2, pm (2lambda)/2 dots
+$
+
+==== Uzly
+jsou stacionární
+
+$
+  cos (2pi x)/lambda = 0; x = pm lambda/4, pm (3lambda)/4, pm (5lambda)/4 dots
+$
+
+#pb()
+=== Módy chvění
 
 #cetz.canvas({
   import cetz.draw: *
 
-  let r = 2.4
-  let start-a = 15deg
-  let end-a = 165deg
-  let n-vec = 4 // vectors per side
+  let L = 8.0 // length of the medium
+  let A = 0.55 // wave amplitude
+  let h = 0.85 // half-height of the boundary bars
+  let gap = 2.7 // vertical spacing between diagrams
+  let n = 100 // sampling resolution
 
-  // --- LEFT: Convex meniscus ---
-  group(name: "convex", {
-    let cx = 0.0
-    let cy = 0.0
+  let draw-mode(y0, fn, label-text) = {
+    group({
+      translate((0, y0))
 
-    // Liquid horizontal dashed fill beneath arc
-    for i in range(1, 8) {
-      let y = r * i / 8
-      if y < r {
-        let dx = calc.sqrt(r * r - y * y)
-        let x-lim = calc.min(dx, r * calc.cos(start-a))
-        if x-lim > 0.15 {
-          line(
-            (cx - x-lim + 0.1, cy + y),
-            (cx + x-lim - 0.1, cy + y),
-            stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)),
-          )
-        }
-      }
+      // Boundary lines and equilibrium axis
+      line((0, -h), (0, h), stroke: 0.7pt)
+      line((L, -h), (L, h), stroke: 0.7pt)
+      line((0, 0), (L, 0), stroke: 0.5pt)
+
+      // Upper and lower standing wave envelopes
+      let pts-pos = range(n + 1).map(i => {
+        let x = i * L / n
+        (x, fn(x))
+      })
+      let pts-neg = range(n + 1).map(i => {
+        let x = i * L / n
+        (x, -fn(x))
+      })
+
+      line(..pts-pos, stroke: 0.7pt)
+      line(..pts-neg, stroke: (thickness: 0.7pt, dash: "dotted"))
+
+      // Caption
+      content((L / 2, -h - 0.35), label-text)
+    })
+  }
+
+  // (a) Both ends fixed: y(x) = A * sin(pi * x / L)
+  draw-mode(
+    0,
+    x => A * calc.sin(calc.pi * x / L),
+    [(a) oba konce pevné],
+  )
+
+  // (b) Both ends free: y(x) = A * cos(pi * x / L)
+  draw-mode(
+    -gap,
+    x => A * calc.cos(calc.pi * x / L),
+    [(b) oba konce volné],
+  )
+
+  // (c) One end fixed, one end free: y(x) = A * sin(pi * x / (2 * L))
+  draw-mode(
+    -2 * gap,
+    x => A * calc.sin(calc.pi * x / (2 * L)),
+    [(c) jeden konec pevný a jeden volný],
+  )
+})
+
+Bodová řada se se dvěma uchycenými konci nebo s dvěma volnými konci se může chvět s frekvencemi:
+$
+  n lambda_n/2 & = l \
+          nu_n & = v/lambda_n = n/(2l) v \
+          nu_n & = n nu_1 \
+$
+
+Jestliže je jeden konec fixní, druhý volný:
+
+Základní frekvence bude čtvrtvlna...
+
+$
+            lambda_1 & = 4l \
+  (2n -1 )lambda_n/4 & = l \
+$
+
+#pb()
+=== Interference vlnění - rázy
+$
+  u_1(x,t) & = A sin (omega_1 t - k_1 x) \
+  u_2(x,t) & = A sin (omega_2 t - k_2 x) \
+         u & = u_1 + u_2 \
+         u & = 2 A cos (((omega_1 - omega_2)t - (k_1-k_2)x)/2) sin (((omega_1+omega_2)t - (k_1+k_2)x)/2)
+$
+
+Definujeme
+$
+  avg(omega) & = (omega_1 + omega_2)/2 " střední frekvence" \
+      avg(k) & = (k_1 + k_2)/2 " střední vlnové číslo" \
+     omega_m & = (omega_1 - omega_2)/2 " modulační frekvence" \
+         k_m & = (k_1 - k_2)/2 " modulační číslo" \
+$
+
+tedy
+$
+  u & = 2 A cos (omega_m t - k_m x) sin (avg(omega) t - avg(k)x) \
+    & "      modulační vlna        nosná vlna"
+$
+
+šíří se s fázovou rychlostí:
+$
+  v & = avg(omega)/avg(k) \
+$
+
+a *grupovou rychlostí*:
+$
+  v_g & = omega_m/k_m \
+$
+
+==== Disperzní relace
+
+$
+  omega = omega(k) = omega_m/k_m = (omega_1 - omega_2)/(k_1 - k_2) = (Delta omega)/(Delta k) --> (dif omega)/(dif k)
+$
+
+#pb()
+==== Dopplerův jev
+
+#cetz.canvas({
+  import cetz.draw: *
+
+  let dr = 0.55 // wavefront radial increment
+  let r-min = 0.25 // innermost wavefront radius (wavefront 4)
+  let dx = 0.26 // source displacement per step in (a)
+  let px = 2.65 // observer P x-coordinate
+  let col-gap = 6.2 // horizontal offset for (b)
+
+  // (a) Moving source
+  group({
+    // Axes
+    line((-2.4, 0), (3.1, 0), stroke: 0.6pt)
+    line((0, -2.3), (0, 2.3), stroke: 0.6pt)
+
+    // Wavefronts 1..4 and source positions Z_1..Z_4
+    for i in range(4) {
+      let cx = i * dx
+      let r = r-min + (3 - i) * dr
+      circle((cx, 0), radius: r, stroke: 0.6pt)
+      circle((cx, 0), radius: 0.045, fill: black)
     }
 
-    // Meniscus boundary arc
-    arc(
-      (cx + r * calc.cos(start-a), cy + r * calc.sin(start-a)),
-      start: start-a,
-      stop: end-a,
-      radius: r,
-      stroke: 1.2pt,
-    )
+    // Wavefront labels along vertical axis
+    let r1 = r-min + 3 * dr
+    content((0.35, r1 + 0.22), [1])
+    content((0.35, r1 - 0.28), [2])
+    content((0.35, r1 - 0.80), [3])
+    content((0.35, r1 - 1.32), [4])
 
-    // Inward normal force vectors
-    for k in range(1, n-vec + 1) {
-      let da = (90deg - start-a) * k / (n-vec + 1)
-      for a in (90deg - da, 90deg + da) {
-        let p0 = (cx + r * calc.cos(a), cy + r * calc.sin(a))
-        let p1 = (cx + (r - 1.1) * calc.cos(a), cy + (r - 1.1) * calc.sin(a))
-        line(p0, p1, mark: (end: ">", fill: black), stroke: 0.9pt)
-      }
-    }
+    // Source labels
+    content((-0.22, -0.25), $Z_1$)
+    content((dx, 0.26), $Z_2$)
+    content((2 * dx - 0.04, -0.26), $Z_3$)
+    content((3 * dx + 0.14, -0.26), $Z_4$)
 
-    // Central resultant force vector (downward)
-    line((cx, cy + r), (cx, cy - 0.9), mark: (end: ">", fill: black), stroke: 1.2pt)
+    // Source velocity vector w
+    line((1.2, 1.65), (2.25, 1.65), mark: (end: ">"), stroke: 0.6pt)
+    content((1.72, 1.92), $arrow(w)$)
+
+    // Observer P
+    line((px, -0.15), (px, 0.15), stroke: 0.6pt)
+    content((px + 0.18, -0.26), $P$)
+
+    // Subcaption
+    content((0.35, -2.7), [(a) z pohybujícího se zdroje])
   })
 
-  // --- RIGHT: Concave meniscus ---
-  group(name: "concave", {
-    let cx = 6.2
-    let cy = 2.6
-    let start-b = 195deg
-    let end-b = 345deg
+  // (b) Stationary source
+  group({
+    translate((col-gap, 0))
 
-    // Liquid horizontal dashed fill below arc
-    let y-min = cy - r - 0.7
-    let y-max = cy + r * calc.sin(start-b)
-    let steps = 8
-    for i in range(0, steps) {
-      let y = y-min + (y-max - y-min) * i / (steps - 1)
-      let x-outer = r * calc.cos(start-b) * -1
-      if y < cy - r {
-        line(
-          (cx - x-outer, y),
-          (cx + x-outer, y),
-          stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)),
-        )
-      } else {
-        let dy = cy - y
-        let x-inner = calc.sqrt(r * r - dy * dy)
-        line((cx - x-outer, y), (cx - x-inner - 0.1, y), stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)))
-        line((cx + x-inner + 0.1, y), (cx + x-outer, y), stroke: (dash: "dashed", thickness: 0.6pt, paint: luma(110)))
-      }
+    // Axes
+    line((-2.4, 0), (3.2, 0), stroke: 0.6pt)
+    line((0, -2.3), (0, 2.3), stroke: 0.6pt)
+
+    // Concentric wavefronts 1..4
+    for i in range(4) {
+      let r = r-min + (3 - i) * dr
+      circle((0, 0), radius: r, stroke: 0.6pt)
     }
 
-    // Meniscus boundary arc
-    arc(
-      (cx + r * calc.cos(start-b), cy + r * calc.sin(start-b)),
-      start: start-b,
-      stop: end-b,
-      radius: r,
-      stroke: 1.2pt,
-    )
+    // Wavefront labels
+    let r1 = r-min + 3 * dr
+    content((0.25, r1 + 0.22), [1])
+    content((0.25, r1 - 0.28), [2])
+    content((0.25, r1 - 0.82), [3])
+    content((0.25, r1 - 1.35), [4])
 
-    // Outward normal force vectors (originating inside liquid, pointing toward center of curvature)
-    for k in range(1, n-vec + 1) {
-      let da = (270deg - start-b) * k / (n-vec + 1)
-      for a in (270deg - da, 270deg + da) {
-        let p0 = (cx + (r + 0.45) * calc.cos(a), cy + (r + 0.45) * calc.sin(a))
-        let p1 = (cx + (r - 0.85) * calc.cos(a), cy + (r - 0.85) * calc.sin(a))
-        line(p0, p1, mark: (end: ">", fill: black), stroke: 0.9pt)
-      }
-    }
+    // Source label
+    content((0.22, -0.26), $Z$)
 
-    // Central resultant force vector (upward)
-    line((cx, cy - r), (cx, cy + 0.9), mark: (end: ">", fill: black), stroke: 1.2pt)
+    // Observer P and velocity vector u
+    line((px, -0.15), (px, 0.15), stroke: 0.6pt)
+    content((px + 0.18, -0.26), $P$)
+    line((px - 0.35, -0.52), (px + 0.65, -0.52), mark: (end: ">"), stroke: 0.6pt)
+    content((px + 0.15, -0.78), $arrow(u)$)
+
+    // Subcaption
+    content((0.35, -2.7), [(b) z klidného zdroje])
   })
 })
 
-Vzniká nám tedy navíc tlak *kapilární*.
+===== Stacionární pozorovatel, pohybující se zdroj
 
-Pro ten platí vztah:
+Pro zdroj pohybující se k pozorovateli rychlostí $ar(w)$, k pozorovateli se dostane vlnění s frekvencí:
 
 $
-p_k &= (2sigma)/(r)
+  nu_z & = v/(lambda - Delta lambda) = v/(lambda - w T) = v/(v/nu - w/nu) = underline(underline(v/(v-w)nu))
 $
 
-kde $r$ je křivost povrchu kapaliny či kapky.
+Pro zdroj pohybujcí se od pozorovatele rychlostí $ar(w)$ (nahradíme $ar(w) -> - ar(w)$)
+$
+  nu_z & = underline(underline(v/(v+w)nu))
+$
 
-Tato rovnice se nazývá *Youngův-Laplaceův vztah*
-]
+===== Stacionární zdroj, pohybující se pozorovatel
+
+$
+  nu_p & = (v-u)/lambda = (v-u)/v nu \
+$
+
+===== Pohybující se zdroj i pozorovatel
+$
+  nu_(z p) & = (v-u)/(v-w) nu
+$
