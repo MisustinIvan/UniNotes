@@ -3684,8 +3684,257 @@ Počítáme podobně jako limity funkcí v nekonečnu. Platí (s takřka identic
 + Pět strážníků 👮👮👮👮👮
 ...
 
-podobně i růstová škála
+podobně i *růstová škála*
+
+#important(caption: "Růstová škála posloupností")[$
+  log n, n^k, a^n, n!, n^n
+$]
+
+
+==== Konvergence
+#definition(title: "Konvergence posloupnosti")[
+  Říkáme, že ${a_n}$ *konverguje*, jestliže $display(lim_(n->infinity) a_n = L in RR)$
+
+  V opačném případě říkáme, že ${a_n}$ *diverguje*.
+]
+
+#pb()
+#proof(title: "Růstová škála posloupností")[
+  $
+    lim_(x->infinity) ln(n)/n^k = 0
+  $
+
+  $
+    lim_(x->infinity) n^k/a^n = 0
+  $
+
+  $
+    lim_(x->infinity) a^n/(a!) = 0
+  $
+
+  $
+    lim_(x->infinity) (a!)/n^n = 0
+  $
+
+  a zajímavé limity
+
+  $
+    lim_(x->infinity) root(n, c) = 1
+  $
+
+  $
+    lim_(x->infinity) root(n, n) = 1
+  $
+
+  $
+    lim_(x->infinity) root(n, n!) = infinity
+  $
+
+  $
+    lim_(x->infinity) root(n, n!)/n = 1/e
+  $
+]
+
+==== Definice $e$
+#definition(title: "Eulerovo číslo")[
+  $
+         e & := lim_(n->infinity) (1 + 1/n)^n \
+    exp(x) & := lim_(n->infinity) (1 + x/n)^n \
+  $
+]
+
+==== Geometrická posloupnost
+#definition(title: "Geometrická posloupnost")[
+  $
+    {q^n}_(n=0)^infinity
+  $
+
+
+  $
+    lim_(n->infinity) q^n & = cases(
+                              0 sq & abs(q) <1,
+                              1 sq & q = 1,
+                              infinity sq & q > 1,
+                              "neexistuje" sq & q <= -1
+                            )
+  $
+]
+
+#pb()
+==== Monotóní a omezená posloupnost
+#definition(title: "Monotóní a omezená posloupnost")[
+  Posloupnost ${a_n}$ nazveme:
+  + *rostoucí*, jestliže $forall n in NN: a_n < a_(n+1)$
+  + *neklesající*, jestliže $forall n in NN: a_n <= a_(n+1)$
+  + *klesající*, jestliže $forall n in NN: a_n > a_(n+1)$
+  + *nerostoucí*, jestliže $forall n in NN: a_n >= a_(n+1)$
+  + *Monotóní*, jestliže je *rostoucí*, *neklesající*, *klesající* nebo *nerostoucí*
+  + *Ryze monotóní*, jestliže je *rostoucí* nebo *klesající*
+  + *shora omezená*, jestliže $exists c in RR; forall n in NN: a_n <= C$
+  + *zdola omezená*, jestliže $exists c in RR; forall n in NN: a_n >= C$
+  + *omezená*, jestliže je *shora omezená* i *zdola omezená*
+]
+
+==== Limita monotóní posloupnosti
+#theorem(title: "Limita monotóní posloupnosti")[
+  Nechť ${a_n}$ je posloupnost, pak:
+  + je-li ${a_n}$ monotóní, pak má limitu
+  + je-li ${a_n}$ neklesající a shora omezená(nebo nerostoucí a zdola omezená), potom koverguje(má vlastní limitu)
+]
+
+#proof[
+  např. búno ${a_n}$ neklesající a shora omezená
+
+  Položme $L = sup{a_n | n in NN}$, pak $a_n <= L; n in NN$
+
+  Volme $epsilon > 0$, potom $exists N in NN$ že $a_N > L-epsilon$
+
+  Pro $n >= N$ platí, $a_n in span(a_N, L) subset U(L, epsilon)$
+]
+
+#pb()
+==== Vybraná posloupnost
+máme nějaké zobrazení $NN -> NN$, např. $n->2n; n->n^2$
+
+tyto zobrazení mohu skládat s posloupností
+
+např.
 
 $
-  log n, n^k, a^n, n^n + "někde " n!
+     a_n & = n^2 \
+  a_(2n) & = (2n)^2 \
 $
+#definition(title: "Vybraná posloupnost")[
+  Říkáme, že posloupnost ${b_n}$ je vybranou posloupností posloupnosti ${a_n}$, jestliže existuje rostoucí posloupnost ${n_k}_(k=1)^infinity subset.eq NN$, že platí:
+  $
+    b_k & = a_n_k
+  $
+
+]
+
+==== Na procvičení: ✨✨✨
+
+Nechť ${b_k}$ je podposloupnost ${a_n}$ a $lim_(n->infinity) a_n = L$, potom i $lim_(n->infinity) b_k = L$
+
+např. $a_n = (-1)^n$, pak
+$
+  lim_(n->infinity) a_(2n) = 1 != -1 = lim_(n->infinity) a_(2n + 1)\
+$
+
+tedy $lim_(n->infinity) a_n$ neexistuje
+
+#pb()
+==== Bolzáno–Weierstrassova věta
+#theorem(title: "Bolzáno–Weierstrassova věta")[
+  Z každé omezené posloupnosti lze vybrat konvergentní podposloupnost.
+]
+
+#proof(title: "Půlením intervalu...")[
+  Posloupnost je omezená, leží tedy v intervalu $span(alpha, beta)$
+
+  #cetz.canvas({
+    import cetz.draw: *
+    let a = (0, 0)
+    let b = (8, 0)
+    line(a, b, mark: (start: "|", end: "|"), stroke: black)
+    content((0, 0), [$alpha$], anchor: "north", padding: 0.2)
+    content((8, 0), [$beta$], anchor: "north", padding: 0.2)
+    content((4, -0.5), [nekonečně mnoho prvků ${a_n}$])
+  })
+
+  rozpůlím
+
+  #cetz.canvas({
+    import cetz.draw: *
+    let a = (0, 0)
+    let b = (8, 0)
+    let m = (4, 0)
+    line(a, b, mark: (start: "|", end: "|"), stroke: black)
+    line(a, m, stroke: blue.darken(30%), stroke-width: 2.5pt)
+    line(m, b, stroke: gray, stroke-width: 2.5pt)
+    line((4, -0.15), (4, 0.15), stroke: black)
+    content((0, 0), [$alpha$], anchor: "north", padding: 0.2)
+    content((8, 0), [$beta$], anchor: "north", padding: 0.2)
+    content((4, 0), [$(alpha + beta)/2$], anchor: "north", padding: 0.25)
+  })
+
+
+  #cetz.canvas({
+    import cetz.draw: *
+    let a = (0, 0)
+    let b = (8, 0)
+    let m = (4, 0)
+    let p = (2, 0)
+    line(a, b, mark: (start: "|", end: "|"), stroke: black)
+    line(a, m, stroke: blue.darken(30%), stroke-width: 2.5pt)
+    line(m, b, stroke: gray, stroke-width: 2.5pt)
+    line((4, -0.15), (4, 0.15), stroke: black)
+    circle(p, radius: 0.12, fill: blue.darken(30%), stroke: blue.darken(30%))
+    content((0, 0), [$alpha$], anchor: "north", padding: 0.2)
+    content((8, 0), [$beta$], anchor: "north", padding: 0.2)
+    content((4, 0), [$(alpha + beta)/2$], anchor: "north", padding: 0.25)
+    content(p, [$a_{n_1}$], anchor: "north", padding: 0.25)
+  })
+
+  a vyberu $alpha_2 , beta_2$ jako hranice nového intervalu
+
+  #cetz.canvas({
+    import cetz.draw: *
+    let a = (0, 0)
+    let b = (8, 0)
+    line(a, b, mark: (start: "|", end: "|"), stroke: black)
+    content((0, 0), [$alpha_2$], anchor: "north", padding: 0.2)
+    content((8, 0), [$beta_2$], anchor: "north", padding: 0.2)
+    content((4, -0.5), [nekonečně mnoho prvků ${a_n}$])
+  })
+
+  pokračuji dál a dál v půlení
+
+  #cetz.canvas({
+    import cetz.draw: *
+    // step 1
+    line((0, 0), (8, 0), mark: (start: "|", end: "|"), stroke: black)
+    line((4, -0.15), (4, 0.15), stroke: black)
+    circle((2, 0), radius: 0.12, fill: blue.darken(30%), stroke: blue.darken(30%))
+    content((0, 0), [$alpha$], anchor: "north", padding: 0.2)
+    content((8, 0), [$beta$], anchor: "north", padding: 0.2)
+    content((2, 0), [$a_{n_1}$], anchor: "south", padding: 0.25)
+    // step 2
+    line((2, -2), (6, -2), mark: (start: "|", end: "|"), stroke: black)
+    line((4, -2.15), (4, -1.85), stroke: black)
+    circle((3, -2), radius: 0.12, fill: blue.darken(30%), stroke: blue.darken(30%))
+    content((2, -2), [$alpha_2$], anchor: "north", padding: 0.2)
+    content((6, -2), [$beta_2$], anchor: "north", padding: 0.2)
+    content((3, -2), [$a_{n_2}$], anchor: "south", padding: 0.25)
+    // step 3
+    line((3, -4), (5, -4), mark: (start: "|", end: "|"), stroke: black)
+    line((4, -4.15), (4, -3.85), stroke: black)
+    circle((3.5, -4), radius: 0.12, fill: blue.darken(30%), stroke: blue.darken(30%))
+    content((3, -4), [$alpha_3$], anchor: "north", padding: 0.2)
+    content((5, -4), [$beta_3$], anchor: "north", padding: 0.2)
+    content((3.5, -4), [$a_{n_3}$], anchor: "south", padding: 0.25)
+    // step 4
+    line((3.5, -6), (4.5, -6), mark: (start: "|", end: "|"), stroke: black)
+    line((4, -6.15), (4, -5.85), stroke: black)
+    circle((3.75, -6), radius: 0.12, fill: blue.darken(30%), stroke: blue.darken(30%))
+    content((3.5, -6), [$alpha_4$], anchor: "north", padding: 0.2)
+    content((4.5, -6), [$beta_4$], anchor: "north", padding: 0.2)
+    content((3.75, -6), [$a_{n_4}$], anchor: "south", padding: 0.25)
+  })
+
+  $
+    & "víme, že" alpha_k <= alpha_n_k <= beta_k \
+    & alpha_k "neklesající" alpha_k -> alpha \
+    & beta_k "nerostoucí" beta_k -> beta \
+    & lim_(k->infinity) (beta_k - alpha_k) = 0 ", tedy " alpha = beta \
+    & "podle dvou strážníků platí" lim_(k->infinity) a_n_k = alpha = beta
+  $
+]
+
+#pb()
+#theorem(title: "Bolzano-Cauchyova")[
+  Nechť ${a_n}$ je posloupnost, potom jsou následující podmínky ekvivalentní:
+  + ${a_n}$ konverguje (má vlastní limitu)
+  + *Bolzano-Cauchyova(BC) podmínka*
+    - $forall epsilon > 0 space exists N in NN; forall n in NN; forall m in NN: (n>=N)and(m>=N) => abs(a_n - a_m) < epsilon$
+]
