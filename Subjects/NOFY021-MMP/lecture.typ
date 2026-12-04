@@ -4619,7 +4619,7 @@ Tedy např. při tlakové zkoušce, kdy působíme na vzorek přes svorky, uvaž
   })
 })
 
-Nazýváme $display((l-l_0)/l)$ relativním prodloužením tyče ve směru $x_1$, pak tedy
+Nazýváme $display((l-l_0)/l_0)$ relativním prodloužením tyče ve směru $x_1$, pak tedy
 
 $
     e_11 & = 1/E tau_11 \
@@ -5777,3 +5777,360 @@ $
 $
   nu_(z p) & = (v-u)/(v-w) nu
 $
+
+
+#pb()
+
+= Termodynamika
+Termodynamická soustava - libovolné hmotné prostředí
+- homogenní - stejné vlastnosti v celém objemu
+- heterogenní - různé vlastnosti v různých částech
+
+neprobíhá-li výměna energie s okolím, je soustava *izolovaná*
+
+pokud nedochází k výměně tepla, je soustava *adiabaticky izolovaná*
+
+pokud dochází v výměně tepla, je soustava mechanicky izolovanou soustavu
+
+== Stavové veličiny
+Soubor vlastností soustavy nazýváme stavem soustavy.
+
+pokud se stav nemění, nazýváme jej ustáleným nebo stacionárním
+
+Ustálený stav popisujeme *stavovými veličinami*, jež se řídí stavovou rovnicí.
+
+$
+  P V & = n R T \
+  P V & = R T "(pro ideální plyn)" \
+$
+
+Pro homogenní soustavu, která není pod vlivem vnějších sil je stav určen dvěma stavovými veličinami, např. tlakem a teplotou.
+
+=== Teplota
+Spojena s neustálým pohybem částic soustavy.
+
+Každá částice má 3 stupně volnosti...
+
+definujeme střední kinetickou energii částic soustavy:
+
+$
+  avg(E)_k & = 3/2 k_B T = 1/2 m avg(v)^2 \
+$
+
+kde $k_B = 1.38 times 10^(-23) unit("joule kelvin-1")$ je Boltzmannova konstanta, $m$ je hmotnost částice a $avg(v)^2$ je střední kvadratická rychlost částic.
+
+$T$ je je absolutní - termodynamická teplota.
+
+Jestliže se setkají v soustavě dvě tělesa o $T_1$ a $T_2$ kdy $T_2 < T_1$, teplota se vyrovná na $T_1 > T > T_2$
+
+==== Teplotní stupnice
+Stupnice spojitě rozložených tepelných stavů vhodného tělesa - tzv. teploměrné látky.
+
+Pro Celsiovu stupnici vycházíme ze základních stavů vody - ledu a vody - při normálním tlaku $P_0 = 101.325 unit("kPa")$.
+- $0 degree C$ přiřazujeme teplotě rovnovážného stavu ledu a vody
+- $100 degree C$ přiřazujeme teplotě rovnovážného stavu vody a páry
+- $0 degree C = 273.15 K$
+
+Fahrenheitovoa stupnice je něco o čem se tady naštěstí bavit nebudeme
+
+#pb()
+==== Teploměry
+Chceme lineární závislost vlastnosti teploměrné látky na teplotě.
+
+např.
+- objemová roztažnost kapalin
+- změna tlaku plynu
+- délková roztažnost kovů - bimetaly
+- odpor kovů $R = R_0(1 + alpha(t - t_0))$
+
+termoelektrické napětí v polodičích - *Seebeckův jev*
+$
+  cal(E) = a Delta T + 1/2 b Delta T^2\
+$
+
+kde $a$ a $b$ jsou materiálové konstanty, $Delta T = T - T_0$ je rozdíl teplot mezi dvěma kontaktními místy.
+
+== Tlak
+Dán nárazy částic soustavy na stěny nádoby, ve které se soustava nachází.
+
+$
+  P & = F/S; sq [P] = unit("Pa") = unit("N m-2") \
+$
+
+
+staré jednotky - např. technická atmosféra, fyzikální atmosféra, bar, torr, mmHg atd...
+
+#pb()
+== Zákony ideálního plynu
+
+#let gas-law-row(left, right) = grid(
+  columns: (1fr, auto),
+  column-gutter: 1.5em,
+  align: (top, horizon),
+  left, right,
+)
+
+// Sdílený diagram pro 1. a 2. Gay-Lussacův zákon (lineární závislost na t s extrapolací do -273.15 °C)
+#let gay-lussac-diagram(y-label, curve-labels, zero-label, relation) = cetz.canvas(length: 0.78cm, {
+  import cetz.draw: *
+
+  let x-min = -2.3
+  let x-max = 3.8
+  let y-max = 4.5
+  let x-zero = -1.8 // odpovídá -273.15 °C (0 K)
+  let x-end = 3.0
+
+  // Osy
+  line((x-min, 0), (x-max, 0), mark: (end: ">", fill: black), stroke: 0.9pt, name: "xaxis")
+  line((0, -0.3), (0, y-max), mark: (end: ">", fill: black), stroke: 0.9pt, name: "yaxis")
+  content("xaxis.end", $t$, anchor: "west", padding: 0.1)
+  content("yaxis.end", y-label, anchor: "south", padding: 0.1)
+  content((0.22, -0.22), $0$)
+
+  // Absolutní nula na ose t
+  line((x-zero, -0.08), (x-zero, 0.08), stroke: 0.8pt)
+  content((x-zero, -0.16), $-273.15 degree$, anchor: "north")
+
+  // Izochory / izobary procházející (-x0, 0) a (0, y0)
+  let ray(y0, thickness, label) = {
+    let y-end = y0 * (x-end - x-zero) / (-x-zero)
+    line((x-zero, 0), (0, y0), stroke: (dash: "dashed", paint: blue.darken(20%), thickness: 0.7pt))
+    line((0, y0), (x-end, y-end), stroke: (paint: blue.darken(20%), thickness: thickness))
+    content((x-end, y-end), label, anchor: "west", padding: 0.08)
+  }
+
+  ray(1.45, 1.0pt, curve-labels.at(0))
+  ray(0.95, 1.2pt, curve-labels.at(1))
+  ray(0.55, 1.0pt, curve-labels.at(2))
+
+  // Počáteční hodnota na prostřední křivce při t = 0 °C
+  circle((0, 0.95), radius: 0.065, fill: red.darken(20%), stroke: none)
+  content((-0.14, 0.98), box(fill: white, inset: 1pt, zero-label), anchor: "east")
+
+  // Směr růstu parametru (V nebo p)
+  line(
+    (1.25, 2.55),
+    (1.95, 1.05),
+    mark: (end: ">", fill: luma(80)),
+    stroke: (paint: luma(80), thickness: 0.8pt),
+  )
+  content((1.95, 0.88), relation, anchor: "north-west")
+})
+
+#gas-law-row(
+  [
+    === Boyle-Mariottův zákon
+    Izotermický děj - teplota je konstantní, tlak se mění s objemem
+
+    $
+        T & = "konst" \
+      p V & = "konst" \
+    $
+  ],
+  cetz.canvas(length: 0.78cm, {
+    import cetz.draw: *
+
+    let x-max = 6.0
+    let y-max = 4.5
+
+    // Osy p a V
+    line((-0.3, 0), (x-max, 0), mark: (end: ">", fill: black), stroke: 0.9pt, name: "xaxis")
+    line((0, -0.3), (0, y-max), mark: (end: ">", fill: black), stroke: 0.9pt, name: "yaxis")
+    content("xaxis.end", $V$, anchor: "west", padding: 0.1)
+    content("yaxis.end", $p$, anchor: "south", padding: 0.1)
+    content((-0.2, -0.2), $0$)
+
+    // Izoterma: p(V) = c / V
+    let isotherm(c, v-min, v-max, stroke-style, label) = {
+      let n = 80
+      let pts = range(n + 1).map(i => {
+        let v = v-min + (v-max - v-min) * i / n
+        (v, c / v)
+      })
+      line(..pts, stroke: stroke-style)
+      content((v-max, c / v-max), label, anchor: "west", padding: 0.08)
+    }
+
+    // Tři izotermy T1 < T2 < T3
+    let v-end = 4.7
+    isotherm(0.9, 0.22, v-end, (paint: blue.darken(20%), thickness: 1.0pt), $T_1$)
+    isotherm(2.8, 0.68, v-end, (paint: blue.darken(20%), thickness: 1.2pt), $T_2$)
+    isotherm(5.4, 1.32, v-end, (paint: blue.darken(20%), thickness: 1.0pt), $T_3$)
+
+    // Dva stavy na izotermě T2 (p * V = 2.8)
+    let v1 = 1.25
+    let p1 = 2.8 / v1
+    let v2 = 3.2
+    let p2 = 2.8 / v2
+
+    // Čárkované průměty na osy
+    line((v1, 0), (v1, p1), (0, p1), stroke: (dash: "dashed", paint: gray, thickness: 0.6pt))
+    line((v2, 0), (v2, p2), (0, p2), stroke: (dash: "dashed", paint: gray, thickness: 0.6pt))
+
+    // Značky a popisky na osách
+    line((v1, -0.08), (v1, 0.08), stroke: 0.8pt)
+    line((v2, -0.08), (v2, 0.08), stroke: 0.8pt)
+    line((-0.08, p1), (0.08, p1), stroke: 0.8pt)
+    line((-0.08, p2), (0.08, p2), stroke: 0.8pt)
+
+    content((v1, -0.15), $V_1$, anchor: "north")
+    content((v2, -0.15), $V_2$, anchor: "north")
+    content((-0.15, p1), $p_1$, anchor: "east")
+    content((-0.15, p2), $p_2$, anchor: "east")
+
+    // Body stavů 1 a 2
+    circle((v1, p1), radius: 0.07, fill: red.darken(20%), stroke: none)
+    circle((v2, p2), radius: 0.07, fill: red.darken(20%), stroke: none)
+    content((v1, p1), $1$, anchor: "south-west", padding: 0.08)
+    content((v2, p2), $2$, anchor: "south-west", padding: 0.08)
+
+    // Směr růstu teploty
+    line(
+      (1.85, 0.95),
+      (3.45, 2.55),
+      mark: (end: ">", fill: luma(80)),
+      stroke: (paint: luma(80), thickness: 0.8pt),
+    )
+    content((3.5, 2.6), $T_1 < T_2 < T_3$, anchor: "south-west")
+  }),
+)
+
+#v(0.5em)
+
+#gas-law-row(
+  [
+    === 1. Gay-Lussacův zákon
+    Izochorický děj - objem je konstantní, tlak se mění s teplotou
+
+    $
+      V & = "konst" \
+      p & = p_0 (1 + gamma_p Delta T) \
+    $
+
+    kde $gamma_p$ je koeficient izochorické teplotní roztažnosti plynu.
+  ],
+  gay-lussac-diagram($p$, ($V_1$, $V_2$, $V_3$), $p_0$, $V_1 < V_2 < V_3$),
+)
+
+#v(0.5em)
+
+#gas-law-row(
+  [
+    === 2. Gay-Lussacův zákon
+    Izobarický děj - tlak je konstantní, objem se mění s teplotou
+
+    $
+      p & = "konst" \
+      V & = V_0 (1 + gamma_V Delta T) \
+    $
+
+    kde $gamma_V$ je koeficient izobarické teplotní roztažnosti plynu.
+  ],
+  gay-lussac-diagram($V$, ($p_1$, $p_2$, $p_3$), $V_0$, $p_1 < p_2 < p_3$),
+)
+
+#v(0.5em)
+kde pro ideální plyn $gamma_V = gamma_p = gamma = 1/273.15 unit("K-1")$, a tedy
+
+#grid(
+  columns: (1fr, 1fr),
+  align: center,
+  [1\. GL: $p = p_0 gamma Delta T$], [2\. GL: $V = V_0 gamma Delta T$],
+)
+
+#pb()
+=== Odvození stavové rovnice ideálního plynu
+- počáteční stav: $p_0, V_0, T_0$
+- konečný stav: $p, V, T$
+
+- nejprve izochorický děj
+$
+  T_0 & -> T \
+  p_0 & -> p' \
+  V_0 & -> V_0 \
+$
+
+pak
+$
+  p' & = p_0 gamma T \
+   T & = T_0 + Delta T \
+  p' & = p_0/T_0 T \
+$
+
+- pak izotermický děj
+$
+    T & -> T \
+   p' & -> p \
+  V_0 & -> V \
+$
+
+$
+           p' V_0 & = p V \
+    p_0/T_0 T V_0 & = p V \
+  (p_0 V_0) / T_0 & = (p V) / T \
+$
+
+tedy
+$
+  (P V) / T & = "konst" \
+    (P V)/T & = n R \
+$
+
+kde $n$ je počet molů a $R = 8.314 unit("J mol-1 K-1")$ je univerzální plynová konstanta.
+
+$R = N_a k_B$
+
+pro obecné množství plynu $n = M/mu$
+
+$
+  (P V)/T & = (M/mu) R \
+$
+
+#pb()
+== Teplo
+$
+  dif Q & = dif U + dif A \
+$
+
+$
+  avg(E)_k & = 1/2 m avg(v)^2 = N_A 3/2 k_B T = 3/2 R T \
+$
+
+=== Vztah mezi teplem a teplotou
+*Tepelná kapacita*
+$
+    C & = (dif Q)/(dif T) \
+  [C] & = unit("J K-1") \
+$
+*Měrná tepelná kapacita*
+$
+    c & = C/m \
+  [c] & = unit("J kg-1 K-1") \
+$
+*Molekulové(molární) teplo*
+$
+    c_mu & = C/n \
+  [c_mu] & = unit("J mol-1 K-1") \
+$
+
+při stálém tlaku $c_p = 1/M [(dif Q)/(dif T)]_P$
+
+při stálém objemu $c_V = 1/M [(dif Q)/(dif T)]_V$
+
+platí Mayerův vztah
+$
+  c_p - c_V = R
+$
+
+=== Šíření tepla
+- proudění(konvekce)
+- vedení
+- záření
+
+=== Tepelná vodivost
+$
+  Q = lambda S (T_1 - T_2)/l tau \
+$
+
+kde $Q$ je teplo za čas $tau$, $lambda$ je koeficient tepelné vodivosti, $S$ je plocha stěny a $l$ je tloušťka stěny
+
