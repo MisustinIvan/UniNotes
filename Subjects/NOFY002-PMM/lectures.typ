@@ -1926,3 +1926,18 @@ $
 $
   S & = integral_0^1 integral_0^(2 pi) a b zeta dif psi dif zeta = 2 pi a b integral_0^1 zeta dif zeta = 2 pi a b [1/2 zeta^2]_0^1 = pi a b
 $
+
+#pb()
+=== Tenzory i guess
+
+Jednotkový tenzor v kartézských souřadinicích
+
+$
+  ts(I) = ar(e)_x ar(e)_x + ar(e)_y ar(e)_y + ar(e)_z ar(e)_z
+$
+
+=== Diferenciální operátory
+
+$
+  ar(nabla) dp ar(a) = "div" ar(a) = pt(a)^x/pt(x) +pt(a)^y/pt(y) + pt(a)^z/pt(z) = tr (ar(nabla) ar(a))
+$
