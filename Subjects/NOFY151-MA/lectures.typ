@@ -3937,4 +3937,170 @@ tedy $lim_(n->infinity) a_n$ neexistuje
   + ${a_n}$ konverguje (má vlastní limitu)
   + *Bolzano-Cauchyova(BC) podmínka*
     - $forall epsilon > 0 space exists N in NN; forall n in NN; forall m in NN: (n>=N)and(m>=N) => abs(a_n - a_m) < epsilon$
+    - posloupnosti splňující tuto podmínku jsou tzv. "Cauchyovské"
+
+  prostě se zmenšuje rozdíl mezi $n$-tým a $n+1$ prvkem posloupnosti
+]
+
+#proof(title: "1")[
+  ${a_n}$ konverguje => ${a_n}$ je Cauchyovská
+
+  pro $epsilon > 0$ najdeme $N in NN$, že pro $n >= N$ platí:
+
+  $abs(a_n - A) < epsilon/2$ kde $A in RR$ je limita ${a_n}$
+
+  pro $m,n in NN$ tedy platí:
+  $
+    a_n - a_m & = a_n - A + A - a_m \
+              & <= abs(a_n - A) + (a_m - A) \
+              & < epsilon/2 + epsilon/2 = epsilon
+  $
+]
+
+#proof(title: "2")[
+  ${a_n}$ je Cauchyovská => ${a_n}$ konverguje
+
+  určitě platí:
+
+  ${a_n}$ je Cauchyovská => ${a_n}$ je omezená
+
+  z Bolzano-Weirstrass plyne:
+
+  ${a_n}$ je omezená => existuje podposloupnost $a_n_k$ konvergující k $A$
+
+  dokážeme $display(lim_(n->infinity) a_n = A)$
+
+  Volme $epsilon > 0$, dostaneme $N in NN$ z BC podmínky
+
+  pro $n >= N$ potom platí: $abs(a_n - A) = abs(a_n - a_n_k + a_n_k - A)$
+
+  $a_n_k$ volíme tak, aby $n_k >= N and abs(A_n_k - A) < epsilon$, a pak tedy odhadneme:
+
+  $
+    abs(a_n - A) & <= abs(a_n - a_n_k) +abs(a_n_k - A) \
+                 & <= epsilon +epsilon = 2epsilon \
+  $
+
+  a tedy máme limitu...
+]
+
+#pb()
+#theorem(title: "Hajného 🦌🦌🦌(Heineho)")[
+  Nechť $f in F(RR, RR)$ definována na $P(a, delta); a in RR; delta > 0$. Pak jsou následující podmínky ekvivalentní:
+  + $display(lim_(x->a) f(x) = L)$
+  + $display(forall {a_n} subset D(f) without {a}: (lim_(n->infinity) a_n = a) => (lim_(n->infinity) f(a_n) = L))$
+
+  jestliže limita v $a$ je $L$, pak limita přes všechny posloupnosti jdoucí do $a$ je také $L$
+
+  často používáme pro důkaz neexistence limity
+]
+
+#proof[
+  Přeskočíme.
+]
+
+Posloupnosti hotovy $space checkmark$
+
+#pb()
+== Hlubší vlastnosti funkcí
+=== Extrémy
+#definition(title: "Lokální extrém")[
+  Nechť $f in F(RR, RR)$ definována na $U(a, delta); a in RR; delta > 0$
+
+  Potom říkáme že $f$ má v bodě $a$
+  + *lokální minimum*, jestliže $exists xi > 0; forall x in P(a, xi) : f(x) >= f(a)$
+  + *lokální maximum*, jestliže $exists xi > 0; forall x in P(a, xi) : f(x) <= f(a)$
+
+  Obdobně definujeme *ostré* verze:
+  + *ostré lokální minimum*, jestliže $exists xi > 0; forall x in P(a, xi) : f(x) > f(a)$
+  + *ostré lokální maximum*, jestliže $exists xi > 0; forall x in P(a, xi) : f(x) < f(a)$
+
+  bod mající kteroukoliv tuto vlastnost nazveme *lokálním extrémem*
+]
+
+#theorem(title: "Nutná podmínka pro extrém - test 1. derivací")[
+  Nechť $f in F(RR,RR)$, mající v bodě $a$ lokální extrém. Pokud existuje $f'(a)$, pak $f'(a) = 0$.
+
+  #figure(
+    cetz.canvas({
+      import cetz.draw: *
+
+      // axes
+      line((-2.1, 0), (2.1, 0), mark: (end: ">"))
+      line((0, -3.6), (0, 3.7), mark: (end: ">"))
+      content((2.15, 0), [$x$], anchor: "west")
+      content((0, 3.75), [$y$], anchor: "south")
+
+      // x^2 curve
+      let pts2 = range(61).map(i => {
+        let x = -1.5 + 3 * i / 60
+        (x, x * x)
+      })
+      line(..pts2, stroke: blue.darken(20%) + 1.5pt)
+
+      // x^3 curve
+      let pts3 = range(61).map(i => {
+        let x = -1.5 + 3 * i / 60
+        (x, x * x * x)
+      })
+      line(..pts3, stroke: red.darken(20%) + 1.5pt)
+
+      // origin
+      circle((0, 0), radius: 0.07, fill: black)
+      content((0, 0), [$0$], anchor: "north-east", padding: 0.12)
+
+      // labels
+      content((1.5, 2.25), [$x^2$], anchor: "west", padding: 0.1, fill: blue.lighten(85%))
+      content((1.5, 3.375), [$x^3$], anchor: "west", padding: 0.1, fill: red.lighten(85%))
+
+      // annotation
+      content((-1.5, -3.375), [$f'(0) = 0$], anchor: "north-east", padding: 0.1)
+    }),
+    caption: [$x^2$ a $x^3$: nulová derivace neznamená lokální extrém],
+  )
+]
+
+#pb()
+#proof(title: "3. semestr")[
+  Nechť $a$ např. bodem minima, potom
+  $
+    (f(x) - f(a))/(x-a) cases(
+      >= 0 \; sq & "na" (a, a + xi),
+      <= 0 \; sq & "na" (a-xi, a),
+    )
+  $
+  a tedy
+  $
+    lim_(x->0_+) (f(x) - f(a))/(x-a) & >= 0 \
+    lim_(x->0_-) (f(x) - f(a))/(x-a) & <= 0 \
+  $
+
+  tedy $f'(a) = 0$
+]
+
+#corollary[
+  Každý globální extrém je speciálně lokální.
+]
+
+#definition(title: "Globální extrémy vzhledem k množině")[
+  Nechť $f in F(RR,RR)$; definována na množině $M$; $M subset.eq D_f$, potom říkáme, že $f$ má v bodě $a$:
+  + *(globální) maximum* vzhledem k $M$, jestliže $forall x in MM: f(x) <= f(a)$
+  + *(globální) minimum* vzhledem k $M$, jestliže $forall x in MM: f(x) >= f(a)$
+
+  Pokud $M equiv D_f$, potom "vzhledem k $M$" vynecháváme
+]
+
+#definition(title: "Funkce spojitá na intervalu")[
+  Nechť $f in F(RR,RR)$ definována na $span(a, b) subset RR$
+
+  Říkáme, že $f$ je spojitá na $span(a, b)$, jestliže
+  + $f$ je spojitá na všech bodech $(a,b)$
+  + $f$ je v $a$ spojitá zprava
+  + $f$ je v $b$ spojitá zleva
+
+  Analogicky definujeme spojitost na jiných intervalech
+]
+
+#theorem(title: "O extrémech na intervalu")[
+  Nechť $f in F(RR,RR)$ spojitá na intervalu $span(a, b)$, potom $f$ nabývá vzhledem k $span(a, b)$ (globálního) maxima i minima
 ]

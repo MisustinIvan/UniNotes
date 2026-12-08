@@ -79,6 +79,8 @@
 #let end = math.op("End")
 #let id = math.op("Id")
 #let im = math.op("Im")
+#let an = math.op("an")
+#let gn = math.op("gn")
 
 // sql for squiggly line(tilde) accent.\
 // shorthand for math.accent(body, "\~")
