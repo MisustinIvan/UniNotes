@@ -1174,3 +1174,107 @@ $
 $
 
 je to nevychýlený odhad
+
+tbd.
+tbd.
+tbd.
+tbd.
+tbd.
+
+
+
+
+
+#pb()
+=== Fitování, interpolace funkčních závislostí
+
+#cetz.canvas({
+  import cetz.draw: *
+  // axes
+  line((0, 0), (9.4, 0), mark: (end: ">"))
+  line((0, 0), (0, 6.4), mark: (end: ">"))
+  content((9.4, 0), [$x$], anchor: "west", padding: 0.15)
+  content((0, 6.4), [$y$], anchor: "south", padding: 0.15)
+  // fitted curve
+  let curve-pts = range(61).map(i => {
+    let x = 0.6 + 7.6 * i / 60
+    (x, 0.7 + 0.4 * x + 0.03 * x * x)
+  })
+  line(..curve-pts, stroke: blue.darken(20%), stroke-width: 1.6pt)
+  // data points
+  let data = (
+    (1.0, 1.55),
+    (2.0, 2.35),
+    (3.0, 2.75),
+    (4.0, 3.55),
+    (5.0, 4.05),
+    (6.0, 4.75),
+    (7.0, 5.35),
+    (8.0, 5.85),
+  )
+  for (p) in data {
+    let x = p.at(0)
+    let y = p.at(1)
+    let cy = 0.7 + 0.4 * x + 0.03 * x * x
+    line((x, y), (x, cy), stroke: gray, stroke-width: 0.6pt, dash: "dotted")
+    circle((x, y), radius: 0.14, fill: red.lighten(40%), stroke: red.darken(20%))
+  }
+  // legend
+  line((5.6, 6.5), (6.6, 6.5), stroke: blue.darken(20%), stroke-width: 1.6pt)
+  content((6.7, 6.5), [fit], anchor: "west", padding: 0.1)
+  circle((5.75, 5.85), radius: 0.12, fill: red.lighten(40%), stroke: red.darken(20%))
+  content((5.95, 5.85), [data], anchor: "west", padding: 0.1)
+})
+
+máme nějakou teoretickou závislost
+$f(x_1, dots, x_n) = y$
+
+v experimentu měníme hodnotu jedné veličiny, ostatní bereme jako parametry
+
+==== Metoda nejmenších čtverců
+- metoda početní interpolace
+
+- používá se pro získání parametrů $alpha^~, beta^~, gamma^~, dots$ závislosti
+
+- použijeme $chi^2$ rozdělení
+
+$
+  chi^2(alpha, beta, gamma, dots) sum_(i=1)^n (f(x_i|alpha, beta, gamma, dots) - y_i)^2/u_i^2
+$
+
+chceme minimalizovat čtverce rozdílů
+
+===== Pro přímku:
+$
+  y & = m x \
+$
+
+$
+  chi^2 (m) & = sum_(i=1)^n (m x_i - y_i)^2/u_i^2 \
+  chi^2 (m) & = sum_(i=1)^n w_i (m x_i - y_i)^2 \
+$
+
+zderivujeme pro získání nejlepšího parametru $sql(m)$:
+
+$
+  sql(m) sum_(i=1)^n x_i^2 w_i & = sum_(i=1)^n w_i x_i y_i \
+                        sql(m) & = (sum_(i=1)^n w_i x_i y_i)/(sum_(i=1)^n x_i^2 w_i ) \
+$
+
+nejistota odhadu $sql(m)$
+
+$
+  u^2(sql(m)) = 1/(sum_(i=1)^n w_i x_i^2)
+$
+
+#pb()
+
+Co když neznáme $u_i$?
+
+neznámé, ale stejné - $u_i = sigma_y$, potom
+
+$
+  u^2(sql(m)) & = sigma_y^2/(sum_(i=1)^n x_i^2) \
+$
+
+neznámá $sigma_y$, odhadmene z reziduí $r_i$
