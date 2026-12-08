@@ -85,8 +85,8 @@ kde $ar(tau)$ je jednotkový vektor ve směru tečny k trajektorii
 
 $
   ar(a) & = (d ar(v))/(d t) = d/(d t) abs(v) ar(tau) = (d abs(v))/(d t) ar(tau) + abs(v) (d ar(tau))/(d t) \
-           & = (d abs(v))/(d t) ar(tau) + abs(v) (d ar(tau))/(d s) (d s)/(d t) \
-           & = (d abs(v))/(d t) ar(tau) + abs(v)^2 (d ar(tau))/(d s) \
+        & = (d abs(v))/(d t) ar(tau) + abs(v) (d ar(tau))/(d s) (d s)/(d t) \
+        & = (d abs(v))/(d t) ar(tau) + abs(v)^2 (d ar(tau))/(d s) \
 $
 
 kde velikost rychlosti $abs(v)$i její směr $ar(tau)$ jsou funkce času a směr rychlosti $ar(tau)$ je také funkce dráhy
@@ -115,7 +115,7 @@ kde $ar(omega)$ udává navíc ještě směr otáčení
 $
       ar(c) times ar(r) & = (d ar(r))/norm(d ar(r)) norm(ar(c)) norm(ar(r)) sin alpha \
       ar(c) times ar(r) & = (d ar(r))/norm(d ar(r)) R \
-                          d s & = abs(d ar(r)) \
+                    d s & = abs(d ar(r)) \
       ar(c) times ar(r) & = (d ar(r))/(d phi) \
   d ar(phi) times ar(r) & = d ar(r) \
 $
@@ -124,7 +124,7 @@ $
 $
   d ar(r) & = d ar(phi) times ar(r) \
     ar(v) & = ar(omega) times ar(r) \
-             \
+          \
     ar(a) & = (d ar(v))/(d t) = d/(d t)(ar(omega) times ar(r)) \
     ar(a) & = (d ar(omega))/(d t) times ar(r) + ar(omega) times ar(v) \
     ar(a) & = ar(epsilon) times ar(r) + ar(omega) times ar(v) \
@@ -487,3 +487,38 @@ $
   abs(v) & = sqrt(omega^2 R^2 (sin^2(omega t) + cos^2(omega t)) + k^2) \
   abs(v) & = sqrt(omega^2 R^2 + k^2) \
 $
+
+#pb()
+== Tenzory
+
+Asi nějakej vektor zapíšeme:
+$
+  ar(v) = ar(e)_i ' v^i ' equiv ar(e)_i v^i
+$
+
+=== Transformace:
+máme bázové vektory $(ar(e)_1, ar(e)_2 space dots space ar(e)_n)$
+
+přecházíme k reprezentaci v bázi $(ar(e)_1 ', ar(e)_2 ' space dots space ar(e)_n ')$, pak
+
+$
+  ar(e)_i ' = a_i^j ar(e)_j
+$
+
+tedy $a$ popisuje transformaci
+
+pro vektoru reprezentovaného vůči $ar(e)_i '$
+
+$
+  ar(v) = v^i ' ar(e)_i ' = v^i ' a_i^j e_j
+$
+
+a jelikož $ar(v) = v^i ar(e)_i$, pak musí platit $v^i ' a_i^j = v^i$
+
+máme tedy transformaci $a$ zprava a víme, že
+
+$
+  ar(e)_i = avg(a)_i^j ar(e)_j ' = avg(a)_i^j a_j^k ar(e)_k = delta_i^k ar(e)_k
+$
+
+a tedy $avg(A) = inv(A)$ a taky $inv(A) = A^T$ jelikož je $A$ ortogonální matice
