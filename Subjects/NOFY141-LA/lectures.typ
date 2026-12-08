@@ -2036,3 +2036,249 @@ nepraktické pro velké matice
 
   tedy pro $g in end(V)$ je $g = g_1 compose g_2 compose dots$ složením elementárních endomorfismů.
 ]
+
+#pb()
+= Diagonalizace
+== Motivace
+Mějme endomorfismus v $CC^n$
+$
+  F_A : CC^n -> CC^n & <==> F_A in end(CC^n) \
+                   B & " báze " CC^n \
+           [F_A]_B^B & = [id]_K^B [F_A]_K^K [id]_B^K \
+           [F_A]_B^B & = inv(R) A R
+$
+
+chceme zvolit $B$ z vlastních vektorů tak, aby
+
+$
+  [F_A]_B^B & = diag(lambda_1, dots, lambda_n) = inv(R) A R \
+          A & = R D inv(R) \
+$
+
+pak můžeme dělat věci typu:
+
+$
+  A^k & = R D^k inv(R) = R diag(lambda_1^k, dots, lambda_n^k) inv(R) \
+$
+
+#definition(title: "Vlastní číslo matice/endomorfismu")[
+  Nechť $V$ je VP nad $CC$; $f in end(V)$
+
+  - Pokud $exists lambda in CC; v != 0 in V$, takové, že $f(v) & = lambda v$, pak $lambda$ je *vlastní číslo* endomorfismu $f$.
+  - Navíc, každý $v in V$, takový, že $f(v) = lambda v$ nazýváme *vlastním vektorem* $f$ s vlastním číslem $lambda$.
+  - Navíc definujeme $V_lambda = ker (f - lambda id) <= V$ jako *vlastní podprostor* $f$ k vlastnímu číslu $lambda$.
+
+  pro matice
+  - $V = CC^n, f = F_A, A in CC^(n times n)$
+  - $exists lambda in CC; exists ar(x) in V != 0: A ar(x) = lambda ar(x)$
+  - $V_lambda = ker (A - lambda E) <= V$
+]
+
+$ker(A - lambda E)$ musí obsahovat víc než jen nulový vektor
+- musí být netriviální
+- $A - lambda E$ musí být singulární
+- $det (A - lambda E) = 0$
+
+např.
+
+$
+                 A & = mat(
+                       a_11, a_12;
+                       a_21, a_22
+                     ) \
+      A - lambda E & = mat(
+                       a_11 - lambda, a_12;
+                       a_21, a_22 -lambda
+                     ) \
+  det A - lambda E & = (a_11 - lambda) (a_22 - lambda) - a_12 a_22 \
+                   & = (-lambda)^2 + (-lambda) (a_11 + a_22) + (a_11 a_22 - a_12 a_21) \
+                   & = (-lambda)^2 + (-lambda) tr(A) + det(A) \
+$
+
+#pb()
+
+- pro endomorfismus
+
+$
+  det (f) & = det([f]_C^C); " kde " C " je bází " V
+$
+
+$
+  det (f-lambda id) & = det ([f-lambda id]_C^C) \
+                    & = det([f]_C^C - lambda [id]_C^C) \
+                    & = det(A - lambda E) \
+$
+
+poznámka - $A in CC^(n times n)$
+$
+  P_A (lambda) = det(A- lambda E) = det dmat(
+    a_11 - lambda, dots, a_(1 n);
+    dots.v, dots.down, dots.v;
+    a_(n 1), dots, a_(n n) - lambda;
+  ) = (-lambda)^n + (-lambda)^(n-1) tr(A) + dots + det(A)
+$
+
+např. pro $A in CC^(3 times 3)$ matici
+
+$
+  & det dmat(
+      a_11 - lambda, a_12, a_13;
+      a_21, a_22 - lambda, a_23;
+      a_31, a_32, a_33 - lambda
+    ) \
+  & = (-lambda)^3 + (-lambda)^2 tr(A) + (-lambda)^1 det mat(
+      a_22, a_23;
+      a_32, a_33
+    ) + (-lambda)^1 det mat(
+      a_11, a_13;
+      a_31, a_33
+    ) + (-lambda)^1 det mat(a_11 a_12; a_21 a_22) + dots + det(A) \
+$
+#important(caption: [Charakteristický polynom pro $3 times 3$ matici])[$
+  = (-lambda)^3 + (-lambda)^2 tr(A) + (-lambda) tr(adj(A)) + det(A)
+$]
+
+
+== Pozorování
+===
+$
+  D = dmat(
+    d_1, , ;
+    , dots.down, ;
+    , , d_n;
+  ) = diag(d_1, dots, d_n)
+$
+charakteristický polynom bude
+$
+  (d_1 - lambda)(d_2 - lambda) dots (d_n - lambda) = 0
+$
+
+pak vlastní čísla $d_1 = lambda_1 dots$
+
+např.
+$
+  D = dmat(
+    1, 0, 0;
+    0, 2, 0;
+    0, 0, 3;
+  ); V_2 = ker(D - 2 E) = ker dmat(
+    -1, 0, 0;
+    0, 0, 0;
+    0, 0, 1
+  ) = span(vec(0, 1, 0))\
+  \
+  \
+  D = dmat(
+    2, 0, 0;
+    0, 2, 0;
+    0, 0, 3;
+  ); V_2 = ker(D - 2 E) = ker dmat(
+    0, 0, 0;
+    0, 0, 0;
+    0, 0, 1
+  ) = span(vec(1, 0, 0), vec(0, 1, 0))
+$
+
+#pb()
+===
+
+$A$ regulární, $A ar(x) = lambda ar(x) => ar(x) = lambda inv(A) ar (x) => inv(A) ar(x) = 1/lambda ar(x)$
+
+tedy vlastní čísla inverzní matice jsou převrácené hodnoty vlastních čísel, vlastní vektory zůstávají stejné
+
+
+===
+
+$A = inv(Q) B Q$ a $A ar(x) = lambda ar(x) => B Q ar(x) = lambda Q ar(x)$
+
+tedy $Q ar(x)$ je vlastní vektor matice $B$ s vlastním číslem $lambda$
+
+===
+$
+  det (A^T - lambda E) = det((A- lambda E)^T) = det (A - lambda E) = P_A(lambda) => A "a" A^T " mají stejná vlastní čísla"
+$
+
+#theorem(title: "Základní věta algebry")[
+  Nekonstantní polynom s koeficienty v $CC$ má alespoň jeden kořen v $CC$.
+]
+
+#proof[
+  Naserte si.
+]
+
+#corollary[
+  Polynom stupně $n > 1$(nekonstantní) má $n$ kořenů v $CC$ včetně násobností.
+]
+
+#proof[
+  $P$ polynom, $x_0$ kořen, tj. $P(x_0) = 0$; $P(x) = sum_(i=0)^n a_i x^i$
+
+  tedy
+
+  $
+    P(x) = P(x) - P(x_0) = sum_(i=0)^n (x^i - x_0^i) = (x-x_0) (x^(i-1) + dots) = (x-x_0) q(x)
+  $
+
+  kde $q(x)$ je polynom stupně $n-1$
+
+  indukcí dále...
+]
+
+#pb()
+
+#definition(title: "Algebraická, geometrická násobnost a spektrum")[
+  - $an(A, lambda_i)$ je *algebraická násobnost* vlastního čísla $lambda_i$ matice $A$
+  - $gn(A, lambda_i) equiv dim ker(A - lambda_i E) equiv dim V_lambda_i$ je *geometrická násobnost* vlastního čísla $lambda_i$ matice $A$
+  - $sigma(A)$ je *spektrum* matice $A$ - množina všech vlastních čísel
+]
+
+#lemma[
+  $M = {lambda_1, dots, lambda_k} subset.eq sigma(f); f in end(V)$
+
+  $B_1, dots, B_k$ jsou báze $V_lambda_1, dots, V_lambda_k$ resp.
+
+  pak $B = B_1 union dots union B_k$ je lineárně nezávislá množina
+]
+
+#proof(title: [speciálně, myšlenka, *baby verze*])[
+  - $lambda_1, lambda_2, lambda_3 in sigma(f)$
+  - $B_1 = (v_1), B_2 = (v_2), B_3 = (v_3)$
+  - $
+      ar(0) & = r_1 v_1 + r_2 v_2 + r_3 v_3 \
+      f(ar(0)) & = f(r_1 v_1) + f(r_2 v_2) + f(r_3 v_3) \
+      ar(0) & = lambda_1 r_1 v_1 + lambda_2 r_2 v_2 + lambda_3 r_3 v_3 \
+      lambda_1 r_1 v_1 + lambda_1 r_2 v_2 + lambda_1 r_3 v_3 & = lambda_1 r_1 v_1 + lambda_2 r_2 v_2 + lambda_3 r_3 v_3 \
+      ar(0) & = (lambda_2 - lambda_1) r_2 v_2 + (lambda_3 - lambda_1) r_3 v_3 \
+      ar(0) & = s_2 v_2 + s_3 v_3 \
+      f(ar(0)) & = f(s_2 v_2) + f(s_3 v_3) \
+      ar(0) & = lambda_2 s_2 v_2 + lambda_3 s_3 v_3 \
+      ar(0) & = lambda_2 s_2 v_2 + lambda_2 s_3 v_3 \
+      \
+      & => r_1, r_2, r_3 = 0
+    $
+
+  pak asi nějak indukcí
+]
+
+#claim(title: "Postačující podmínka diagonalizovatelnosti")[
+  $V$ nad $CC^n$, $f in end(V)$, $dim V = n$
+
+  jestliže $forall lambda in sigma(f): an(f, lambda) = gn(f, lambda)$, pak
+
+  $exists B$ *báze z vlastních vektorů* tak, že $[f]_B^B$ je diagonální
+]
+
+#proof[
+  součet $an$ je $n$, součet $gn$ je $n$, mám $n$ LN vektorů -> báze
+]
+
+#pb()
+
+$
+        B & = (v_1, dots, v_n) - " vlastní vektory" f " k vlastním číslům" (lambda_1, dots, lambda_n) \
+  [f]_B^B & = matcol([f(v_1)]^B, dots, [f(v_n)]^B) = matcol([lambda_1 v_1]^B, dots, [lambda_n v_n]^B) = dmat(
+              lambda_1, dots, 0;
+              dots.v, dots.down, dots.v;
+              0, dots, lambda_n
+            )
+$
