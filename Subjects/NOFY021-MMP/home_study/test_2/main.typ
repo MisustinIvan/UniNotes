@@ -218,6 +218,25 @@ Jaký je logaritmický dekrement útlumu tlumeného harmonického pohybu hmotné
 == Příklad 7\*
 Perioda tlumených kmitů $T = 0,2 "s"$, přičemž poměr amplitud $A_i = A(i T)$ je roven $A_1 / A_6 = k = 13$. Vypočtěte rezonanční frekvenci kmitající soustavy.
 
+$
+                                            A & = A_1/A_6 \
+                                          A_i & = A_0 e^(- delta i T) \
+  (A_0 e^(- delta 1 T))/(A_0 e^(- delta 6 T)) & = k \
+              e^(- delta 1 T)/e^(- delta 6 T) & = k \
+                                e^(delta 5 T) & = k \
+                                    delta 5 T & = ln(k) \
+                                        delta & = ln(k)/(5T) \
+                                        omega & = sqrt(omega_0^2 + delta^2) \
+                                        omega & = (2pi)/T \
+                                  (4pi^2)/T^2 & = omega_0^2 + ln(k)^2/(25T^2) \
+                                    omega_0^2 & = (4pi^2)/T^2 - ln(k)^2/(25T^2) \
+                                    omega_r^2 & = omega_0^2 - 2 delta^2 \
+                                    omega_r^2 & = (4pi^2)/T^2 - ln(k)^2/(25T^2) - 2 delta^2 \
+                                    omega_r^2 & = (4pi^2)/T^2 - 3ln(k)^2/(25T^2) \
+                                      omega_r & = sqrt((4pi^2)/T^2 - 3ln(k)^2/(25T^2)) \
+                                          f_r & = sqrt((4pi^2)/T^2 - 3ln(k)^2/(25T^2))/(2pi) = 4.98 unit("hertz") \
+$
+
 #pb()
 = Cvičení 6.
 
@@ -228,11 +247,50 @@ Nalezněte hmotný střed tělesa z homogenního materiálu ($rho = "konst"$, $"
 
 #align(center)[#fig-c7-p1()]
 
+No tak počítáme to jako klasický vážený průměr.
+$
+  ar(r)_s & = (0 dp (pi R^2 - 2 pi R^2/4) + R/2 dp pi R^2/4)/(pi R^2 - pi R^2/4) \
+  ar(r)_s & = (R/2 dp pi R^2/4)/(pi R^2 - pi R^2/4) \
+  ar(r)_s & = (pi R^3/8)/(pi (4 R^2)/4 - pi R^2/4) \
+  ar(r)_s & = R^3/8/((4 R^2)/4 - R^2/4) \
+  ar(r)_s & = R^3/8/((3 R^2)/4) \
+  ar(r)_s & = R/8/((3)/4) \
+  ar(r)_s & = (4 R)/24 \
+  ar(r)_s & = R/6 \
+$
+
 #pb()
 == Příklad 2
 Nalezněte hmotný střed tyče o malém konstantním průřezu, jejíž hustota závisí na souřadnici délky dle vzorce:
 - a) $rho = a x$;
+
+$
+  ar(r)_s & = (integral_0^l x a x dif x)/(integral_0^l a x dif x) \
+  ar(r)_s & = [a x^3/3]_0^l/[a x^2/2]_0^l \
+  ar(r)_s & = (a l^3/3)/(a l^2/2) \
+  ar(r)_s & = (l^3/3)/(l^2/2) \
+  ar(r)_s & = 2/3 l \
+$
+
+#pb()
 - b) $rho = rho_0 + rho_0 dot x / l$ (celková délka tyče je $l$).
+
+$
+  ar(r)_s & = (integral_0^l x rho dif x)/(integral_0^l rho dif x) \
+  ar(r)_s & = (integral_0^l x ( rho_0 + rho_0 x / l) dif x)/(integral_0^l (rho_0 + rho_0 dot x / l) dif x) \
+  ar(r)_s & = (integral_0^l rho_0 (x + x^2/l) dif x)/(integral_0^l rho_0 (1 + x / l) dif x) \
+  ar(r)_s & = (integral_0^l (x + x^2/l) dif x)/(integral_0^l (1 + x / l) dif x) \
+  ar(r)_s & = [x^2/2 + x^3/(3l)]_0^l/[x + x^2/(2l)]_0^l \
+  ar(r)_s & = [x^2/2 + x^3/(3l)]_0^l/[x + x^2/(2l)]_0^l \
+  ar(r)_s & = [x^2/2 + x^3/(3l)]_0^l/[x + x^2/(2l)]_0^l \
+  ar(r)_s & = (l^2/2 + l^3/(3l))/(l + l^2/(2l)) \
+  ar(r)_s & = ((3 l^3)/(6l) + (2l^3)/(6l))/((2l^2)/(2l) + l^2/(2l)) \
+  ar(r)_s & = (5/6 l^2)/(3/2 l) \
+  ar(r)_s & = (5/6 l)/(3/2) \
+  ar(r)_s & = 10/18 l \
+  ar(r)_s & = 5/9 l \
+$
+
 
 #pb()
 == Příklad 3
@@ -246,11 +304,80 @@ Po rovině nakloněné vůči horizontále o úhel $alpha$ se kutálejí (bez kl
 
 #align(center)[#fig-c7-p4()]
 
+$
+        m a & = m g sin alpha - F_t \
+  J epsilon & = F_t R \
+$
+
+podmínka pro pohyb bez klouzání - zrychlení se musí rovnat obvodovému zrychlení
+
+$
+  a & = epsilon R => epsilon = a/R \
+$
+
+tedy
+
+$
+                   m a & = m g sin alpha - F_t \
+             J epsilon & = F_t R \
+         (J epsilon)/R & = F_t \
+                       \
+                     a & = g sin alpha - (J epsilon)/(m R) \
+                     a & = g sin alpha - (J a/R)/(m R) \
+                     a & = g sin alpha - (J a)/(m R^2) \
+     a + (J a)/(m R^2) & = g sin alpha \
+  a (1 + (J )/(m R^2)) & = g sin alpha \
+                     a & = (g sin alpha)/(1 + (J )/(m R^2)) \
+                     S & = 1/2 a t^2 \
+                     t & = sqrt((2S)/a)
+$
+
+#pb()
+porovnáme
+$
+  t_1/t_2 & = sqrt((2S)/a_1)/sqrt((2S)/a_2) \
+  t_1/t_2 & = sqrt((2S)/((g sin alpha)/(1 + (J_1 )/(m R^2))))/sqrt((2S)/((g sin alpha)/(1 + (J_2 )/(m R^2)))) \
+  t_1/t_2 & = sqrt(((2S)/((g sin alpha)/(1 + (J_1 )/(m R^2))))/((2S)/((g sin alpha)/(1 + (J_2 )/(m R^2))))) \
+  t_1/t_2 & = sqrt((1 + (J_1 )/(m R^2))/(1 + (J_2 )/(m R^2))) \
+  t_1/t_2 & = sqrt((1 + (1/2 m R^2)/(m R^2))/(1 + (m R^2)/(m R^2))) \
+  t_1/t_2 & = sqrt((1 + 1/2)/(1 + 1)) \
+  t_1/t_2 & = sqrt((3/2)/2) \
+  t_1/t_2 & = sqrt(3)/2 \
+$
+
 #pb()
 == Příklad 5
 Na hřídeli o hmotnosti $M$ je přes nehmotné lano zavěšeno těleso o hmotnosti $m$. S jakou rychlostí $v_d$ dopadne těleso na podložku? Vypočítejte rychlost a) přes energie, b) kinematicky.
 
 #align(center)[#fig-pulley()]
+
+$
+              m a & = m g - T \
+              T r & = J epsilon \
+            T r^2 & = J a \
+                T & = (J a)/r^2 \
+              m a & = m g - (J a)/r^2 \
+  m a + (J a)/r^2 & = m g \
+  a (m + (J)/r^2) & = m g \
+                a & = (m g)/(m + (J)/r^2) \
+                J & = 1/2 m R^2 \
+                a & = (m g)/(m + (1/2 M R^2)/r^2) \
+                a & = (m g)/((m r^2)/r^2 + (1/2 M R^2)/r^2) \
+                a & = (m g)/((1/2 M R^2 + m r^2)/r^2) \
+                a & = (m g r^2)/(1/2 M R^2 + m r^2) \
+$
+
+#pb()
+
+$
+  h & = 1/2 a t^2 \
+  t & = sqrt((2h)/a) \
+  v & = a t \
+  v & = (m g r^2)/(1/2 M R^2 + m r^2) sqrt((2h)/((m g r^2)/(1/2 M R^2 + m r^2))) \
+  v & = sqrt((2h ((m g r^2)/(1/2 M R^2 + m r^2))^2)/((m g r^2)/(1/2 M R^2 + m r^2))) \
+  v & = sqrt((2 h m g r^2)/(1/2 M R^2 + m r^2)) \
+  v & = sqrt((2 h g)/((M R^2)/(2 m r^2) + 1)) \
+$
 
 #pb()
 == Příklad 6
