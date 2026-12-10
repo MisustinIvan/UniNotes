@@ -2201,8 +2201,10 @@ $
               (dif ar(b_i))/(dif t) & = ar(M_i) = ar(M_i)^E + ar(M_i)^I \
   sum_(i=1)^n (dif ar(b_i))/(dif t) & = sum_(i=1)^n ar(M_i) = sum_(i=1)^n ar(M_i)^E + sum_(i=1)^n ar(M_i)^I \
   sum_(i=1)^n (dif ar(b_i))/(dif t) & = sum_(i=1)^n ar(M_i)^E \
-                (dif ar(B))/(dif t) & = ar(M)^E \
 $
+#important[$
+  (dif ar(B))/(dif t) & = ar(M)^E \
+$]
 
 #pb()
 === Energie soustavy hmotných bodů a tuhého tělesa
@@ -6133,4 +6135,657 @@ $
 $
 
 kde $Q$ je teplo za čas $tau$, $lambda$ je koeficient tepelné vodivosti, $S$ je plocha stěny a $l$ je tloušťka stěny
+
+#pb()
+== Termodynamické věty
+Vnitřní energii soustavy značíme $U$
+
+=== 1. Věta termodynamiky
+#theorem(title: "1. Věta termodynamiky")[
+  Zákon zachování energie
+
+  $
+    E_2 - E_1 & = Delta U = Q - A \
+            Q & = Delta U + A \
+            Q & = dif U + A \
+  $
+
+  kde $dif U$ představuje *úplný diferenciál*
+
+  a $Q,A$ jsou tzv. *dějové funkce*
+
+  a značí se:
+
+  $
+    delta Q & = dif U + delta A \
+  $
+
+  a kde z podstaty stavových veličin platí:
+
+  $
+                      U & = integral dif U + U_0 \
+    integral.cont dif U & = 0 \
+  $
+
+  kde se používá následující znaménková konvence:
+  + $Q>0$ jestliže je teplo dodáno soustavě
+  + $Q<0$ jestliže je soustavou vydáno
+  + $A>0$ jestliže je práce konána soustavou
+  + $A<0$ jestliže je práce konána na soustavě
+]
+
+- *Poznámky*
+  - *Izolovaná soustava* - $Q=0; A = 0; U = "konst"$
+  - *Kruhový děj* - $U = "konst"; Q =A$
+  - *Tepelně/Adiabaticky izolovaná soustava* - $U = A; U + A = 0$
+  - *Dynamicky izolovaná soustava* - $Q = U; Q + U = 0$
+
+#pb()
+==== Mechanická práce termodynamické soustavy
+$
+            dif F & = p dif S \
+            dif A & = p dif V \
+  dif V > 0 space & space dif A > 0 space checkmark
+$
+
+==== Práce plynu
+$
+  A & = integral_(V_1)^(V_2) p dif V \
+  A & = p(V_2 - V_1) \
+$
+
+==== Kruhový děj
+
+#cetz.canvas(length: 1.2cm, {
+  import cetz.draw: *
+
+  // Two state coordinates
+  let s1 = (1.3, 3.2)
+  let s2 = (4.6, 1.3)
+
+  // Cubic Bezier control points for upper (1 -> 2) and lower (2 -> 1) paths
+  let c12_a = (2, 2.2)
+  let c12_b = (4, 1.4)
+  let c21_a = (4, 1.2)
+  let c21_b = (2, 1.4)
+
+  // Cubic Bezier evaluator for exact sampling and tangents
+  let bezier(p0, p1, p2, p3, t) = {
+    let u = 1.0 - t
+    let x = u * u * u * p0.at(0) + 3 * u * u * t * p1.at(0) + 3 * u * t * t * p2.at(0) + t * t * t * p3.at(0)
+    let y = u * u * u * p0.at(1) + 3 * u * u * t * p1.at(1) + 3 * u * t * t * p2.at(1) + t * t * t * p3.at(1)
+    (x, y)
+  }
+
+  let sample(p0, p1, p2, p3, n: 40) = {
+    range(n + 1).map(i => bezier(p0, p1, p2, p3, i / n))
+  }
+
+  let pts12 = sample(s1, c12_a, c12_b, s2)
+  let pts21 = sample(s2, c21_a, c21_b, s1)
+
+  // Axes
+  line((0, 0), (5.6, 0), mark: (end: ">", fill: black), stroke: 0.8pt)
+  line((0, 0), (0, 4.4), mark: (end: ">", fill: black), stroke: 0.8pt)
+  content((5.6, -0.3), $V$)
+  content((-0.3, 4.4), $P$)
+
+  // Projection guides
+  let guide = (paint: gray, thickness: 0.6pt, dash: "dashed")
+  line((s1.at(0), 0), s1, stroke: guide)
+  line((0, s1.at(1)), s1, stroke: guide)
+  line((s2.at(0), 0), s2, stroke: guide)
+  line((0, s2.at(1)), s2, stroke: guide)
+
+  content((s1.at(0), -0.3), $V_1$)
+  content((s2.at(0), -0.3), $V_2$)
+  content((-0.35, s1.at(1)), $P_1$)
+  content((-0.35, s2.at(1)), $P_2$)
+
+  // Enclosed net work region
+  line(..pts12, ..pts21, close: true, fill: rgb("#e0f2fe"), stroke: none)
+  content((2.95, 2.25), $W$)
+
+  // Helper to draw directed path
+  let process(pts, col) = {
+    let mid = calc.floor(pts.len() / 2)
+    line(..pts, stroke: 1.4pt + col)
+    line(
+      pts.at(mid - 1),
+      pts.at(mid),
+      stroke: none,
+      mark: (end: ">", fill: col, stroke: col, scale: 0.9),
+    )
+  }
+
+  // Forward (1 -> 2) and return (2 -> 1) processes
+  process(pts12, rgb("#dc2626"))
+  process(pts21, rgb("#2563eb"))
+
+  // Path labels
+  content((3.45, 3.25), text(size: 8.5pt, fill: rgb("#dc2626"))[cesta a ($-> a$)])
+  content((2.35, 1.15), text(size: 8.5pt, fill: rgb("#2563eb"))[cesta b ($-> b$)])
+
+  // State points
+  circle(s1, radius: 0.06, fill: black, stroke: none)
+  content(s1, text(size: 9pt, weight: "bold")[b], anchor: "south-east", padding: 0.14)
+
+  circle(s2, radius: 0.06, fill: black, stroke: none)
+  content(s2, text(size: 9pt, weight: "bold")[a], anchor: "north-west", padding: 0.14)
+})
+
+- cesta a
+$
+  Q_a = U_2 - U_1 + A_a\
+$
+- cesta b
+$
+  Q_b = U_1 - U_2 + A_b\
+$
+
+celková práce
+$
+      A & = A_a - A_b = Q_a - A_b \
+  A > 0 & sq Q>0 \
+$
+
+==== Stavové změny ideálního plynu
+===== Izochorická $V = "konst"$
+$
+  delta Q & = c_v dif T = dif U \
+        U & = c_v T + U_0 \
+        Q & = integral_(T_1)^(T_2) c_v dif T = c_v (T_2 - T_1)
+$
+
+#pb()
+===== Izobarická $p = "konst"$
+$
+      delta Q & = c_v dif T + p dif V \
+  T_1 -> T_2; & sq v_1 -> V_2 \
+            Q & = c_v (T_2 - T_1) + p (V_2 - V_1) \
+$
+
+a jelikož
+
+$
+  c_p = ((dif Q)/(dif T))_P = c_v + (p dif V)/(dif T)\
+$
+
+tak
+
+$
+              p V & = R T \
+                V & = (R T)/P \
+  (dif V)/(dif t) & = R/P \
+$
+
+===== Entalpie
+matematický trik ✨✨✨
+
+$
+  delta q & = dif U + p dif V + V dif p - V dif p \
+  delta q & = dif(U + p V) - V dif p \
+$
+
+při izobarickém ději $dif p = 0$, pak
+
+$
+  delta q & = dif(U + p V) \
+  delta q & = dif H \
+$
+
+kde $H$ je *entalpie*
+
+$
+      Q & = H_2 - H_1 \
+    c_p & = (dif H)/(dif T) \
+  dif H & = c_p dif T \
+$
+
+===== Izotermická změna $T = "konst"$
+
+$
+  delta Q & = delta A = p dif V \
+      V_1 & -> V_2 \
+        A & = integral_(V_1)^(V_2) p dif V \
+        A & = integral_(V_1)^(V_2) (R T)/(V) dif V \
+        A & = R T ln((V_2)/(V_1)) \
+$
+
+#pb()
+===== Adiabatická změna
+Tepelně izolovaná soustava
+
+$
+                                    0 & = dif U + delta A \
+                  c_V dif T + p dif V & = 0 \
+                                  p V & = R T \
+                                    T & = (p V)/R \
+                                dif T & = (p dif V + V dif p)/R \
+  c_v (p dif V + V dif p)/R + p dif V & = 0 \
+   (c_V p/R + p)dif V + c_v V/R dif p & = 0 \
+     (c_V p + p R)dif V + c_v V dif p & = 0 \
+      (c_V + R) p dif V + c_v V dif p & = 0 \
+            c_p/c_v p dif V + V dif p & = 0 \
+          kappa.alt p dif V + V dif p & = 0 \
+$
+
+kde $kappa.alt = c_p/c_v$ je *Poissonova konstanta*, máme homogenní diferenciální rovnici
+
+$
+      kappa.alt p dif V + V dif p & = 0 \
+  kappa.alt (dif V)/V + (dif p)/p & = 0 \
+  kappa.alt ln V + ln p + "konst" & = 0 \
+$
+#important(caption: "Poissonův zákon")[$
+  p V^kappa.alt & = "konst" \
+$]
+
+#cetz.canvas(length: 1.2cm, {
+  import cetz.draw: *
+
+  // Reference state and adiabatic index (monatomic ideal gas)
+  let v0 = 2.5
+  let p0 = 2.4
+  let Gamma = 5.0 / 3.0
+
+  let c_iso = p0 * v0
+  let c_adi = p0 * calc.pow(v0, Gamma)
+
+  // Curve sampler
+  let sample(va, vb, fn, n: 50) = {
+    range(n + 1).map(i => {
+      let v = va + (vb - va) * (i / n)
+      (v, fn(v))
+    })
+  }
+
+  let pts_iso = sample(1.35, 4.8, v => c_iso / v)
+  let pts_adi = sample(1.72, 4.8, v => c_adi / calc.pow(v, Gamma))
+
+  // Axes
+  line((0, 0), (5.5, 0), mark: (end: ">", fill: black), stroke: 0.8pt)
+  line((0, 0), (0, 4.8), mark: (end: ">", fill: black), stroke: 0.8pt)
+  content((5.5, -0.3), $V$)
+  content((-0.3, 4.8), $P$)
+
+  // Reference state guides
+  let guide = (paint: gray, thickness: 0.6pt, dash: "dashed")
+  line((v0, 0), (v0, p0), stroke: guide)
+  line((0, p0), (v0, p0), stroke: guide)
+  content((v0, -0.3), $V_0$)
+  content((-0.35, p0), $P_0$)
+
+  // 1. Isobaric (P = const)
+  let col_bar = rgb("#16a34a")
+  line((0.8, p0), (4.8, p0), stroke: 1.4pt + col_bar)
+  content((4.9, p0), text(size: 8.5pt, fill: col_bar)[Izobara ($p = "konst"$)], anchor: "west")
+
+  // 2. Isochoric (V = const)
+  let col_cho = rgb("#9333ea")
+  line((v0, 0.5), (v0, 4.4), stroke: 1.4pt + col_cho)
+  content((v0, 4.5), text(size: 8.5pt, fill: col_cho)[Izochora ($V = "konst"$)], anchor: "south")
+
+  // 3. Isothermal (P * V = const)
+  let col_iso = rgb("#dc2626")
+  line(..pts_iso, stroke: 1.4pt + col_iso)
+  content(
+    (4.9, c_iso / 4.8),
+    text(size: 8.5pt, fill: col_iso)[Izoterma ($p V = "konst"$)],
+    anchor: "west",
+  )
+
+  // 4. Adiabatic (P * V^gamma = const)
+  let col_adi = rgb("#2563eb")
+  line(..pts_adi, stroke: 1.4pt + col_adi)
+  content(
+    (4.9, c_adi / calc.pow(4.8, Gamma)),
+    text(size: 8.5pt, fill: col_adi)[Adiabata ($p V^kappa.alt = "konst"$)],
+    anchor: "west",
+  )
+
+  // Common intersection state
+  circle((v0, p0), radius: 0.07, fill: black, stroke: none)
+})
+
+#pb()
+=== Carnotův stroj
+Model ideálního tepelného stroje
+
+stavy $A,B,C,D$, stavové veličiny $P_i, V_i, T_i$
+
+#cetz.canvas(length: 1cm, {
+  import cetz.draw: *
+
+  let navy = rgb("#0b1c5c")
+  let red-arr = rgb("#dc2626")
+  let blue-lbl = rgb("#2563eb")
+
+  // Top legend
+  content((-0.3, 5.15), [A->B : Izotermická expanze], anchor: "west")
+  content((-0.3, 4.65), [B->C : Adiabatická expanze], anchor: "west")
+  content((5.7, 5.15), [C->D : Izotermická komprese], anchor: "west")
+  content((5.7, 4.65), [D->A : Adiabatická komprese], anchor: "west")
+
+  // Left: P-V Diagram
+  group({
+    line((0, 0), (4.6, 0), mark: (end: ">", fill: black), stroke: 1pt)
+    line((0, 0), (0, 4.2), mark: (end: ">", fill: black), stroke: 1pt)
+    content((2.6, -0.4), [Objem])
+    content((-0.4, 2.1), angle: 90deg, [Tlak])
+
+    let s1 = (0.8, 3.6)
+    let s2 = (2.8, 2.4)
+    let s3 = (3.9, 0.45)
+    let s4 = (1.6, 1.35)
+
+    let bezier(p0, p1, p2, p3, t) = {
+      let u = 1.0 - t
+      (
+        u * u * u * p0.at(0) + 3 * u * u * t * p1.at(0) + 3 * u * t * t * p2.at(0) + t * t * t * p3.at(0),
+        u * u * u * p0.at(1) + 3 * u * u * t * p1.at(1) + 3 * u * t * t * p2.at(1) + t * t * t * p3.at(1),
+      )
+    }
+    let sample(p0, p1, p2, p3, n: 32) = range(n + 1).map(i => bezier(p0, p1, p2, p3, i / n))
+
+    let pts12 = sample(s1, (1.4, 3.0), (2.1, 2.55), s2)
+    let pts23 = sample(s2, (3.0, 1.5), (3.4, 0.85), s3)
+    let pts34 = sample(s3, (3.0, 0.7), (2.2, 1.0), s4)
+    let pts41 = sample(s4, (1.2, 2.0), (0.95, 2.8), s1)
+
+    line(..pts12, ..pts23, ..pts34, ..pts41, close: true, stroke: 1.3pt + navy)
+
+    let arrow-mid(pts) = {
+      let m = calc.floor(pts.len() / 2)
+      line(
+        pts.at(m - 1),
+        pts.at(m),
+        stroke: 1.2pt + red-arr,
+        mark: (end: ">", fill: red-arr, stroke: red-arr, scale: 0.75),
+      )
+    }
+    arrow-mid(pts23)
+    arrow-mid(pts41)
+
+    content(s1, [A], anchor: "east", padding: 0.14)
+    content(s2, [B], anchor: "west", padding: 0.14)
+    content(s3, [C], anchor: "west", padding: 0.14)
+    content(s4, [D], anchor: "north-east", padding: 0.12)
+  })
+
+  // Right: T-S Diagram
+  group({
+    translate((6.2, 0))
+
+    let s-min = 1.2
+    let s-max = 3.2
+    let t-low = 0.7
+    let t-high = 3.6
+
+    line((0, 0), (4.6, 0), mark: (end: ">", fill: black), stroke: 1pt)
+    line((0, 0), (0, 4.2), mark: (end: ">", fill: black), stroke: 1pt)
+    content((2.8, -0.4), [Entropie])
+    content((-0.4, 2.1), angle: 90deg, [Teplota])
+
+    let guide = (paint: black, thickness: 0.8pt, dash: "dashed")
+    line((0, t-high), (s-min, t-high), stroke: guide)
+    line((0, t-low), (s-min, t-low), stroke: guide)
+
+    content((-0.15, t-high), text(fill: red-arr)[$T_h$], anchor: "east")
+    content((-0.15, t-low), text(fill: blue-lbl)[$T_l$], anchor: "east")
+
+    rect((s-min, t-low), (s-max, t-high), stroke: 1.3pt + navy)
+
+    let smid = (s-min + s-max) / 2
+    line(
+      (smid - 0.15, t-high),
+      (smid + 0.15, t-high),
+      stroke: 1.2pt + red-arr,
+      mark: (end: ">", fill: red-arr, stroke: red-arr, scale: 0.75),
+    )
+    line(
+      (smid + 0.15, t-low),
+      (smid - 0.15, t-low),
+      stroke: 1.2pt + red-arr,
+      mark: (end: ">", fill: red-arr, stroke: red-arr, scale: 0.75),
+    )
+
+    content((s-min, t-high), [A], anchor: "south-east", padding: 0.1)
+    content((s-max, t-high), [B], anchor: "south-west", padding: 0.1)
+    content((s-max, t-low), [C], anchor: "north-west", padding: 0.1)
+    content((s-min, t-low), [D], anchor: "north-east", padding: 0.1)
+  })
+})
+
++ izotermická expanze $A_1 = R T ln (V_2)/(V_1) = Q_1$
++ adiabatická expanze $A_2 = -(U-_2 - U_1) = - c_v (T_2 - T_1) = c_v (T_1 - T_2)$
++ izotermická komprese $A_3 = R T_2 ln (V_4)/(V_3) = - R T_2 ln V_3/V_4 = -Q_2$
++ adiabatická komprese $A_4 = - (U_1 - U_2) = - c_v (T_1 - T_2) = c_v (T_2 - T_1)$
+
+Celková práce je:
+
+$
+            A & = R T_1 ln(V_2/V_1) - R T_2 ln(V_3/V_4) \
+            A & = R (T_1-T_2) ln(V_2/V_1) \
+  V_2/V_1 > 0 & ; T_1 - T_2 > 0 \
+            A & >0 \
+$
+
+A tedy účinnost
+
+$
+      eta & = A/Q_1 = (T_1 - T_2)/T_1 = (Q_1 - Q_2)/Q_1 < 1 \
+  Q_1/Q_2 & = T_1/T_2 \
+$
+
+#pb()
+=== Entropie
+
+1. věta termodynamiky
+$
+  delta Q & = dif U + delta A \
+$
+lze vynásobit $inv(T)$ - integračním faktorem - na totální diferenciál, nebo jinak:
+
+$
+                   Q_1/Q_2 & = T_1/T_2 \
+  "jedno teplo je záporné" & "- přijaté vs odevzdané" \
+                   Q_1/T_1 & = - Q_2/T_2 \
+         Q_1/T_1 + Q_2/T_2 & = 0 "  redukované teplo" \
+$
+
+#cetz.canvas(length: 1.3cm, {
+  import cetz.draw: *
+
+  let n = 24 // number of Carnot cycles
+  let g = 5 / 3 // adiabatic index
+  let (V0, p0, R) = (4.5, 4.5, 2.5) // circle centre and radius
+
+  let pt(t) = (V0 + R * calc.cos(t), p0 + R * calc.sin(t))
+  let S(t) = calc.ln(pt(t).at(1)) + g * calc.ln(pt(t).at(0))
+  let T(t) = pt(t).at(0) * pt(t).at(1)
+
+  // angles of minimal and maximal entropy on the circle
+  let ts = range(3600).map(i => i / 3600 * 2 * calc.pi).sorted(key: S)
+  let (a, b) = (ts.first(), ts.last())
+  if b < a { b += 2 * calc.pi }
+
+  // angle between lo and hi where S = s (bisection)
+  let solve(s, lo, hi) = {
+    for _ in range(40) {
+      let m = (lo + hi) / 2
+      if S(m) < s { lo = m } else { hi = m }
+    }
+    lo
+  }
+  // points along an isotherm pV = C or an adiabat pV^g = e^s
+  let steps(x, y) = range(21).map(i => x + (y - x) * i / 20)
+  let iso(C, x, y) = steps(x, y).map(V => (V, C / V))
+  let adi(s, x, y) = steps(x, y).map(V => (V, calc.exp(s) / calc.pow(V, g)))
+  // volume where isotherm C meets adiabat s
+  let vol(C, s) = calc.exp((s - calc.ln(C)) / (g - 1))
+
+  // axes
+  line((0, 0), (8.2, 0), mark: (end: "stealth", fill: black))
+  line((0, 0), (0, 8.2), mark: (end: "stealth", fill: black))
+  content((8.2, -0.1), $V$, anchor: "north")
+  content((-0.1, 8.2), $p$, anchor: "east")
+
+  // Carnot cycles
+  let ds = (S(b) - S(a)) / n
+  for i in range(n) {
+    let s1 = S(a) + i * ds
+    let s2 = s1 + ds
+    let x = T(solve(s1 + ds / 2, a, b))
+    let y = T(solve(s1 + ds / 2, a + 2 * calc.pi, b))
+    let (Th, Tc) = (calc.max(x, y), calc.min(x, y))
+    line(
+      ..iso(Th, vol(Th, s1), vol(Th, s2)),
+      ..adi(s2, vol(Th, s2), vol(Tc, s2)),
+      ..iso(Tc, vol(Tc, s2), vol(Tc, s1)),
+      ..adi(s1, vol(Tc, s1), vol(Th, s1)),
+      close: true,
+      fill: blue.transparentize(if calc.even(i) { 85% } else { 72% }),
+      stroke: 0.6pt + blue.darken(20%),
+    )
+  }
+
+  // original cycle
+  circle((V0, p0), radius: R, stroke: 1.8pt + red)
+
+  // legend
+  line((5.6, 8), (6.2, 8), stroke: 1.8pt + red)
+  content((6.35, 8), [original cycle], anchor: "west")
+  rect((5.6, 7.4), (6.2, 7.65), fill: blue.transparentize(75%), stroke: 0.6pt + blue)
+  content((6.35, 7.52), [#n Carnot cycles], anchor: "west")
+})
+
+Máme $T_1 dots T_n$, stále platí
+
+$
+  sum_(i=1)^n Q_i/T_i = 0
+$
+
+
+po limitním přechodu:
+
+$
+  integral.cont (delta Q)/T = 0\
+$
+
+#pb()
+#cetz.canvas({
+  import cetz.draw: *
+  let c = (3.7, 2.7)
+  let r = 1.5
+  let a1 = 45 * calc.pi / 180
+  let a2 = 225 * calc.pi / 180
+  let p1 = (3.7 + r * calc.cos(a1), 2.7 + r * calc.sin(a1))
+  let p2 = (3.7 + r * calc.cos(a2), 2.7 + r * calc.sin(a2))
+  line((0, 0), (7.4, 0), mark: (end: ">"))
+  line((0, 0), (0, 5.3), mark: (end: ">"))
+  content((7.4, 0), [$v$], anchor: "west", padding: 0.1)
+  content((0, 5.3), [$p$], anchor: "south", padding: 0.1)
+  circle(c, radius: r)
+  circle(p1, radius: 0.09, fill: black)
+  circle(p2, radius: 0.09, fill: black)
+  content(p1, [$1$], anchor: "north-east", padding: 0.12)
+  content(p2, [$2$], anchor: "south-west", padding: 0.12)
+})
+
+platí
+$
+  integral.cont (delta Q)/T & = integral_1^2 (delta Q)/T + integral_2^1 (delta Q)/T = 0 \
+                            & = integral_1^2 (delta Q)/T - integral_1^2 (delta Q)/T = 0 \
+                            & = integral_1^2 (delta Q)/T = integral_1^2 (delta Q)/T \
+$
+
+tedy nezávisí na cestě a směru, integrál značíme:
+
+$
+  integral_1^2 (delta Q)/T & = S_2 - S_1 \
+$
+
+kde $S$ je *entropie* - úplný diferenciál
+
+$
+  (delta Q)/T = dif S = (dif U)/T + (delta A)/T = c_V/T dif T + P/T dif V\
+$
+
+máme tedy:
+
+$
+  S & = integral (delta Q)/T + S_0 \
+$
+
+co je ale *$S_0$*?
+
+$
+  ((Q_1 - Q_2)/Q_1)_"nevr" = eta_"nevr" < eta_"vr" = ((Q_1-Q_2)/Q_1)_"vr" = (T_1 - T_2)/T_1
+$
+
+clausiova nerovnost:
+
+$
+  Q_1/T_1 + Q_2/T_2 < 0
+$
+
+$
+            integral.cont (delta Q)/T & < 0 \
+  integral_1^2 (delta Q)/T "nevratný" & < integral_1^2 (delta Q)/T "vratný"
+$
+
+#pb()
+$
+  S_2-S_1 > integral_1^2 (delta Q)/T "nevratný"
+$
+
+
+==== Gay-Lusscaův pokus - změna entropie pro izotermickou expanzi
+$
+          V & -> 2 V "izotermicky" \
+      dif S & = (delta Q)/T = (c_V dif T + p dif V)/T \
+      dif S & = R (dif V)/V \
+  S_2 - S_1 & = R integral_V^(2V) (dif V)/V = R ln 2 > 0 \
+$
+
+Máme 1 molekulu plynu v jedné ze dvou spojených nádob. Pravěpodobnost výskytu v jedné nebo druhé $P_1 = P_2 = 1/2$
+
+V případě 2 molekul je pravděpodobnost rovnoměrného rozdělení $1/2$, a přítomnosti v jedné nebo druhé nádobě $1/4$
+
+V případě jednoho molu je pravděpodnobnost přítomnosti v jedné nádobě $(1/2)^(N_A)$
+
+Tedy čím více způsobů realizace daného makrostavu je, tím větší je pravděpodobnost jeho existence v každý jeden moment. Soustava se také postupně dostává do makrostavu s nejvyšším možným způsobem realizace(dáno čistě pravděpodobností přechodu z jednoho makrostavu do druhého)
+
+$
+  P_2/P_1 = Pi = 2^(N_A) " Termodynamická pravděpodobnost"
+  ln Pi & = N_A ln(2) \
+$
+
+a z předchozího vzorce:
+
+$
+  S_2 - S_1 & = k ln Pi \
+          R & = N_A k \
+          S & = k ln Pi + A
+$
+
+
+#pb()
+=== 2. Věta termodynamiky
+#theorem(title: "2. Věta termodynamiky")[
+  Podmínky přeměny tepla v jiné formy energie a naopak
+]
+
+#pb()
+=== 3. Věta termodynamiky
+#theorem(title: "3. Věta termodynamiky")[
+  (Nerustův princip) - chování hmoty v okolí teploty $0 unit("kelvin")$
+]
+
+#pb()
+=== 0. Věta termodynamiky
+#theorem(title: "0. Věta termodynamiky")[
+  tranzitivnost termodynamické rovnováhy
+]
 
