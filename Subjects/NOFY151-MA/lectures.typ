@@ -4101,6 +4101,243 @@ Posloupnosti hotovy $space checkmark$
   Analogicky definujeme spojitost na jiných intervalech
 ]
 
+#pb()
 #theorem(title: "O extrémech na intervalu")[
   Nechť $f in F(RR,RR)$ spojitá na intervalu $span(a, b)$, potom $f$ nabývá vzhledem k $span(a, b)$ (globálního) maxima i minima
+]
+
+#proof[
+  Dokážeme:
+  + $exists inf{f(x) | x in span(a, b)} equiv inf M$
+  + $exists min{f(x) | x in span(a, b)} equiv min M$
+
+  Dokážeme že $M$ má dolní mez - nechť(sporem) nemá dolní mez, potom
+
+  $
+    forall x in NN sq exists space x_n in span(a, b): f(x_n)< -n\
+  $
+
+  Bolzano-Weierstrass - existuje konvergentní podposloupnost:
+  $
+    exists x_n_k -> x in span(a, b)
+  $
+
+  Potom (Heineho věta):
+  $
+    lim_(k->infinity) f(x_n_k) & = f(x) in RR \
+      lim_(n->infinity) f(x_n) & = -infinity \
+                               & "spor!"
+  $
+
+  Analogický důkaz pro existenci minima, víme, že existuje dolní mez
+
+  označme $s = inf M$, tedy $s + 1/n$ není dolní mez
+
+  platí:
+
+  $
+    forall n in NN sq exists space x_n in span(a, b): f(x_n) < s + 1/n\
+  $
+
+  opět vybereme konvergentní posloupnost $x_n_k -> x in span(a, b)$
+
+  Potom zase (Heine):
+
+  $
+    lim_(k->infinity) f(x_n_k) & = f(x) \
+      lim_(n->infinity) f(x_n) & = s \
+  $
+
+  tedy
+  $
+    f(x) & = s \
+  $
+
+  a tedy pro $x$ nabývá $f$ hodnoty $s$, která je zároveň dolní mezí, je tedy minimem
+]
+
+#pb()
+=== Základní strategie hledání *globálních* extrémů
+- Dokážu existenci extrémů
+- Vyloučíme většinu bodů
+- Zbytek nějak pořeším 😮‍💨
+
+např.
+
+$
+   f(x) & = x^3 - x ; sq x in span(-1, 2) \
+  f'(x) & = 3x^2 -1 \
+        & "nutná podmínka" \
+  f'(x) & = 0; sq x = pm 1/sqrt(3) \
+$
+
+z $span(-1, 2)$ vyloučíme vše kromě $pm 1/sqrt(3), -1, 2$
+
+existuje jen jedeno globální maximum a minimum spočítám si a porovnám 🙏🙏🙏
+
+$
+          f(-1) & = 0 \
+  f(-1/sqrt(3)) & = -1/(3 sqrt(3)) + 1/sqrt(3) \
+   f(1/sqrt(3)) & = -1/(3 sqrt(3)) - 1/sqrt(3) \
+           f(2) & = 6 \
+$
+
+- globální maximum vzhledem k $span(-1, 2)$ je v $x = 6$
+- globální minimum vzhledem k $span(-1, 2)$ je v $x = 1/sqrt(3)$
+
+#pb()
+=== Střední hodnota?
+#theorem(title: "Rolle")[
+  Nechť $f in F(RR,RR)$ je spojitá na $span(a, b)$ a existuje $f'$ na $(a,b)$.
+
+  Potom jestliže $f(a) = f(b)$, pak $exists xi in (a,b): f'(xi) = 0$
+
+  #cetz.canvas({
+    import cetz.draw: *
+    let A = (0, 0)
+    let B = (6, 0)
+    let XI = (3, 1.975)
+    line((-0.6, 0), (6.6, 0), stroke: gray)
+    bezier(A, B, (1.5, 2.6), (4.5, 2.6), stroke: blue.darken(30%), thickness: 1.5pt)
+    line((1.8, 2), (4.2, 2), stroke: red.darken(20%), dash: "dashed")
+    circle(A, radius: 0.09, fill: black, stroke: black)
+    circle(B, radius: 0.09, fill: black, stroke: black)
+    circle(XI, radius: 0.09, fill: red.darken(20%), stroke: red.darken(20%))
+    content((0, 0), [$a$], anchor: "north", padding: 0.12)
+    content((6, 0), [$b$], anchor: "north", padding: 0.12)
+    content(XI, [$xi$], anchor: "south", padding: 0.12)
+    content((4.2, 1.875), [$f'(xi) = 0$], anchor: "west", padding: 0.1)
+    content((0, 0), [$f(a)$], anchor: "south-east", padding: 0.15)
+    content((6, 0), [$f(b)$], anchor: "south-west", padding: 0.15)
+  })
+]
+
+#proof[
+  Pokud je $f(x)$ konstantní, potom volíme $xi &= (b-a)/2$
+
+  Pokud $f(x)$ není konstantní, pak búno na $(a,b)$ nabývá $s = sup{f(x) | x in span(a, b)} > f(a)$
+
+  protože je $f(x)$ spojitá, pak existuje $xi in (a,b)$, že $f(xi) = max{f(x): x in span(a, b)}$
+
+  A podle nutné podmínky $f'(xi) = 0$
+]
+
+#theorem(title: "Lagrangeova")[
+  Nechť $f in F(RR,RR)$ je spojitá na $span(a, b); a<b$ a $f'$ existuje na $(a,b)$.
+
+  Pak existuje $xi in (a,b)$, že
+
+  $
+    f'(xi) = (f(b) - f(a))/(b-a)
+  $
+
+  #cetz.canvas({
+    import cetz.draw: *
+
+    let a = 0.0
+    let b = 6.0
+    let m = (1.6 - 0.8) / (b - a)
+    let f(x) = 0.8 + m * x - 0.5 * calc.sin(calc.pi / 2 * x)
+
+    let A = (a, f(a))
+    let B = (b, f(b))
+    let xi = 3.0
+    let P = (xi, f(xi))
+
+    // Tangent endpoints at xi with exact slope m
+    let dx = 1.4
+    let t1 = (xi - dx, f(xi) - dx * m)
+    let t2 = (xi + dx, f(xi) + dx * m)
+
+    // Sampled squiggly curve
+    let pts = range(0, 121).map(i => {
+      let x = a + (b - a) * i / 120
+      (x, f(x))
+    })
+
+    // Axes
+    line((-0.4, 0), (6.6, 0), mark: (end: ">"))
+
+    // Vertical projections to x-axis
+    let proj = (paint: gray.lighten(30%), dash: "dotted")
+    line((a, 0), A, stroke: proj)
+    line((b, 0), B, stroke: proj)
+    line((xi, 0), P, stroke: proj)
+
+    // Secant, curve, and tangent
+    line(A, B, stroke: (paint: gray, dash: "dashed"))
+    line(..pts, stroke: blue.darken(20%) + 1.2pt)
+    line(t1, t2, stroke: red.darken(20%) + 1.1pt)
+
+    // Points
+    circle(A, radius: 0.08, fill: black, stroke: black)
+    circle(B, radius: 0.08, fill: black, stroke: black)
+    circle(P, radius: 0.08, fill: red.darken(20%), stroke: red.darken(20%))
+
+    // Labels
+    content((a, 0), [$a$], anchor: "north", padding: 0.12)
+    content((b, 0), [$b$], anchor: "north", padding: 0.12)
+    content((xi, 0), [$xi$], anchor: "north", padding: 0.12)
+    content(A, [$f(a)$], anchor: "east", padding: 0.14)
+    content(B, [$f(b)$], anchor: "west", padding: 0.14)
+    content((A, 50%, B), [$(f(b) - f(a)) / (b - a)$], anchor: "north", padding: 0.15)
+    content(t2, [$f'(xi)$], anchor: "west", padding: 0.12)
+  })
+
+]
+
+#proof[
+  Aplikuji Rolleovu větu na $psi(x) = f(x) - g(x)$, kde $g(x) = f(a) + (f(b) - f(a))/(b-a) (x-a)$
+
+  tedy existuje:
+
+  $xi in (a,b)$, že $psi'(xi) = f'(xi) - g'(xi) = f'(xi) - (f(b) - f(a))/(b-a)$ a tedy $f'(xi) = "konst"$
+]
+
+#pb()
+#claim[
+  Je-li $f' = 0$ na $(a,b)$, pak $f = C$ na $(a,b)$
+]
+
+#proof[
+  Nepřímo - je-li $f$ nekonstantní, pak $f' != 0$ někde na $(a,b)$
+
+  $f$ nekonstantní => $exists c,d in (a,b); c < d$, že $f(c) != f(d)$
+
+  Podle Lagrangeovy věty pak bude $exists xi in (c,d): f'(xi) = (f(d) - f(c))/(d-c) != 0$
+]
+
+=== Monotonie
+#definition(title: "Monotoní funkce")[
+  Nechť $f in F(RR,RR)$ definována na $I$. Říkáme, že $f$ je na $I$:
+  + *rostoucí*, jestliže $forall x,y in I: (x<y) => f(x) < f(y)$
+  + *neklesající*, jestliže $forall x,y in I: (x<y) => f(x) <= f(y)$
+  + *klesající*, jestliže $forall x,y in I: (x<y) => f(x) > f(y)$
+  + *nerostoucí*, jestliže $forall x,y in I: (x<y) => f(x) >= f(y)$
+  + *monotóní*, jestliže splňuje jednu z podmínek výše
+  + *ryze monotóní*, jestliže je rostoucí nebo klesající
+]
+
+#theorem(title: "Derivace a monotonie")[
+  Nechť $f in F(RR,RR)$ definována na $(a,b); a<b$, potom platí:
+  + $f' > 0$ na $(a,b)$ => $f$ je rostoucí na $(a,b)$
+  + $f' >= 0$ na $(a,b)$ => $f$ je neklesající na $(a,b)$
+  + $f' < 0$ na $(a,b)$ => $f$ je klesající na $(a,b)$
+  + $f' <= 0$ na $(a,b)$ => $f$ je nerostoucí na $(a,b)$
+]
+
+#proof(title: "Např. 1.")[
+  Dokazujeme: $f' > 0$ na $(a,b)$ => $f$ je rostoucí na $(a,b)$ $equiv alpha => beta$
+
+  ukážeme $not beta => not alpha$
+
+  $not beta$ = existuje $c,d in (a,b), c<d$, že $f(c) >= f(d)$
+
+  podle Lagrangeovy věty:
+
+  $exists xi in(c, d): f'(xi) (f(d) - f(c))/(d-c) <= 0$
+
+  => $not alpha$
+
+  Analogicky pro ostatí případy...
 ]
