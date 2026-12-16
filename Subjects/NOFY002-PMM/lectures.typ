@@ -8,7 +8,7 @@
 == Derivace - opakování
 definice zase...
 $
-  f'(x) & = (f(x+ Delta x) - f(x))/(Delta x) + "chyba řádu " Delta x \
+  f'(x) && = (f(x+ Delta x) - f(x))/(Delta x) + "chyba řádu " Delta x \
 $
 
 == Taylorův rozvoj
@@ -1936,8 +1936,118 @@ $
   ts(I) = ar(e)_x ar(e)_x + ar(e)_y ar(e)_y + ar(e)_z ar(e)_z
 $
 
-=== Diferenciální operátory
+=== Gradient vektorového pole
 
+$
+  dif/(dif alpha) ar(A) & = ar(t) dp ar(nabla) ar(A) \
+        ar(nabla) ar(a) & = pt(A^i)/pt(x^i) \
+$
+
+kde
+
+$
+  ar(nabla) (f ar(A)) = (ar(nabla) f) ar(A) + f ar(nabla) ar(A)
+$
+
+#pb()
+=== Diferenciální operátory
+==== Divergence
 $
   ar(nabla) dp ar(a) = "div" ar(a) = pt(a)^x/pt(x) +pt(a)^y/pt(y) + pt(a)^z/pt(z) = tr (ar(nabla) ar(a))
 $
+
+kde platí:
+$
+  ar(nabla) dp (ar(A) + ar(B)) & = ar(nabla) dp ar(A) + ar(nabla) dp ar(B) \
+        ar(nabla) dp (f ar(A)) & = (ar(nabla) f) dp ar(A) + f ar(nabla) dp ar(A) \
+$
+
+př:
+
+$
+         ar(nabla) ar(e) & = tr ts(I) = 3 \
+    ar(nabla) dp ar(e)_r & = 1/r (tr ts(I) - ar(e)_r dp ar(e)_r) = 2/r \
+  ar(nabla) dp ar(e)_rho & = - 1/rho ar(e)_rho dp ar(e)_rho = 0 \
+$
+
+př(důležitý):
+
+$
+        "máme následující" & "radiální pole:" \
+                     ar(E) & = f(r) ar(e)_r \
+       "a máme podmínku" 0 & = ar(nabla) dp ar(E) \
+  ar(nabla) dp (f ar(e)_r) & = (ar(nabla) f) dp ar(e)_r + f ar(nabla) dp ar(E) \
+                           & = f'(r) ar(nabla)_r dp ar(e)_r + f(r) 2/r \
+                         0 & = f'(r) + f(r) 2/r \
+                    1/f f' & = -2/r \
+                    ln(f)' & = -2/r \
+                     ln(f) & = -2 ln r + ln k \
+                         f & = k/r^2 \
+                     ar(E) & = k/r^2 ar(e)_r \
+$
+
+#pb()
+==== Gaussova-Ostrogradského věta
+
+máme hydrodynamickou představu o vektorovém poli(rychlost $ar(v)$ a hustota $rho$):
+$
+  ar(E) & = rho ar(v) \
+$
+
+chceme průtok normálovou ploškou...
+
+průtok za $dif t$
+$
+  rho dif V & = rho dif S dif L = rho dif S dif v_perp dif t \
+            & = rho ar(v) dp ar(n) dif S dif t = ar(E) dp dif ar(S) dif t \
+$
+
+kde tedy $ar(E) dp ar(S)$ je rychlost průtoku skrz plošku $dif ar(S)$
+
+formulace Gaussovy-Ostrogradského věty
+
+#theorem(title: "Gaussova-Ostrogradského")[
+  $
+    integral_pt(V) ar(E) dif ar(S) = integral_V ar(nabla) dp ar(E) dif V\
+  $
+
+  aditivní vůči oblasti - tam kde se dva objemy stýkají je opačná orientace normály a tím pádem se divergence odečte
+]
+
+#proof[
+  pro důkaz pro velkou oblast stačí důkaz pro nějakou malou oblast a pak díky aditivitě poskládáme...
+]
+
+==== Rotace - $ar(nabla) times$
+
+Z vektorového pole vytvoří vektorové pole
+$
+  ar(nabla) times ar(B) equiv "rot" ar(B) equiv "curl" ar(B)\
+$
+
+obecně v kartézských souřadnicích pomocí Levi-Cevitova symbolu...
+
+$
+  (ar(nabla) times ar(B))^k & = epsilon^k_(i,j) nabla^i B^j \
+  (ar(nabla) times ar(B))^i & = ar(nabla)^2 ar(B)^3 - ar(nabla)^3 ar(B)^2
+$
+
+
+#pb()
+#theorem(title: "Stokesova")[
+  Cirkulace - máme plošku $S$ ohraničenou křivkou $gamma$.
+
+  Chceme integrovat vektorové pole $ar(B)$ ve směru(podél) $gamma$
+
+  $
+    integral_gamma ar(B) dp dif ar(s) & = integral_S (ar(nabla) times ar(B)) dif ar(S) \
+  $
+
+  $(ar(nabla) times ar(B)) dp dif ar(S)$ je zdroj rotace - vír
+
+  a tedy cirkulace je něco jako hustota vírů???
+]
+
+#proof[
+  naser si
+]
