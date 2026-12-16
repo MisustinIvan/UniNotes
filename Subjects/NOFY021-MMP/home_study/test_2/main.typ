@@ -298,6 +298,19 @@ Vypočítejte moment setrvačnosti $J$ homogenní obdélníkové desky $a times 
 
 #align(center)[#fig-c7-p3()]
 
+$
+    J & = integral_S rho r^2 dif S \
+  rho & = M/(a dp b) \
+    J & = 2 integral_0^(b/2) a x^2 dif x \
+    J & = 2 a rho integral_0^(b/2) x^2 dif x \
+    J & = 2 a rho [x^3/3]_0^(b/2) \
+    J & = 2 a rho (b^3/8)/3 \
+    J & = a rho b^3/12 \
+    J & = a M/(a dp b) b^3/12 \
+    J & = M/(b) b^3/12 \
+    J & = M b^2/12 \
+$
+
 #pb()
 == Příklad 4
 Po rovině nakloněné vůči horizontále o úhel $alpha$ se kutálejí (bez klouzání) plný ($J = 1/2 m R^2$) a dutý válec ($J = m R^2$) o stejném poloměru $R$ a stejné hmotnosti $m$. Určete zrychlení jejich translačního pohybu po nakloněné rovině a porovnáním zjistěte, který z nich se bude kutálet rychleji, jestliže na začátku byly oba v klidu. Spočtěte, v jakém poměru budou doby, za něž tato tělesa urazí stejnou dráhu $S$.

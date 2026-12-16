@@ -6771,21 +6771,229 @@ $
 $
 
 
-#pb()
 === 2. Věta termodynamiky
 #theorem(title: "2. Věta termodynamiky")[
   Podmínky přeměny tepla v jiné formy energie a naopak
 ]
 
-#pb()
 === 3. Věta termodynamiky
 #theorem(title: "3. Věta termodynamiky")[
   (Nerustův princip) - chování hmoty v okolí teploty $0 unit("kelvin")$
 ]
 
-#pb()
 === 0. Věta termodynamiky
 #theorem(title: "0. Věta termodynamiky")[
   tranzitivnost termodynamické rovnováhy
 ]
 
+#pb()
+= Kinetická teorie látek
+Statistický popis - vhodné pro velké množství částic samozřejmě, např. fluktuace tlaku pro $N$ molekul je $delta p ~ 1/sqrt(N)$
+
+Molekuly jsou v tomto popisu považovány za dokonale pružné koule, při srážkách se tedy mechanická energie zachovává.
+
+== Brownův pohyb
+Střední hodnota čtverce posunu částic v čase $tau$, tedy $x ~ tau^(1/2)$
+$
+  avg(x^2) = (k T tau)/(3 pi eta r)
+$
+Pomocí tohoto vztahu lze experimentálně zjistit hodnotu $k$ - letní semestr.
+
+== Rozdělení molekul plynu podle rychlosti
+Molekuly plynu v nějakém souboru nemají všechny stejnou rychlost...
+
+Maxwell:
+$
+  dif n &  &  & = 4/sqrt(pi) n (m/(2 k T))^(3/2) v^2 e^(-(m v^2)/(2 k T)) dif v
+$
+
+Z tohoto vztahu lze odvodit:
+$
+g(v) = (dif n)/n 1/(dif v) = 4/sqrt(pi) (m/(2 k T))^(3/2) v^2 e^(-(m v^2)/(2 k T))
+$
+
+kde $g(v)$ je *relativní četnost* molekul o dané rychlosti - hustota pravděpodobnosti i guess?
+
+#cetz.canvas({
+  import cetz.draw: *
+  let yscale = 3.0
+  let pts = range(121).map(i => {
+    let x = 5.0 * i / 120
+    (x, yscale * x * x * calc.exp(-x * x / 2))
+  })
+  let peak-x = calc.sqrt(2)
+  let peak-y = yscale * 2 * calc.exp(-1)
+  line((0, 0), (5.7, 0), mark: (end: ">"))
+  line((0, 0), (0, 2.7), mark: (end: ">"))
+  line((0, 0), ..pts, (3, 0), close: true, fill: blue.lighten(88%), stroke: none)
+  line(..pts, stroke: blue.darken(30%), thickness: 1.5pt)
+  line((peak-x, 0), (peak-x, peak-y), mark: none, stroke: gray, dash: "dashed")
+  content((5.75, 0), [$v$], anchor: "west", padding: 0.1)
+  content((0, 2.8), [$g(v)$], anchor: "south", padding: 0.1)
+  content((peak-x, peak-y), [$v_p$], anchor: "south", padding: 0.15)
+  content((0.05, -0.05), [$0$], anchor: "north-west", padding: 0.05)
+  content((1.05, -0.5), [Boltzmannovo rozdělení], anchor: "north-west", padding: 0.05)
+})
+
+*Nejpravděpodobnější rychlost* $v_p$ odvodíme ze vztahu $(dif g(v))/v = 0$
+
+#important(caption: "Nejpravděpodobnější rychlost")[$
+v_p = sqrt((2k T)/m) = sqrt((2 R/N_A T)/(mu/N_A)) = sqrt((2 R T)/mu)
+$]
+
+#pb()
+Pravděpodobnost že $v_p$ leží v intervalu $[v, v + dif v]$ bude $dif P(v) = (dif n)/n$
+
+Asi žejo chceme, aby byla plocha pod křivkou $1$, tedy
+
+$
+integral_0^infinity dif P(v) = 1
+$
+
+A skutečně
+
+$
+integral_0^infinity &= dif P(v) = 4/sqrt(pi) (m/(2 k T))^(3/2) dp integral_0^infinity v^2 e^(-(m v^2)/(2 k T))\
+&= 4/sqrt(pi) (m/(2 k T))^(3/2) dp sqrt(pi)/4 ((2 k T)/m)^(3/2) = 1
+$
+
+A tedy plocha pod křivkou pro různá Maxwellova-Boltzmannova rozdělení bude stejná
+
+#cetz.canvas({
+  import cetz.draw: *
+  let g(x, T) = 4/calc.sqrt(calc.pi) * calc.pow(1/(2*T), 3/2) * x*x * calc.exp(-x*x / (2*T))
+
+  let T1 = 0.25
+  let T2 = 0.5
+  let T3 = 1.0
+  let pts1 = range(281).map(x => x/40).map(x => (x, g(0.5*x, T1)*3))
+  let pts2 = range(281).map(x => x/40).map(x => (x, g(0.5*x, T2)*3))
+  let pts3 = range(281).map(x => x/40).map(x => (x, g(0.5*x, T3)*3))
+  line((0, 0), (7.4, 0), mark: (end: ">"))
+  line((0, 0), (0, 4.5), mark: (end: ">"))
+  line(..pts1, stroke: blue.darken(20%))
+  line(..pts2, stroke: orange.darken(20%))
+  line(..pts3, stroke: green.darken(20%))
+  content((0.05, -0.05), [$0$], anchor: "north-west", padding: 0.05)
+  content((1.05, -0.5), [Boltzmannovo rozdělení], anchor: "north-west", padding: 0.05)
+  line((6.7, 2.00), (6.2, 2.00), stroke: blue.darken(20%))
+  content((6.7, 2.00), [$T_1$], anchor: "west", padding: 0.05)
+  line((6.7, 1.50), (6.2, 1.50), stroke: orange.darken(20%))
+  content((6.7, 1.50), [$T_2$], anchor: "west", padding: 0.05)
+  line((6.7, 1.00), (6.2, 1.00), stroke: green.darken(20%))
+  content((6.7, 1.00), [$T_3$], anchor: "west", padding: 0.05)
+})
+
+Chceme tedy předpis pro křivku po které se pohybují maxima těchto různých rozdělení, jen dosadíme vzorec pro nejpravděpodobnější rychlost do distribuční funkce
+
+$
+g(v_p) &= 4/sqrt(pi) (m/(2 k T))^(3/2) v_p^2 e^(-(m v_p^2)/(2 k T))\
+v_p &= sqrt((2 k T)/m)\
+g(v_p) &= 4/(e sqrt(pi)) 1/v_p\
+$
+
+je to tedy *hyperbola*
+
+
+#pb()
+
+Dále se zavádí veličina *střední rychlost*, značíme $avg(v)$
+
+Střední rychlost je aritmetický průměr rychlostí všech molekul, tedy
+
+$
+avg(v) &= (sum v Delta n)/n\
+avg(v) &= integral_0^infinity v g(v) dif v\
+$
+#important(caption: "střední rychlost")[$
+avg(v) &= sqrt((8 k T)/(pi m)) = sqrt((8 R T)/(pi mu))\
+$]
+
+Dále zavádíme *střední kvadratickou rychlost*, značíme $sqrt(avg(v^2))$
+
+$
+sqrt(avg(v^2)) &= integral_0^infinity v^2 g(v) dif v\
+$
+#important(caption: "střední kvadratickou rychlost")[$
+sqrt((3 k T)/(m)) = sqrt((3 R T)/(mu))\
+$]
+
+- *Zápis Maxwell-Boltzmannova rozdělení v závislosti na teplotě*
+Předpokládáme že částice mají jen kinetickou energii, tedy
+
+$
+E_k = 1/2 m v^2 => v^2 = 2 E_k/m => dif v = (dif E_k)/(2 m v)
+$
+
+a tedy
+
+$
+(dif)/(dif E_(k p)) ((dif n)/(dif E_(k p)) 1/n) &= dif/(dif E_(k p)) g(E_(k p)) = 0\
+2/sqrt(pi) (1/(k T))^(3/2) (1/(2 sqrt(E_(k p))) - sqrt(E_(k p))/(k T)) e^(-(E_(k p))/(k T)) &= 0\
+$
+
+a maximum určíme z nuly před $exp$
+
+$
+1/(2 sqrt(E_(k p))) - sqrt(E_(k p))/(k T) &= 0\
+k T - 2 sqrt(E_(k p))^2 &= 0\
+$
+#important[$
+E_(k p) &= 1/2 k T\
+$]
+*Máme tedy vztah mezi teplotou a kinetickou energií částic*
+
+#pb()
+Analogicky jako předtím můžeme počítat střední hodnotu tohoto rozdělení...
+
+$
+avg(E_k) &= integral_0^infinity E_k g(E_k) dif E_k = 3/2 k T\
+$
+
+#important[$
+avg(E_k) &= 3/2 k T\
+$]
+
+== Výklad tlaku plynu pomocí kinetické teorie
+Tlak plynu je projevem nárazů částeček plynu na stěnu např. nádoby...
+
+Uvažujme nádobu ve tvaru krychle s jednotkovým objemem kde máme $n_0$ molekul. Také si uvědomíme, že kvůli náhodné povaze pohybu se bude pohybovat ve směru každé osy přibližně $1/3$ molekul v daný moment a také že v každém směru $(plus.minus x_i)$ se bude pohybovat přibližně $1/6$ molekul.
+
+Také při odrazu změní molekula hybnost o $2 m v$. Protože počet molekul je $1/6 n_0 S v$, pak bude celková změna hybnosti na stěnu za jednotku času $(dif p)/(dif t) = 1/6 n_0 S v 2 m v$. A také víme, že
+
+$
+P &= F/S = 1/3 m n_0 v^2\
+$
+
+Molekuly ale mají rozdílné rychlosti, bereme tedy střední hodnotu kvadrátu:
+
+$
+P &= 1/3 m n_0 avg(v^2)\
+$
+#important[$
+&= 1/3 rho avg(v^2)\
+$]
+
+Dosadíme-li střední hodnotu $E_k$, dostaneme vztah:
+
+#important[$
+P &= 2/3 n_0 avg(e_k)
+$]
+
+#pb()
+== Ekvipartiční teorém
+Uvažujme ideální plyn o molární hmotnosti $mu$, celkové hmotnosti $M$ a stavových veličinách $p, V, T$. Jelikož $P = 1/3 rho avg(v^2)$, pak
+
+$
+1/3 rho avg(v^2) &= (R T)/V M/mu\
+$
+
+Dosadíme-li $M = V rho$, $mu = m N_A$, $R = k N_A$, dostáváme
+
+$
+1/3 rho avg(v^2) &= (k N_A T)/V (rho V)/(m N_A)\
+1/3 avg(v^2) &= (k T)/m\
+$
+#important[$
+1/2 m avg(v^2) &= 3/2 k T\
+$]
