@@ -4319,7 +4319,7 @@ $
 ]
 
 #theorem(title: "Derivace a monotonie")[
-  Nechť $f in F(RR,RR)$ definována na $(a,b); a<b$, potom platí:
+  Nechť $f in F(RR,RR)$ *definována* a *spojitá* na $(a,b); a<b$, potom platí:
   + $f' > 0$ na $(a,b)$ => $f$ je rostoucí na $(a,b)$
   + $f' >= 0$ na $(a,b)$ => $f$ je neklesající na $(a,b)$
   + $f' < 0$ na $(a,b)$ => $f$ je klesající na $(a,b)$
@@ -4341,3 +4341,291 @@ $
 
   Analogicky pro ostatí případy...
 ]
+
+#pb()
+=== Konvexnost, konkávnost
+#definition(title: "Konvexnost, konkávnost")[
+  #cetz.canvas({
+    import cetz.draw: *
+    let yc-convex = 0.4 * 3.24 - 1.6
+    let yc-concave = -0.4 * 3.24 + 1.2
+    // left panel: convex
+    line((-2.6, -2.2), (2.6, -2.2), mark: (end: ">"))
+    line((-2.6, -2.2), (-2.6, 2.2), mark: (end: ">"))
+    let pts-c = range(41).map(i => {
+      let x = -2 + 4 * i / 40
+      (x, 0.4 * x * x - 1.6)
+    })
+    line(..pts-c, stroke: blue.darken(30%))
+    line((-1.8, yc-convex), (1.8, yc-convex), stroke: (paint: gray, dash: "dashed"))
+    circle((-1.8, yc-convex), radius: 0.09, fill: blue.darken(30%))
+    circle((1.8, yc-convex), radius: 0.09, fill: blue.darken(30%))
+    content((-1.8, yc-convex - 0.1), [$c$], anchor: "north", padding: 0.08)
+    content((1.8, yc-convex - 0.1), [$d$], anchor: "north", padding: 0.08)
+    content((0, 2.45), [konvexní], anchor: "south")
+    // right panel: concave
+    group({
+      set-origin((7, 0))
+      line((-2.6, -2.2), (2.6, -2.2), mark: (end: ">"))
+      line((-2.6, -2.2), (-2.6, 2.2), mark: (end: ">"))
+      let pts-k = range(41).map(i => {
+        let x = -2 + 4 * i / 40
+        (x, -0.4 * x * x + 1.2)
+      })
+      line(..pts-k, stroke: orange.darken(30%))
+      line((-1.8, yc-concave), (1.8, yc-concave), stroke: (paint: gray, dash: "dashed"))
+      circle((-1.8, yc-concave), radius: 0.09, fill: orange.darken(30%))
+      circle((1.8, yc-concave), radius: 0.09, fill: orange.darken(30%))
+      content((-1.8, yc-concave + 0.1), [$c$], anchor: "south", padding: 0.08)
+      content((1.8, yc-concave + 0.1), [$d$], anchor: "south", padding: 0.08)
+      content((0, 2.45), [konkávní], anchor: "south")
+    })
+  })
+
+  *Intuitivní definice* - pokud spojím dva body přímkou a graf je pod přímkou tak je *konkávní*, pokud je nad přímkou, tak je *konvexní*.
+
+  spojitou $f in F(RR,RR)$ nazveme na intervalu $I$:
+  + *konvexní*, pokud $ forall x,y in I sq forall lambda in span(0, 1): f(lambda x + (1-lambda )y) <= lambda f(x) + (1-lambda) f(y) $
+  + *ryze konvexní*, pokud $ forall x,y in I sq forall lambda in span(0, 1): f(lambda x + (1-lambda )y) < lambda f(x) + (1-lambda) f(y) $
+  + *konkávní*, pokud $-f$ je konvexní, tedy $ forall x,y in I sq forall lambda in span(0, 1): f(lambda x + (1-lambda )y) >= lambda f(x) + (1-lambda) f(y) $
+  + *ryze konkávní*, pokud $-f$ je ryze konvexní, tedy $ forall x,y in I sq forall lambda in span(0, 1): f(lambda x + (1-lambda )y) > lambda f(x) + (1-lambda) f(y) $
+]
+
+==== Poznámky a příklady
+===== Extrémy
+- Konvexní funkce mohou mít pouze minima, ne maxima(pokud není konstantní)
+- Pro $f$ *konvexní* je každý bod splňující $f'(x) = 0$ bodem *globálního minima*
+- Pro $f$ *konkávní* je každý bod splňující $f'(x) = 0$ bodem *globálního maxima*
+===== Spojitost a konvexnost/konkávnost
+- každá funkce *konvexní* na otevřeném $I$ je na $I$ *spojitá*, dokonce \ v každém bodě $x in I$ existují oboustranné derivace, které ale nemusí být stejné
+- každá funkce *konkávní* na otevřeném $I$ je na $I$ *spojitá*, dokonce \ v každém bodě $x in I$ existují oboustranné derivace, které ale nemusí být stejné
+
+#pb()
+=== Druhá derivace a konvexnost/konkávnost
+#theorem(title: "Druhá derivace a konvexnost/konkávnost")[
+  Nechť, $f in F(RR,RR)$ je spojitá na $(a,b); a!=b$, $f'$ spojitá, potom platí:
+  + $f'' >= 0$ na $(a,b)$ => $f$ je konvexní na $(a,b)$
+  + $f'' > 0$ na $(a,b)$ => $f$ je ryze konvexní na $(a,b)$
+  + $f'' <= 0$ na $(a,b)$ => $f$ je konkávní na $(a,b)$
+  + $f'' < 0$ na $(a,b)$ => $f$ je ryze konkávní na $(a,b)$
+
+]
+
+#theorem(title: "Druhá derivace a extrémy")[
+  Nechť $f in F(RR,RR)$ definována na $(a,b)$, $xi in (a,b); f'(xi) = 0$
+
+  + Jestliže platí jedna z podmínek:
+    + $f'' >= 0 forall x in P(xi, delta); sq delta >0 in RR$
+    + $f(xi) > 0$
+    Potom je $xi$ bodem lokálního minima $f$
+  + Jestliže platí jedna z podmínek:
+    + $f'' <= 0 forall x in P(xi, delta); sq delta >0 in RR$
+    + $f(xi) < 0$
+    Potom je $xi$ bodem lokálního maxima $f$
+]
+
+#proof(title: "1.1")[
+  $f'' >= 0 forall x in P(xi, delta); sq delta >0 in RR$ => $f$ je konvexní na okolí $xi$
+
+  => $xi$ je bodem lokálního minima
+]
+
+#proof(title: "1.2")[
+  Pomocí Taylorova polynomu
+]
+
+#pb()
+#theorem(title: "Darbouxova vlastnost spojitých funkcí")[
+  Nechť $f in F(RR, RR)$ je spojitá na $[a,b]$, potom BÚNO platí:
+
+  $
+    f(a) < f(b) => forall y in [f(a), f(b)] sq exists x: f(x) = y
+  $
+
+  Tedy spojitá funkce zobrazí interval na interval
+
+  #cetz.canvas({
+    import cetz.draw: *
+    let a = 1.5
+    let b = 8.5
+    let level = 2.6
+    let n = 200
+    let xs = range(n + 1).map(i => a + (b - a) * i / n)
+    let ys = xs.map(x => 1.2 + 0.42 * (x - a) + 0.5 * calc.sin(2.0 * (x - a)))
+    let pts = xs.zip(ys).map(p => (p.at(0), p.at(1)))
+    // axes
+    line((0.8, 0.6), (9.6, 0.6), mark: (end: ">"))
+    line((0.8, 0.6), (0.8, 5.6), mark: (end: ">"))
+    content((9.45, 0.3), [$x$])
+    content((0.45, 5.45), [$f(x)$])
+    // dashed guides to y-axis
+    line((0.8, ys.at(0)), (a, ys.at(0)), stroke: gray, dash: "dashed")
+    line((0.8, ys.at(n)), (b, ys.at(n)), stroke: gray, dash: "dashed")
+    content((0.62, ys.at(0)), [$f(a)$], anchor: "east")
+    content((0.62, ys.at(n)), [$f(b)$], anchor: "east")
+    // curve
+    line(..pts, stroke: blue.darken(20%), stroke-width: 1.6pt)
+    circle((a, ys.at(0)), radius: 0.09, fill: blue.darken(20%), stroke: none)
+    circle((b, ys.at(n)), radius: 0.09, fill: blue.darken(20%), stroke: none)
+    // horizontal level y
+    line((a, level), (b, level), stroke: red.darken(20%), dash: "dashed")
+    content((a - 0.2, level), [$y$], anchor: "east")
+    // intersection points
+    let crossings = ()
+    for i in range(n) {
+      let y0 = ys.at(i)
+      let y1 = ys.at(i + 1)
+      if (y0 - level) * (y1 - level) < 0 {
+        let t = (level - y0) / (y1 - y0)
+        let x = xs.at(i) + t * (xs.at(i + 1) - xs.at(i))
+        crossings = crossings + ((x, level),)
+      }
+    }
+    for p in crossings {
+      circle(p, radius: 0.11, fill: white, stroke: red.darken(20%), stroke-width: 1.2pt)
+    }
+    content(crossings.at(0), [$x$], anchor: "south", padding: 0.18)
+    // endpoint labels
+    content((a, 0.35), [$a$], anchor: "north")
+    content((b, 0.35), [$b$], anchor: "north")
+  })
+]
+
+#proof(title: "náznak")[
+  $
+    x = sup {xi in [a,b] : f(xi) < y}
+  $
+]
+
+#pb()
+== Taylorovy polynomy
+=== Taylorovy polynomy intuitivně(neformálně)
+Probírali jsme derivaci jakožto lepší než lineární aproximaci, tedy
+$
+  lim_(x->a) (f(x) - T_a^f (x))/(x-a) = 0
+$
+
+kde $T_a^f$ je lineární funkce která se v bodě $a$ s funkcí $f$ shoduje ve funkční hodnotě a derivaci, tedy
+
+$
+  (T_a^f (x))' = (f(a) + f'(a)(x-a))' = f'(a)
+$
+
+Chceme ale lepší aproximaci
+
+Jakýsi polynom, který splňuje
+$
+     T_(a,2)^f (a) & = f(a) \
+   T_(a,2)^f ' (a) & = f'(a) \
+  T_(a,2)^f '' (a) & = f''(a) \
+$
+
+K tečně tedy přidáme další člen $display(f''(a) (x-a)^2/2)$, tedy
+
+$
+  T_(a,2)^f & = T_a^f + f''(a) (x-a)^2/2 \
+$
+
+Proč to funguje?
+
+všimněme si
+$
+             (x-a)^2/2 & = 0 " v bodě " a \
+  ((x-a)^2/2)' = (x-a) & = 0 " v bodě " a \
+$
+
+a tedy
+
+$
+    T_(a,2)^f (a) & = T_a^f (a) = f(a) \
+   T_(a,2)^f '(a) & = T_a^f ' (a) = f'(a) \
+  T_(a,2)^f ''(a) & = (f''(a) (x-a)^2/2)'' = f''(a) \
+$
+
+A tedy dostáváme obecný předpis pro tento polynom:
+
+$
+  T_(a,2)^f (x) = f(a) + f'(a)(x-a) + f'' (x-a)^2/2
+$
+
+#pb()
+Zkusíme dokázat:
+$
+  lim_(x->a) (T_(a,2)^f (x) - f(x))/(x-a)^2 & = 0 \
+  lim_(x->a) (T_(a,2)^f (x) - f(x))/(x-a)^2 & = (f(x) - f(a) - f'(a)(x-a) - f''(x-a)^2/2)/(x-a)^2 \
+                                            & =^"LH" (f'(x) - f'(a) - f''(a)(x-a))/(2(x-a)) \
+                                            & "což je tečna k funkci " f' = g \
+                                            & = lim_(x-a) (g(x) - g(a) - g'(x-a))/(2 (x-a)) \
+                                            & = 1/2 lim_(x-a) (g(x) - T_a^g (x))/(x-a) = 0 \
+$
+
+Speciálně jsme tedy zjistili, že
+$
+  (T_(a,2)^f)' = T_a^(f')
+$
+
+Tedy konečně můžeme dokázat větu o druhé derivaci a extrémech (1.2)
+
+#proof(title: "1.2")[
+  Chceme dokázat
+  $
+    f''(a) > 0; sq f'(a) = 0 => "a je bod minima(lokálního)"
+  $
+
+  Zapíšeme TP 2. stupně
+
+  $
+                        T_(a,2)^f (x) & = f(a) + f'(a)(x-a) + f'' (x-a)^2/2 = f(a) + f'' (x-a)^2/2 \
+                                      & = f(a) + alpha^2 (x-a)^2 \
+    => (f(x) - T_(a,2)^f (x))/(x-a^2) & = (f(x) - f(a) - alpha^2 (x-a)^2)/(x-a)^2 \
+       (f(x) - T_(a,2)^f (x))/(x-a^2) & = phi(x) " kde " lim_(x->a) phi(x) = 0 \
+                                 f(x) & = f(a) + alpha^2 (x-a)^2 + phi(x) (x-a)^2 \
+                                 f(x) & = f(a) + (alpha^2 + phi(x)) (x-a)^2 \
+                                      & "odhadneme zespoda" \
+                                 f(x) & = f(a) + (alpha^2 + phi(x)) (x-a)^2 >= f(a) \
+                                      & sq x in P(a, delta) "(dostatečně malé okolí)" -> alpha^2 + phi(x) > 0 \
+                                      & => a " je bod lokálního minima" \
+  $
+
+]
+
+#pb()
+=== Správná definice
+#definition(title: "Taylorův polynom obecného stupně")[
+  Nechť $f in F(RR,RR)$, $a in RR$, $n in NN$ a nechť $exists f^((n))(a)$, tedy $f^((n-1)) dots f^((1))$ jsou definovány na okolí $a$, potom definujeme *Taylorův polynom* funkce $f$ se středem v bodě $a$ stupně $n$ následujícím předpisem:
+
+  $
+    T_(a,n)^f (x) &= f^((0))(a)(x-a)^0/(0!) + f^((1))(a)(x-a)^1/(1!) + f^((2))(a)(x-a)^2/(2!) + dots + f^((n))(a)(x-a)^n/(n!)\
+    T_(a,n)^f (x) &= sum_(k=0)^n f^((k))(a) (x-a)^k/(k!)\
+  $
+]
+
+=== Poznámky a příklady
+==== Taylorův polynom exponenciály
+$
+  T_(0,n)^exp = exp(0) + sum_(k=1)^n x^k/(k!)
+$
+
+==== Peanův tvar zbytku
+#theorem(title: "Peanův tvar zbytku")[
+  Je li $f in F(RR,RR)$, $a in RR$, $n in NN$ a $T_(a,n)^f$ je definován, potom
+
+  $
+    lim_(x->a) (f(x) - T_(a,n)^f (x))/(x-a)^n = 0
+  $
+]
+
+#proof[
+  $(n-1)$-krát l'Hopitala, potom limitu
+]
+
+Použití:
+
+$
+  lim_(x->0) (1-cos x)/x^2 & = 1/2 \
+           T_(0,2)^cos (x) & = 1 - 1/x^2 \
+      f(x) - T_(a,n)^f (x) & = cal(o) (abs(x-a)^n); x->a \
+                           & = lim_(x->0) (1- cos x + T_(0,2)^cos (x) - T_(0,2)^cos (x))/(x^2) \
+                           & = lim_(x->0) (1- T_(0,2)^cos (x) + cal(o)(x^2))/x^2 \
+                           & = lim_(x->0) (x^2/2 + cal(o)(x^2))/x^2 = 1/2
+$

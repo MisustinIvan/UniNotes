@@ -2282,3 +2282,373 @@ $
               0, dots, lambda_n
             )
 $
+
+#claim[
+  $
+    det(A) & = lambda_1 dots lambda_n; sq A in CC^(n times n) \
+     tr(A) & = lambda_1 + dots + lambda_n; sq A in CC^(n times n) \
+  $
+]
+
+#proof[
+  Vietovy vztahy
+  $
+    P_A (lambda) & = (-lambda)^n tr(A) (-lambda)^(n-1) + dots + det(A) \
+                 & = (lambda_1 - lambda)(lambda_2 - lambda) dots (lambda_n - lambda) \
+  $
+
+  Platí i pro nediagonalizovatelné matice...
+]
+
+př.
+$
+             A & = dmat(0, 1; 0, 0) \
+  P_A (lambda) & = (-lambda)^2 = 0 => lambda = 0 \
+      sigma(A) & = {0}; sq an(0) = 2 \
+           V_0 & = ker (A - 0E) = ker A = span(vec(1, 0)) => gn(0) = 1
+$
+
+tedy $A$ není diagonalizovatelná
+
+fakt:
+
+$A & = A^+ = avg(A)^T$  - tedy $A$ je hermitovská => $A$ je diagonalizovatelná
+
+speciálně platí pro $A$ reálnou symetrickou
+
+#pb()
+#claim()[
+  Hermitovská matice má reálná vlastní čísla
+]
+#proof(title: "schizo důkaz")[
+  Pro matici $A = A^+$, $A in CC^(n times n)$ a $lambda in sigma(A)$ => $exists ar(v) in CC^n: A ar(v) = lambda ar(v)$
+
+  pak
+  $
+        avg(A) space avg(ar(v)) & = avg(lambda) space avg(ar(v)) sq |^T \
+    (avg(A) space avg(ar(v)))^T & = avg(lambda) space ar(v)^+ \
+                    ar(v)^+ A^+ & = avg(lambda) space ar(v)^+ \
+  $
+
+  kámo vyrobím si
+
+  $
+    ar(v)^+ A ar(v) & = ar(v)^+ lambda ar(v) = lambda sum_i=1^n abs(ar(v)_i)^2 \
+                    & = (A ar(v))^+ ar(v) = avg(lambda) ar(v)^T ar(v) = lambda sum_i=1^n abs(ar(v)_i)^2 \
+                    & => lambda = avg(lambda) \
+  $
+]
+
+#pb()
+= Direktní součet
+#definition(title: "Direktní součet")[
+  Máme $V$ v.p. nad $FF$, $W_1, W_2, <= V$ podprostory
+
+  Pak definujeme $W_1 + W_2$ součet podprostorů jako
+
+  $
+    W_1 + W_2 = {w in V| exists w_1 in W_1 and exists w_2 in W_2 : w = w_1 + w_2}
+  $
+
+  Tedy všechny vektory které lze napsat jako součet dvou vektorů z $W_1, W_2$.
+
+  Navíc, pokud $W_1 inter W_2 = 0$, pak se součet nazývá *direktní* a značíme $W_1 plus.o W_2$.
+
+  Pokud ještě navíc $W_1 plus.o W_2 = V$, pak $W_1$ je *doplňkem* $W_2$ ve $V$.
+]
+
+např.
+
+$
+  V & = RR^3 \
+  span(ar(e)_1) plus.o span(ar(e)_2) & "je direktní, ale "span(ar(e)_1) "není doplňkem" span(ar(e)_2) \
+  span(ar(e)_1, ar(e)_2) plus span(ar(e)_2, ar(e)_3) & "není direktní, protože průnik je netriviální" \
+  span(ar(e)_2, ar(e)_3) plus.o span(ar(e)_1) & "je direktní a" span(ar(e)_1) "je doplňek(dokonce ortogonální)" span(ar(e)_2, ar(e)_3) \
+$
+
+#claim(title: "Direktní součet více podprostorů")[
+  $W_1 + W_2$ je direktní, právě pokud $exists! w_1 in W_1 and exists! w_2 in W_2: w = w_1 + w_2$, tedy je $w$ je jednoznačně zapsán $w_1$ a $w_2$
+]
+
+#proof[
+  $
+                     w & = w_1 + w_2 = w_1 ' + w_2 ' \
+    w_1, w_1 ' in W_1; & sq w_2 , w_2 ' in W_2 \
+  $
+  pak
+  $
+              w_1 + w_2 & = w_1 ' + w_2 ' \
+            w_1 - w_1 ' & = w_2 ' - w_2 \
+    w_1 - w_1 ' in W_1; & sq w_2 ' - w_2 in W_2 \
+  $
+
+  pokud $W_1 inter W_2 = 0$, pak
+
+  $
+    w_1 = w_1 ' and w_2 = w_2 '
+  $
+]
+
+#pb()
+#claim[
+  $W_1, W_2 <= V$ a $W_1 = span(M_1); W_2 = span(M_2)$ kde $M_1, M_2 subset.eq V$ jsou množiny generátorů
+
+  pak
+  + $W_1 + W_2 = span(W_1 union W_2)$
+  + $W_1 + W_2 = span(M_1 union M_2)$
+]
+
+#proof[
+  $
+                       M_1 & = {u_1 dots u_k} \
+                       M_1 & = {v_1 dots v_l} \
+                w_1 in W_1 & = sum_(i=1)^k r_i u_i \
+                w_2 in W_2 & = sum_(j=1)^l r_j v_j \
+    w_1 + w_2 in W_1 + W_2 & = sum_(i=1)^k r_i u_i + sum_(j=1)^l r_j u_j \
+                           & => w in span(u_1 dots u_k, v_1 dots v_l) equiv span(M_1 union M_2)
+  $
+]
+
+#pb()
+#theorem(title: "O dimenzi součtu a průniku dvojice podprostorů")[
+  Mějme $V$ vp nad $FF$ a mějme $W_1, W_2 <= V$ konečné dimenze $dim W_1 < infinity, dim W_2 < infinity$
+
+  Pak platí
+
+  $
+    dim(W_1 + W_2) + dim(W_1 inter W_2) & = dim W_1 + dim W_2 \
+  $
+
+  Nelze aplikovat množinový princip inkluze a exkluze na báze...
+
+  Zvolíme $(u_1, dots, u_p)$ bázi průniku $W_1 inter W_2$
+
+  Pak pro každý podprostor $W_1,W_2$ doplníme na bázi tohoto podprostoru, tedy
+  $
+    B_W_1 & = (u_1, dots, u_p, v_1, dots, v_q) \
+    B_W_2 & = (u_1, dots, u_p, w_1, dots, w_r) \
+  $
+
+  Pak $(u_1, dots, u_p, v_1, dots, v_q,w_1, dots, w_r)$ generuje součet $W_1 + W_2$
+
+  Zkoumáme LN této množiny:
+
+  $
+    sum_(i=1)^p a_i u_i + sum_(i=1)^q b_i v_1 + sum_(i=1)^r c_i w_i & = ar(0) \
+                          sum_(i=1)^p a_i u_i + sum_(i=1)^q b_i v_1 & = - sum_(i=1)^r c_i w_i \
+                                                          in W_1 sq & sq in W_2 \
+                                                                    & => - sum_(i=1)c_i w_i in W_1 in W_2 \
+  $
+
+  ... prostě to je lineárně nezávislý vole
+
+  tedy je to báze $W_1 + W_2$
+]
+
+#cetz.canvas(length: 1cm, {
+  import cetz.draw: *
+
+  // Isometric-like 3D projection: x (right-down), y (left-down), z (up)
+  let proj(p) = {
+    let (x, y, z) = p
+    (x * 0.88 - y * 0.65, -x * 0.35 - y * 0.42 + z * 0.92)
+  }
+
+  // Subspaces in R^3:
+  // U = span(u1, u2), W = span(w1, w2)
+  // Intersection U \cap W = span(v) along the x-axis (1, 0, 0)
+  // U = xy-plane: span((1, 0, 0), (0, 1, 0))
+  // W = tilted plane through x-axis: span((1, 0, 0), (0, 0.5, 0.866))
+
+  let s = 2.6 // Half-extent of plane patches
+
+  // Plane U corners (z = 0)
+  let u_c1 = proj((-s, -s, 0))
+  let u_c2 = proj((s, -s, 0))
+  let u_c3 = proj((s, s, 0))
+  let u_c4 = proj((-s, s, 0))
+
+  // Plane W corners (tilted around x-axis by 60 deg)
+  let wy = s * 0.5
+  let wz = s * 0.866
+  let w_c1 = proj((-s, -wy, -wz))
+  let w_c2 = proj((s, -wy, -wz))
+  let w_c3 = proj((s, wy, wz))
+  let w_c4 = proj((-s, wy, wz))
+
+  // Lower half of Plane W (drawn behind Plane U for proper occlusion)
+  line(
+    proj((-s, 0, 0)),
+    proj((s, 0, 0)),
+    w_c2,
+    w_c1,
+    close: true,
+    fill: rgb(220, 70, 70, 35),
+    stroke: (paint: rgb(180, 50, 50, 140), thickness: 0.6pt),
+  )
+
+  // Plane U
+  line(
+    u_c1,
+    u_c2,
+    u_c3,
+    u_c4,
+    close: true,
+    fill: rgb(50, 110, 220, 35),
+    stroke: (paint: rgb(40, 90, 190, 140), thickness: 0.6pt),
+  )
+
+  // Upper half of Plane W (drawn in front of Plane U)
+  line(
+    proj((-s, 0, 0)),
+    proj((s, 0, 0)),
+    w_c3,
+    w_c4,
+    close: true,
+    fill: rgb(220, 70, 70, 35),
+    stroke: (paint: rgb(180, 50, 50, 140), thickness: 0.6pt),
+  )
+
+  // Intersection Line U \cap W (along x-axis)
+  line(
+    proj((-s - 0.5, 0, 0)),
+    proj((s + 0.5, 0, 0)),
+    stroke: (paint: rgb(130, 40, 180), thickness: 1.4pt, dash: "dashed"),
+  )
+
+  // Basis vectors
+  let origin = proj((0, 0, 0))
+  let v_int = proj((1.6, 0, 0)) // Basis of U \cap W
+  let u_vec = proj((0, 1.7, 0)) // Complementary basis vector of U
+  let w_vec = proj((0, 1.7 * 0.5, 1.7 * 0.866)) // Complementary basis vector of W
+  let sum_vec = proj((0, 1.7 * 1.5, 1.7 * 0.866)) // u + w in U + W = R^3
+
+  // Dashed parallelogram illustrating vector addition u + w in U + W
+  line(u_vec, sum_vec, stroke: (paint: gray, thickness: 0.7pt, dash: "dotted"))
+  line(w_vec, sum_vec, stroke: (paint: gray, thickness: 0.7pt, dash: "dotted"))
+
+  // Vector u (in U)
+  line(
+    origin,
+    u_vec,
+    mark: (end: ">", fill: rgb(30, 80, 200)),
+    stroke: (paint: rgb(30, 80, 200), thickness: 1.6pt),
+  )
+
+  // Vector w (in W)
+  line(
+    origin,
+    w_vec,
+    mark: (end: ">", fill: rgb(200, 40, 40)),
+    stroke: (paint: rgb(200, 40, 40), thickness: 1.6pt),
+  )
+
+  // Vector u + w (spanning the 3rd dimension of U + W)
+  line(
+    origin,
+    sum_vec,
+    mark: (end: ">", fill: rgb(30, 150, 80)),
+    stroke: (paint: rgb(30, 150, 80), thickness: 1.6pt),
+  )
+
+  // Shared basis vector v (in U \cap W)
+  line(
+    origin,
+    v_int,
+    mark: (end: ">", fill: rgb(130, 40, 180)),
+    stroke: (paint: rgb(130, 40, 180), thickness: 1.8pt),
+  )
+
+  // Origin dot
+  circle(origin, radius: 0.06, fill: black, stroke: none)
+
+  // Labels
+  content(proj((-s + 0.3, s - 0.3, 0)), text(fill: rgb(30, 80, 200))[$U$], anchor: "south-east")
+  content(proj((-s + 0.3, wy - 0.2, wz - 0.2)), text(fill: rgb(200, 40, 40))[$W$], anchor: "south-east")
+  content(proj((s + 0.5, 0, 0)), text(fill: rgb(130, 40, 180))[$U inter W$], anchor: "west", padding: 0.15)
+
+  content(v_int, text(fill: rgb(130, 40, 180))[$bold(v)_1$], anchor: "north-west", padding: 0.1)
+  content(u_vec, text(fill: rgb(30, 80, 200))[$bold(u)_2$], anchor: "north-east", padding: 0.1)
+  content(w_vec, text(fill: rgb(200, 40, 40))[$bold(w)_2$], anchor: "south-east", padding: 0.1)
+  content(sum_vec, text(fill: rgb(30, 150, 80))[$bold(u)_2 + bold(w)_2 in U + W$], anchor: "south", padding: 0.12)
+  content(origin, [$bold(0)$], anchor: "north", padding: 0.15)
+})
+
+#proof[
+  levá strana: $(p + q + r) + p$
+
+  pravá strana $(p+q) + (q+r)$
+
+  $
+    L=P
+  $
+]
+
+#pb()
+
+#corollary[
+  $dim(W_1 plus.o W_2) = dim W_1 + dim W_2$
+]
+
+#definition[
+  $
+    W_1 + dots + W_n & := span(union.big_i W_i) "kde" W_i <= V \
+           sum_i W_i & := span(union.big_i W_i)
+  $
+
+  kde můžu mít klidně i nekonečně mnoho $W_i$, mám množinu $cal(W)$ podprostorů ve $V$
+
+  pak
+  $
+    sum_(W in cal(W)) := span(union.big_(W in cal(W)) W)
+  $
+
+  a pak definuji direktní součet
+
+  $
+    plus.o.big_(W in cal(W)) W := W_1 plus.o dots plus.o W_n
+  $
+
+  za předpokladu jednoznačnosti vyjádření $w in plus.o.big_(W in cal(W)) W$ $ inter.big_(W in cal(W)) W = 0 $
+
+  a tedy pro báze $B_i$ těchto podprostorů $W_i$ je báze $plus.o.big_(W in cal(W)) W$
+  $
+    B = union.big B_i
+  $
+
+  pro $dim (W_1 + dots + W_n)$ *nic neplatí* - tedy neexistuje věta o dimenzi více než dvou podprostorů na základu inkluze a exkluze na základu inkluze a exkluze...
+  - např. máme 3 přímky v $RR^3$, ale nemáme tušení jestli třeba jedna přímka neleží v rovině vytyčené dvěma ostatními...
+]
+
+#pb()
+== Blokový zápis vektoru a matice
+#definition(title: "Blokový zápis vektoru a matice")[
+  Máme $V$ vp nad $FF$; $V = V_1 plus.o V_2$, báze $B_1, B_2$ a $B = (B_1, B_2)$ báze $V$
+
+  pak
+
+  $ [v]^B = ar(x) = vec(ar(x)_1, ar(x)_2) = vec([ar(v)_1]^(B_1), [ar(v)_2]^(B_2)) $
+
+  jestliže máme zobrazení $V -> W$, pak zůžíme $f$ na $V_1$ a $V_2$
+
+  $
+    f_1 & = f|_(V_1) : V_1 -> W \
+    f_2 & = f|_(V_2) : V_2 -> W \
+  $
+
+  pak
+  $
+    [f(v)]^C = [f]^C_B [v]^B = matcol([f_1]_(B_1)^C, [f_2]_(B_2)^C) vec([ar(v)_1]^(B_1), [ar(v)_2]^(B_2)) equiv matcol(A_1, A_2) vec(ar(x)_1, ar(x)_2)\
+  $
+]
+
+#corollary(title: "blokový zápis se chová tak jako očekáváme")[
+  $
+         A & = mat(A_11, A_12; A_21, A_22); sq A' = mat(A_11 ', A_12 '; A_21 ', A_22 ') \
+    A + A' & = mat(A_11 + A_11 ', A_12 + A_12 '; A_21 + A_21 ', A_22 + A_22 ') \
+      A A' & = mat(
+               A_11 A_11 ' + A_12 A_21 ', dots;
+               dots, dots
+             )
+  $
+]
