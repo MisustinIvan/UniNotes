@@ -6804,12 +6804,12 @@ Molekuly plynu v nějakém souboru nemají všechny stejnou rychlost...
 
 Maxwell:
 $
-  dif n &  &  & = 4/sqrt(pi) n (m/(2 k T))^(3/2) v^2 e^(-(m v^2)/(2 k T)) dif v
+  dif n &&& = 4/sqrt(pi) n (m/(2 k T))^(3/2) v^2 e^(-(m v^2)/(2 k T)) dif v
 $
 
 Z tohoto vztahu lze odvodit:
 $
-g(v) = (dif n)/n 1/(dif v) = 4/sqrt(pi) (m/(2 k T))^(3/2) v^2 e^(-(m v^2)/(2 k T))
+  g(v) = (dif n)/n 1/(dif v) = 4/sqrt(pi) (m/(2 k T))^(3/2) v^2 e^(-(m v^2)/(2 k T))
 $
 
 kde $g(v)$ je *relativní četnost* molekul o dané rychlosti - hustota pravděpodobnosti i guess?
@@ -6838,7 +6838,7 @@ kde $g(v)$ je *relativní četnost* molekul o dané rychlosti - hustota pravděp
 *Nejpravděpodobnější rychlost* $v_p$ odvodíme ze vztahu $(dif g(v))/v = 0$
 
 #important(caption: "Nejpravděpodobnější rychlost")[$
-v_p = sqrt((2k T)/m) = sqrt((2 R/N_A T)/(mu/N_A)) = sqrt((2 R T)/mu)
+  v_p = sqrt((2k T)/m) = sqrt((2 R/N_A T)/(mu/N_A)) = sqrt((2 R T)/mu)
 $]
 
 #pb()
@@ -6847,28 +6847,28 @@ Pravděpodobnost že $v_p$ leží v intervalu $[v, v + dif v]$ bude $dif P(v) = 
 Asi žejo chceme, aby byla plocha pod křivkou $1$, tedy
 
 $
-integral_0^infinity dif P(v) = 1
+  integral_0^infinity dif P(v) = 1
 $
 
 A skutečně
 
 $
-integral_0^infinity &= dif P(v) = 4/sqrt(pi) (m/(2 k T))^(3/2) dp integral_0^infinity v^2 e^(-(m v^2)/(2 k T))\
-&= 4/sqrt(pi) (m/(2 k T))^(3/2) dp sqrt(pi)/4 ((2 k T)/m)^(3/2) = 1
+  integral_0^infinity & = dif P(v) = 4/sqrt(pi) (m/(2 k T))^(3/2) dp integral_0^infinity v^2 e^(-(m v^2)/(2 k T)) \
+                      & = 4/sqrt(pi) (m/(2 k T))^(3/2) dp sqrt(pi)/4 ((2 k T)/m)^(3/2) = 1
 $
 
 A tedy plocha pod křivkou pro různá Maxwellova-Boltzmannova rozdělení bude stejná
 
 #cetz.canvas({
   import cetz.draw: *
-  let g(x, T) = 4/calc.sqrt(calc.pi) * calc.pow(1/(2*T), 3/2) * x*x * calc.exp(-x*x / (2*T))
+  let g(x, T) = 4 / calc.sqrt(calc.pi) * calc.pow(1 / (2 * T), 3 / 2) * x * x * calc.exp(-x * x / (2 * T))
 
   let T1 = 0.25
   let T2 = 0.5
   let T3 = 1.0
-  let pts1 = range(281).map(x => x/40).map(x => (x, g(0.5*x, T1)*3))
-  let pts2 = range(281).map(x => x/40).map(x => (x, g(0.5*x, T2)*3))
-  let pts3 = range(281).map(x => x/40).map(x => (x, g(0.5*x, T3)*3))
+  let pts1 = range(281).map(x => x / 40).map(x => (x, g(0.5 * x, T1) * 3))
+  let pts2 = range(281).map(x => x / 40).map(x => (x, g(0.5 * x, T2) * 3))
+  let pts3 = range(281).map(x => x / 40).map(x => (x, g(0.5 * x, T3) * 3))
   line((0, 0), (7.4, 0), mark: (end: ">"))
   line((0, 0), (0, 4.5), mark: (end: ">"))
   line(..pts1, stroke: blue.darken(20%))
@@ -6887,9 +6887,9 @@ A tedy plocha pod křivkou pro různá Maxwellova-Boltzmannova rozdělení bude 
 Chceme tedy předpis pro křivku po které se pohybují maxima těchto různých rozdělení, jen dosadíme vzorec pro nejpravděpodobnější rychlost do distribuční funkce
 
 $
-g(v_p) &= 4/sqrt(pi) (m/(2 k T))^(3/2) v_p^2 e^(-(m v_p^2)/(2 k T))\
-v_p &= sqrt((2 k T)/m)\
-g(v_p) &= 4/(e sqrt(pi)) 1/v_p\
+  g(v_p) & = 4/sqrt(pi) (m/(2 k T))^(3/2) v_p^2 e^(-(m v_p^2)/(2 k T)) \
+     v_p & = sqrt((2 k T)/m) \
+  g(v_p) & = 4/(e sqrt(pi)) 1/v_p \
 $
 
 je to tedy *hyperbola*
@@ -6902,44 +6902,44 @@ Dále se zavádí veličina *střední rychlost*, značíme $avg(v)$
 Střední rychlost je aritmetický průměr rychlostí všech molekul, tedy
 
 $
-avg(v) &= (sum v Delta n)/n\
-avg(v) &= integral_0^infinity v g(v) dif v\
+  avg(v) & = (sum v Delta n)/n \
+  avg(v) & = integral_0^infinity v g(v) dif v \
 $
 #important(caption: "střední rychlost")[$
-avg(v) &= sqrt((8 k T)/(pi m)) = sqrt((8 R T)/(pi mu))\
+  avg(v) & = sqrt((8 k T)/(pi m)) = sqrt((8 R T)/(pi mu)) \
 $]
 
 Dále zavádíme *střední kvadratickou rychlost*, značíme $sqrt(avg(v^2))$
 
 $
-sqrt(avg(v^2)) &= integral_0^infinity v^2 g(v) dif v\
+  sqrt(avg(v^2)) & = integral_0^infinity v^2 g(v) dif v \
 $
 #important(caption: "střední kvadratickou rychlost")[$
-sqrt((3 k T)/(m)) = sqrt((3 R T)/(mu))\
+  sqrt((3 k T)/(m)) = sqrt((3 R T)/(mu))\
 $]
 
 - *Zápis Maxwell-Boltzmannova rozdělení v závislosti na teplotě*
 Předpokládáme že částice mají jen kinetickou energii, tedy
 
 $
-E_k = 1/2 m v^2 => v^2 = 2 E_k/m => dif v = (dif E_k)/(2 m v)
+  E_k = 1/2 m v^2 => v^2 = 2 E_k/m => dif v = (dif E_k)/(2 m v)
 $
 
 a tedy
 
 $
-(dif)/(dif E_(k p)) ((dif n)/(dif E_(k p)) 1/n) &= dif/(dif E_(k p)) g(E_(k p)) = 0\
-2/sqrt(pi) (1/(k T))^(3/2) (1/(2 sqrt(E_(k p))) - sqrt(E_(k p))/(k T)) e^(-(E_(k p))/(k T)) &= 0\
+  (dif)/(dif E_(k p)) ((dif n)/(dif E_(k p)) 1/n) &= dif/(dif E_(k p)) g(E_(k p)) = 0\
+  2/sqrt(pi) (1/(k T))^(3/2) (1/(2 sqrt(E_(k p))) - sqrt(E_(k p))/(k T)) e^(-(E_(k p))/(k T)) &= 0\
 $
 
 a maximum určíme z nuly před $exp$
 
 $
-1/(2 sqrt(E_(k p))) - sqrt(E_(k p))/(k T) &= 0\
-k T - 2 sqrt(E_(k p))^2 &= 0\
+  1/(2 sqrt(E_(k p))) - sqrt(E_(k p))/(k T) & = 0 \
+                    k T - 2 sqrt(E_(k p))^2 & = 0 \
 $
 #important[$
-E_(k p) &= 1/2 k T\
+  E_(k p) & = 1/2 k T \
 $]
 *Máme tedy vztah mezi teplotou a kinetickou energií částic*
 
@@ -6947,11 +6947,11 @@ $]
 Analogicky jako předtím můžeme počítat střední hodnotu tohoto rozdělení...
 
 $
-avg(E_k) &= integral_0^infinity E_k g(E_k) dif E_k = 3/2 k T\
+  avg(E_k) & = integral_0^infinity E_k g(E_k) dif E_k = 3/2 k T \
 $
 
 #important[$
-avg(E_k) &= 3/2 k T\
+  avg(E_k) & = 3/2 k T \
 $]
 
 == Výklad tlaku plynu pomocí kinetické teorie
@@ -6962,22 +6962,22 @@ Uvažujme nádobu ve tvaru krychle s jednotkovým objemem kde máme $n_0$ moleku
 Také při odrazu změní molekula hybnost o $2 m v$. Protože počet molekul je $1/6 n_0 S v$, pak bude celková změna hybnosti na stěnu za jednotku času $(dif p)/(dif t) = 1/6 n_0 S v 2 m v$. A také víme, že
 
 $
-P &= F/S = 1/3 m n_0 v^2\
+  P & = F/S = 1/3 m n_0 v^2 \
 $
 
 Molekuly ale mají rozdílné rychlosti, bereme tedy střední hodnotu kvadrátu:
 
 $
-P &= 1/3 m n_0 avg(v^2)\
+  P & = 1/3 m n_0 avg(v^2) \
 $
 #important[$
-&= 1/3 rho avg(v^2)\
+  & = 1/3 rho avg(v^2) \
 $]
 
 Dosadíme-li střední hodnotu $E_k$, dostaneme vztah:
 
 #important[$
-P &= 2/3 n_0 avg(e_k)
+  P & = 2/3 n_0 avg(e_k)
 $]
 
 #pb()
@@ -6985,15 +6985,320 @@ $]
 Uvažujme ideální plyn o molární hmotnosti $mu$, celkové hmotnosti $M$ a stavových veličinách $p, V, T$. Jelikož $P = 1/3 rho avg(v^2)$, pak
 
 $
-1/3 rho avg(v^2) &= (R T)/V M/mu\
+  1/3 rho avg(v^2) & = (R T)/V M/mu \
 $
 
 Dosadíme-li $M = V rho$, $mu = m N_A$, $R = k N_A$, dostáváme
 
 $
-1/3 rho avg(v^2) &= (k N_A T)/V (rho V)/(m N_A)\
-1/3 avg(v^2) &= (k T)/m\
+  1/3 rho avg(v^2) & = (k N_A T)/V (rho V)/(m N_A) \
+      1/3 avg(v^2) & = (k T)/m \
 $
 #important[$
-1/2 m avg(v^2) &= 3/2 k T\
+  1/2 m avg(v^2) & = 3/2 k T \
+$]
+
+tedy
+
+$
+                                                avg(v^2) & = avg(v_1^2) + avg(v_2^2) + avg(v_3^2) \
+  1/2 m avg(v_1^2) + 1/2 m avg(v_2^2) + 1/2 m avg(v_3^2) & = 3/2 k T \
+                                                     E_k & = j/2 k T " kde " j " je počet stupňů volnosti" \
+$
+
+#cetz.canvas({
+  import cetz.draw: *
+
+  // column and row borders
+  let xs = (0, 4.6, 7.4, 9.7, 11.7, 12.9)
+  let ys = (0, -1, -2.6, -4.2, -5.8, -7.8)
+  let mid(i, k) = ((xs.at(i) + xs.at(i + 1)) / 2, (ys.at(k) + ys.at(k + 1)) / 2)
+
+  rect((0, 0), (xs.last(), ys.at(1)), fill: blue.lighten(85%), stroke: none)
+  for y in ys { line((0, y), (xs.last(), y), stroke: gray) }
+  for x in xs { line((x, 0), (x, ys.last()), stroke: gray) }
+
+  let heads = ([*Molekula*], [*Struktura*], [*Translační*], [*Rotační*], [$bold(j)$])
+  for (i, head) in heads.enumerate() {
+    content(mid(i, 0), head)
+  }
+
+  let rows = (
+    ([jednoatomová], [He, Ne, Ar], [3], [0], [*3*]),
+    ([dvouatomová], [$"H"_2$, $"N"_2$, $"O"_2$], [3], [2], [*5*]),
+    ([víceatomová lineární], [$"CO"_2$, $"C"_2 "H"_2$], [3], [2], [*5*]),
+    ([víceatomová nelineární], [$"H"_2 "O"$, $"NH"_3$, $"CH"_4$], [3], [3], [*6*]),
+  )
+  for (k, row) in rows.enumerate() {
+    let (kind, examples, trans, rot, total) = row
+    let (x, y) = mid(0, k + 1)
+    content((x, y + 0.27), kind)
+    content((x, y - 0.3), examples)
+    content(mid(2, k + 1), trans)
+    content(mid(3, k + 1), rot)
+    content(mid(4, k + 1), total)
+  }
+
+  let atom(pos, color, size: 0.32) = circle(pos, radius: size, fill: color.lighten(65%), stroke: color.darken(30%))
+  let bond(start, end) = line(start, end, stroke: 2pt + luma(100))
+  let cx = mid(1, 1).at(0)
+
+  // monatomic
+  atom((cx, mid(1, 1).at(1)), purple, size: 0.38)
+
+  // diatomic
+  let y2 = mid(1, 2).at(1)
+  bond((cx - 0.45, y2), (cx + 0.45, y2))
+  atom((cx - 0.45, y2), blue)
+  atom((cx + 0.45, y2), blue)
+
+  // linear triatomic (CO2)
+  let y3 = mid(1, 3).at(1)
+  bond((cx - 0.85, y3), (cx + 0.85, y3))
+  atom((cx - 0.85, y3), red)
+  atom((cx, y3), gray)
+  atom((cx + 0.85, y3), red)
+
+  // bent (H2O)
+  let y4 = mid(1, 4).at(1)
+  let oxygen = (cx, y4 + 0.3)
+  let left = (cx - 0.75, y4 - 0.4)
+  let right = (cx + 0.75, y4 - 0.4)
+  bond(oxygen, left)
+  bond(oxygen, right)
+  atom(oxygen, red, size: 0.4)
+  atom(left, blue, size: 0.27)
+  atom(right, blue, size: 0.27)
+})
+
+tedy $j = 6 - "počet os symetrie"$ (zjednodušeně)
+
+#pb()
+
+== Molekulové teplo plynů
+Platí:
+
+$
+  E_k & = j/2 k T \
+$
+
+pro $1 unit("mol")$ platí:
+
+$
+  E_k = N_A e_k = j/2 N_A k T = j/2 R T
+$
+
+Spojení s 1. zákonem termodynamiky
+
+$
+  delta Q & = dif U + p dif V \
+        v & = "konst" \
+    dif U & = delta Q_V = C_v dif T \
+$
+
+pro ideální plyn platí:
+
+$
+  dif U & = dif E_k \
+$
+
+a tedy:
+
+$
+      dif U & = j/2 R dif T \
+  C_v dif T & = j/2 R dif T \
+        C_v & = j/2 R \
+$
+
+a tedy tepelná kapacita při stálém objemu souvisí s počtem stupňů volnosti molekul plynu
+
+pro $p = "konst"$
+
+$
+  p dif V & = R dif T \
+  delta Q & = C_v dif T + R dif T \
+  delta Q & = (C_v + R) dif T \
+  delta Q & = C_p dif T \
+$
+
+kde $C_p &= C_v + R$\
+
+zavádíme *Poissonovu konstantu* $kappa.alt = C_p/C_v = (j+2)/j$
+
+#cetz.canvas({
+  import cetz.draw: *
+
+  content((0, 0), table(
+    columns: 6,
+    align: center + horizon,
+    inset: (x: 8pt, y: 8pt),
+    stroke: 0.6pt + blue.darken(30%),
+    fill: (_, y) => if y == 0 { blue.lighten(80%) },
+    table.header([*molekula*], [*příklad*], $j$, $C_v$, $C_p$, $kappa.alt = C_p / C_v$),
+    [jednoatomová], [He, Ar], $3$, $3/2 R$, $5/2 R$, $5/3 approx 1","67$,
+    [dvouatomová], [$"H"_2$, $"N"_2$, $"O"_2$], $5$, $5/2 R$, $7/2 R$, $7/5 = 1","40$,
+    [víceatomová \ (nelineární)], [$"H"_2"O"$, $"CH"_4$], $6$, $3 R$, $4 R$, $4/3 approx 1","33$,
+  ))
+})
+
+#pb()
+== Střední volná dráha
+#cetz.canvas({
+  import cetz.draw: *
+
+  let r = 0.4
+  let L = 8.6
+  let edge = (paint: gray.darken(20%), dash: "dashed")
+  let guide = (paint: gray, dash: "dotted")
+
+  // swept cylinder of radius 2r
+  rect((0, -2 * r), (L, 2 * r), fill: blue.lighten(93%), stroke: none)
+  line((0, 2 * r), (L, 2 * r), stroke: edge)
+  line((0, -2 * r), (L, -2 * r), stroke: edge)
+
+  // path of the molecule and its final position
+  line((r, 0), (L - r, 0), mark: (end: ">", fill: black))
+  circle((L, 0), radius: r, stroke: (paint: blue.darken(30%), dash: "dashed"))
+
+  // hit molecules (centre closer than 2r to the path)
+  for p in ((2.3, 0.56), (4.5, -0.6), (6.6, 0.52)) {
+    circle(p, radius: r, fill: red.lighten(75%), stroke: red.darken(30%))
+  }
+  // missed molecules
+  for p in ((1.5, -1.55), (3.4, 1.6), (5.8, -1.7), (7.5, 1.5)) {
+    circle(p, radius: r, fill: gray.lighten(70%), stroke: gray.darken(30%))
+  }
+
+  // moving molecule with its radius
+  circle((0, 0), radius: r, fill: blue.lighten(70%), stroke: blue.darken(30%))
+  line((0, 0), (120deg, r))
+  circle((0, 0), radius: 0.04, fill: black)
+  content((120deg, r), $r$, anchor: "south-east", padding: 0.08)
+
+  // cylinder radius
+  line((L, 0), (L + 0.75, 0), stroke: guide)
+  line((L, 2 * r), (L + 0.75, 2 * r), stroke: guide)
+  line((L + 0.75, 0), (L + 0.75, 2 * r), mark: (symbol: ">", fill: black), name: "d")
+  content("d.mid", $2r$, anchor: "west", padding: 0.15)
+
+  // distance travelled per unit time
+  line((0, -r), (0, -2.65), stroke: guide)
+  line((L, -r), (L, -2.65), stroke: guide)
+  line((0, -2.5), (L, -2.5), mark: (symbol: ">", fill: black), name: "s")
+  content("s.mid", $overline(v) dot 1 "s"$, anchor: "north", padding: 0.15)
+})
+
+Jaký je počet srážek než urazí $avg(v) dp 1 unit("s")$? (předpokládáme že se ostatní molekuly nehýbou)
+
+$
+  "počet srážek když se nehýbou" avg(z)' & = 4 pi r^2 avg(v) dp n_0 \
+     "počet srážek když se hýbou" avg(z) & = 4 pi r^2 sqrt(2) avg(v) dp n_0 \
+$
+
+Střední volná dráha bude tedy
+
+$
+  avg(l) = avg(v)/avg(z) = 1/(4 pi r^2 sqrt(2) dp n_0)
+$
+
+A definujeme účinný průměr
+
+$
+  sigma = pi r^2\
+$
+
+#pb()
+== Difuze
+Probíhá v plynech, kapalinách i pevných látkách.
+
+=== Kinetický výklad difuze plynů
+Máme 2 plyny - $1,2$, konstantní $T, p, m, r, avg(v), avg(l)$, kde $n_0 = n_0_1 + n_0_2$
+
+#cetz.canvas({
+  import cetz.draw: *
+  let L = 8
+  let H = 4.2
+  let h = 3.2
+  let c1 = blue.darken(20%)
+  let c2 = red.darken(20%)
+
+  // density areas and curves
+  line((0, 0), (0, h), (L, 0), close: true, fill: blue.transparentize(85%), stroke: none)
+  line((0, 0), (L, h), (L, 0), close: true, fill: red.transparentize(85%), stroke: none)
+  line((0, h), (L, h), stroke: (dash: "dashed"))
+  line((0, h), (L, 0), stroke: (paint: c1, thickness: 1.5pt))
+  line((0, 0), (L, h), stroke: (paint: c2, thickness: 1.5pt))
+
+  // container
+  rect((0, 0), (L, H))
+
+  content((L / 2, h), $n_0 = n_0_1 + n_0_2$, anchor: "south", padding: 0.15)
+  content((2, h * 3 / 4), text(fill: c1, $n_0_1 (x)$), anchor: "south-west", padding: 0.1)
+  content((L - 2, h * 3 / 4), text(fill: c2, $n_0_2 (x)$), anchor: "south-east", padding: 0.1)
+  content((1, 0.9), text(fill: c1)[plyn 1])
+  content((L - 1, 0.9), text(fill: c2)[plyn 2])
+
+  // x axis
+  line((0, -0.4), (L + 0.7, -0.4), mark: (end: ">", fill: black))
+  content((L + 0.7, -0.4), $x$, anchor: "west", padding: 0.15)
+  line((0, -0.3), (0, -0.5))
+  content((0, -0.5), $0$, anchor: "north", padding: 0.1)
+  line((L, -0.3), (L, -0.5))
+  line((4, 0), (4, 3))
+  content((4, -0.2), $x_0$)
+  content((L, -0.5), $L$, anchor: "north", padding: 0.1)
+})
+
+Sledujeme plyn 1
+$
+  rho(x) & = m n_0_1 (x) \
+$
+
+a doprava se pohybuje $1/6$ atomů
+
+$
+                      (->): M_+ & = 1/6 avg(v) S tau rho_L \
+                      (<-): M_- & = 1/6 avg(v) S tau rho_P \
+                              M & = M_+ - M_- = 1/6 avg(v) S tau (rho_L - rho_P) \
+                          rho_L & = rho - avg(l) (dif rho)/(dif x) \
+                          rho_P & = rho + avg(l) (dif rho)/(dif x) \
+                              M & = 1/3 avg(l) avg(v) dp (dif rho)/(dif x) S tau \
+       "kde " 1/3 avg(l) avg(v) & " je difuzní koeficient" \
+  "a definujeme hustotu toku" j & = M/(S tau) \
+                              j & = -1/3 avg(l) avg(v) dp (dif rho)/(dif x) \
+$
+#important[$
+  j & = - D nabla rho \
+$]
+
+pro náhodnou procházku:
+
+$
+  t & = avg(x^2)/(2D) \
+$
+
+#pb()
+=== Fickův zákon
+==== 1. Fickův zákon
+$
+      j & = -1/3 avg(l) avg(v) (dif rho)/(dif x) \
+  ar(j) & = -D nabla rho \
+$
+
+platí pro ustálené děje
+
+==== 2. Fickův zákon
+Pro neustálené děje přidáme rovnici kontinuity
+
+$
+  pt(rho)/pt(t) & = - nabla times ar(j) = -pt(j)/pt(x) \
+$
+#important[$
+  pt(rho)/pt(t) = (- partial/pt(x))(- D pt(rho)/pt(x))
+$]
+
+Ve 3 dimenzích
+
+#important[$
+  pt(rho)/pt(t) & = D nabla times (nabla rho) = D laplace rho \
 $]
