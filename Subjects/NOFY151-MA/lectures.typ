@@ -4598,8 +4598,58 @@ Tedy konečně můžeme dokázat větu o druhé derivaci a extrémech (1.2)
     T_(a,n)^f (x) &= f^((0))(a)(x-a)^0/(0!) + f^((1))(a)(x-a)^1/(1!) + f^((2))(a)(x-a)^2/(2!) + dots + f^((n))(a)(x-a)^n/(n!)\
     T_(a,n)^f (x) &= sum_(k=0)^n f^((k))(a) (x-a)^k/(k!)\
   $
+
+  #cetz.canvas({
+    import cetz.draw: *
+    let sx = 1.35
+    let sy = 1.7
+    let x0 = 1.2
+    let s = calc.sin(x0)
+    let c = calc.cos(x0)
+    let p(x, y) = (x * sx, y * sy)
+    let plot(g, style) = {
+      let pts = range(601).map(i => -2.0 + 6.6 * i / 600).filter(t => g(t) >= -1.6 and g(t) <= 2.0).map(t => p(t, g(t)))
+      line(..pts, stroke: style)
+    }
+
+    // axes
+    line(p(-2.2, 0), p(4.85, 0), mark: (end: ">", fill: black), name: "ox")
+    line(p(0, -1.7), p(0, 2.2), mark: (end: ">", fill: black), name: "oy")
+    content("ox.end", $x$, anchor: "west", padding: 0.1)
+    content("oy.end", $y$, anchor: "south", padding: 0.1)
+
+    // centre of the expansion
+    line(p(x0, 0), p(x0, s), stroke: (paint: gray, dash: "dashed"))
+    content(p(x0, 0), $a$, anchor: "north", padding: 0.15)
+    content(p(0, s), $f(a)$, anchor: "south-east", padding: 0.1)
+
+    // Taylor polynomials of degrees 0 to 3
+    let curves = (
+      (t => s, (paint: orange, thickness: 1.2pt), $T_(a,0)^f$),
+      (t => s + c * (t - x0), (paint: green.darken(20%), thickness: 1.2pt), $T_(a,1)^f$),
+      (t => s + c * (t - x0) - s * calc.pow(t - x0, 2) / 2, (paint: blue, thickness: 1.2pt), $T_(a,2)^f$),
+      (
+        t => s + c * (t - x0) - s * calc.pow(t - x0, 2) / 2 - c * calc.pow(t - x0, 3) / 6,
+        (paint: red, thickness: 1.2pt),
+        $T_(a,3)^f$,
+      ),
+    )
+    for (g, style, _) in curves { plot(g, style) }
+    plot(t => calc.sin(t), (paint: black, thickness: 2pt))
+    circle(p(x0, s), radius: 0.09, fill: black)
+
+    // legend
+    let entries = ((none, (paint: black, thickness: 2pt), $f$),) + curves
+    for (i, (_, style, body)) in entries.enumerate() {
+      let h = 2.6 - i * 0.7
+      line((7.5, h), (8.2, h), stroke: style)
+      content((8.2, h), body, anchor: "west", padding: 0.15)
+    }
+  })
+
 ]
 
+#pb()
 === Poznámky a příklady
 ==== Taylorův polynom exponenciály
 $
