@@ -1,0 +1,31 @@
+ec3-table:
+  type: web
+  title: "Table of design material properties for structural steel"
+  author:
+    name: Eurocode Applied
+  url:
+    value: https://cdn.eurocodeapplied.com/design/en1993/steel-design-properties
+    date: 2026-12-22
+
+roeth-gjl:
+  type: web
+  title: "Grey and ductile iron grades"
+  author:
+    name: Georg Röth Iron Foundry
+  url:
+    value: https://www.roeth-guss.de/en/materials/
+    date: 2026-12-22
+
+hrw:
+  type: book
+  title: "Fyzika: vysokoškolská učebnice obecné fyziky"
+  author:
+    - Halliday, David
+    - Resnick, Robert
+    - Walker, Jearl
+  publisher:
+    name: VUTIUM a Prometheus
+    location: Brno, Praha
+  date: 2000
+  serial-number:
+    isbn: 80-214-1869-9
