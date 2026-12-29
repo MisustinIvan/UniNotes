@@ -4416,11 +4416,11 @@ $
 
   + Jestliže platí jedna z podmínek:
     + $f'' >= 0 forall x in P(xi, delta); sq delta >0 in RR$
-    + $f(xi) > 0$
+    + $f''(xi) > 0$
     Potom je $xi$ bodem lokálního minima $f$
   + Jestliže platí jedna z podmínek:
     + $f'' <= 0 forall x in P(xi, delta); sq delta >0 in RR$
-    + $f(xi) < 0$
+    + $f''(xi) < 0$
     Potom je $xi$ bodem lokálního maxima $f$
 ]
 
